@@ -8,7 +8,8 @@ import { calendarOverlaps, coversCalendarDay, emptyCalendar, personaliseCalendar
 import { emptyParcours } from '../../assets/parcours-model.js';
 import { projectLocal, projectRow } from '../../assets/export-model.js';
 import { applyActions, planRestore } from '../../assets/restore-plan.js';
-import { emptyCalendarDocument } from '../../assets/calendar-service.js';
+import { IDBFactory } from 'fake-indexeddb';
+import { createCalendarRepository, createCalendarSession, emptyCalendarDocument } from '../../assets/calendar-service.js';
 import { A, B, stamp, uuid } from '../fixtures/export.js';
 import { getParisWeek } from '../../assets/drill-engine.js';
 
@@ -176,4 +177,30 @@ it('exporte et restaure le calendrier du même compte comme brouillon explicite'
   expect(() => projectLocal('calendar', target, scope.replace(A, B))).toThrow('ownership');
   current.server.calendar_preferences.push({ ...row, preferences: emptyCalendar() });
   expect(planRestore(file, current, options).summary.groups.calendar.conflict).toBe(1);
+});
+
+
+it('conserve un formulaire ouvert pendant la confirmation exacte de son brouillon', async () => {
+  vi.stubGlobal('indexedDB', new IDBFactory());
+  const configuration = { environment: 'development', url: 'https://fixture.invalid', client: {} };
+  const scope = JSON.stringify([configuration.environment, configuration.url, A]);
+  const repository = createCalendarRepository(scope);
+  const session = createCalendarSession(configuration, {}, A, { active: () => true });
+  const firstValue = { ...emptyCalendar(), events: [{ id: 'scenario', ...activity }] };
+  try {
+    const initial = await session.read();
+    await repository.change(doc => { doc.observed = true; });
+    const pending = await session.saveLocally(initial, firstValue);
+    const secondValue = { ...firstValue, events: [{ ...firstValue.events[0], title: 'Titre suivant' }] };
+    await repository.change(doc => {
+      doc.remote = { user_id: A, preferences: firstValue, operation_id: pending.draft.token, revision: 1, updated_at: stamp };
+      doc.draft = null;
+    });
+    const next = await session.saveLocally(pending, secondValue);
+    expect(next.draft).toMatchObject({ value: secondValue, base: 1, requested: true });
+    await expect(session.saveLocally(pending, firstValue)).rejects.toMatchObject({ code: 'local_conflict' });
+  } finally {
+    await session.close();
+    await repository.close();
+  }
 });

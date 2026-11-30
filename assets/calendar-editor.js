@@ -352,6 +352,7 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
   });
 
   listen(dialog, 'close', () => {
+    if (dialog.open) return;
     context = null;
     content.replaceChildren();
     error.textContent = '';

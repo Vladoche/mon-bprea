@@ -102,9 +102,13 @@ export function definePersonalSnapshot({ databaseName, table, columns, saveRpc, 
       saveLocally(previous, value, { requested = true } = {}) {
         const preferences = validateValue(value);
         return change(doc => {
-          expectDraft(doc, previous.draft?.token ?? null);
-          if (!doc.draft && (doc.remote?.revision !== previous.remote?.revision || doc.observed !== previous.observed)) {
-            throw problem('local_conflict');
+          const before = previous.draft;
+          const acknowledged = before?.requested && !doc.draft && doc.remote?.operation_id === before.token &&
+            same(doc.remote.preferences, before.value);
+          // Confirmation of the exact snapshot already displayed leaves the editor valid.
+          if (!acknowledged) {
+            expectDraft(doc, before?.token ?? null);
+            if (!doc.draft && doc.remote?.revision !== previous.remote?.revision) throw problem('local_conflict');
           }
           if (same(doc.draft?.value ?? doc.remote?.preferences ?? emptyValue(), preferences)) return;
           doc.draft = { token: crypto.randomUUID(), base: doc.draft ? doc.draft.base :
