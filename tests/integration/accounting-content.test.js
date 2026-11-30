@@ -6,6 +6,8 @@ import { accountingQuizzes } from '../../assets/content-uc4-quiz.js';
 import { accountingReadings } from '../../assets/content-uc4-reading.js';
 import { validateDrillQuestion } from '../../assets/drill-bank.js';
 import { selectWeeklyQuestions } from '../../assets/drill-engine.js';
+import { getUnitExamStats } from '../../assets/exam-stats.js';
+import { learningOverview } from '../../assets/learning-overview.js';
 
 const bank = JSON.parse(readFileSync(new URL('../../assets/drill-bank.json', import.meta.url), 'utf8'));
 const courses = lessons.filter(lesson => lesson.unit === 'uc4');
@@ -58,4 +60,16 @@ it('valide les 40 questions UC4 et les références vers les leçons, avec une s
   const selected = selectWeeklyQuestions(bank.questions, 'uc4', '2026-W49');
   expect(selected).toHaveLength(10);
   expect(new Set(selected.map(question => question.id)).size).toBe(10);
+});
+
+it('retrouve la progression et les scores UC4 sans charger les questions', () => {
+  const done = true;
+  const completedAt = '2026-11-30T10:00:00.000Z';
+  const progress = { 'uc4-construire-bilan': { done, quizAttempts: [{ score: 2, total: 3, completedAt }] } };
+  const model = learningOverview({ mode: 'visitor', view: { progress } }, Date.parse('2026-11-30T11:00:00.000Z'));
+  expect(model.units.find(item => item.unit.id === 'uc4')).toMatchObject({ count: 15, done: 1 });
+  expect(model.resume?.lesson.id).toBe('uc4-construire-bilan');
+  expect(getUnitExamStats('uc4', lessons, progress)).toMatchObject({
+    availableQuestions: 45, completedQuestions: 3, correctAnswers: 2, answeredQuestions: 3, attemptCount: 1,
+  });
 });

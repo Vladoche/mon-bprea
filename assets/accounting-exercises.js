@@ -9,7 +9,7 @@ const farms = [
   ['Les Jardins du Ruisselet', 'fraises', 'barquettes de myrtilles', 'chambre froide', 'désherbeur mécanique'],
   ['Le Verger des Hirondelles', 'poires', 'cageots de prunes', 'trieuse à fruits', 'broyeur à branches'],
   ['La Ferme du Petit Plateau', 'courges', 'bottes de poireaux', 'laveuse de légumes', 'planteuse'],
-  ['Les Prés de l’Orme', 'œufs', 'boîtes de six œufs', 'convoyeur à œufs', 'bac de lavage'],
+  ['Les Prés de l’Orme', 'œufs', 'boîtes de six œufs', 'convoyeur à œufs', 'laveuse à œufs'],
 ];
 const classes = ['Capitaux', 'Immobilisations', 'Stocks et en-cours', 'Tiers', 'Financiers', 'Charges', 'Produits'];
 const documents = ['Journal', 'Grand livre', 'Balance', 'Bilan', 'Compte de résultat'];
@@ -62,7 +62,7 @@ function fundamentals(id, { farm, random, level }) {
     const uses = selected.map(([use, record], index) => choice(`evidence-${index}`, `Quel document justifie ${use} ?`, String(records.indexOf(record) + 1), options(records),
       `Le document qui établit cette information est le suivant → ${record}.`));
     if (level === 2) uses.push(choice('closing', 'Où résumer le patrimoine à la clôture ?', '4', options(documents), 'Le bilan présente le patrimoine à une date.'));
-    return { context: `${name} rassemble ses justificatifs avant la clôture.`, data: { stages, selected },
+    return { context: `L’exploitation « ${name} » rassemble ses justificatifs avant la clôture.`, data: { stages, selected },
       groups: [group('Classer les étapes du circuit simplifié', questions), group('Justifier une opération', uses)] };
   }
   const entries = [
@@ -82,7 +82,7 @@ function fundamentals(id, { farm, random, level }) {
     ['Quel document présente les charges et produits de la période ?', '5', 'Le compte de résultat compare les charges et les produits de l’exercice.'],
   ];
   const selectedUses = random.shuffle(uses).slice(0, level === 2 ? 2 : 1);
-  return { context: `${name} trie ses comptes liés à son activité de production.`, data: { selected, selectedUses },
+  return { context: `L’exploitation « ${name} » trie les comptes liés à sa production.`, data: { selected, selectedUses },
     groups: [group('Classes de comptes', fields), group('Choisir un document', selectedUses.map(([label, answer, why], index) =>
       choice(`document-${index}`, label, answer, options(documents), why)))] };
 }
@@ -160,11 +160,12 @@ const convention = 'Convention de l’exercice pour le prorata · année de 360 
 function depreciation(id, { farm, random, level }) {
   const [name, , , equipment, second] = farm;
   const count = id === 'A05' ? [2, 2, 3][level] : 1;
+  const commonYear = count > 1 ? random.int(2027, 2031) : null;
   const assets = Array.from({ length: count }, (_, index) => {
-    const gross = random.int(9, 160) * 60_000 + (level ? random.int(1, 19_999) : 0);
+    const gross = random.int(9, [76, 42, 32][index]) * 60_000 + (level ? random.int(1, 19_999) : 0);
     const residual = level === 2 ? random.int(2, 8) * 10_000 : 0;
     const years = level ? random.int(3, 7) : random.pick([3, 4, 5, 6]);
-    const year = random.int(2027, 2031);
+    const year = commonYear ?? random.int(2027, 2031);
     const prorated = id === 'A03' || (level && ['A04', 'A05'].includes(id));
     const dates = ['02-28', '03-31', '05-01', '07-01', '09-10', '10-17', '12-31'];
     if (year % 4 === 0) dates.push('02-29');
@@ -220,7 +221,7 @@ function depreciation(id, { farm, random, level }) {
   }];
   if (id === 'A05') {
     const total = assets.reduce((sum, item) => sum + item.plan.rows[0].annual, 0);
-    groups = [group('Dotations et valeurs nettes à la première clôture', [
+    groups = [group(`Dotations et valeurs nettes à la clôture ${commonYear}`, [
       ...assets.flatMap((item, index) => {
         const firstRow = item.plan.rows[0];
         return [amount(`annual-${index}`, `Annuité · ${item.label}`, firstRow.annual,
@@ -230,7 +231,7 @@ function depreciation(id, { farm, random, level }) {
       amount('total', 'Total des dotations', total, `Additionne les dotations de chaque bien → ${assets.map(item => money(item.plan.rows[0].annual)).join(' + ')}.`),
     ])];
   }
-  return { context: `${name} met en service le matériel ci-dessous. ${dateRelevant ? convention + ' Porte chaque cumul théorique au centime avant de déduire le cumul précédent.' : 'Les périodes sont entières.'}`,
+  return { context: `L’exploitation « ${name} » met en service le matériel ci-dessous. ${dateRelevant ? convention + ' Porte chaque cumul théorique au centime avant de déduire le cumul précédent.' : 'Les périodes sont entières.'}`,
     tables, data: { assets, point }, groups };
 }
 
@@ -250,7 +251,7 @@ function journals(id, { farm, random, level, seed }) {
   const rateText = (rate / 100).toLocaleString('fr-FR');
   const terms = immediate ? 'Règlement bancaire immédiat, saisie directe en banque pour cette initiation.' :
     'Facture à terme, sans mouvement bancaire à la date de facturation.';
-  const context = `${name} traite une ${kind === 'sale' ? 'vente' : 'facture d’achat'} fictive. ${terms} ${rate ?
+  const context = `L’exploitation « ${name} » traite une ${kind === 'sale' ? 'vente' : 'facture d’achat'} fictive. ${terms} ${rate ?
     'Applique le taux fourni pour le cas. La TVA d’achat est supposée intégralement déductible et la TVA de vente est enregistrée à la facturation.' :
     'Le cas suppose une opération sans TVA.'}`;
   const tables = [facts('Facture fictive', ['Date', 'Référence', 'Désignation', id === 'J03' && level === 2 ? 'TTC' : 'HT', 'Taux de TVA'],

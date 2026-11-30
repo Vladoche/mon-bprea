@@ -44,6 +44,16 @@ describe('références comptables résolues indépendamment', () => {
     });
     expect(openingBalance([])).toEqual({ fixed: 0, current: 0, assets: 0, debt: 0, equity: 0, liabilities: 0 });
   });
+  it('diagnostique un bien mal classé et une dette omise dans un brouillon équilibré', () => {
+    const exercise = generateExercise('B04', 12, 1);
+    const answers = Object.fromEntries(exerciseFields(exercise).map(field => [field.id, field.answer]));
+    expect(exercise.data.draft.find(line => line.label === 'laveuse de légumes')).toMatchObject({ section: 'current', amount: 1156182 });
+    expect(exercise.data.omitted).toMatchObject({ label: 'Emprunt bancaire restant dû', amount: 286476 });
+    // 11 561,82 + 12 145,89 = 23 707,71 immobilisés. 3 080,26 + 5 868,67 = 8 948,93 circulants.
+    // Actif 32 656,64, dettes 4 673,36, capital 27 983,28.
+    expect(answers).toMatchObject({ omitted: '2', 'section-0': 'fixed', fixed: 2370771, current: 894893,
+      debt: 467336, equity: 2798328, assets: 3265664, liabilities: 3265664 });
+  });
   it('calcule les cas pleine année, demi-année, et centimes non divisibles', () => {
     const chamber = straightLine({ gross: 540000, years: 6 });
     expect(chamber.full).toBe(90000);
@@ -71,6 +81,14 @@ describe('références comptables résolues indépendamment', () => {
     for (const date of ['2029-02-29', '2029-04-31', '2029-00-01', '2029-12-00', '2029-01-1']) {
       expect(() => firstPeriod(date)).toThrow(RangeError);
     }
+  });
+  it('additionne les dotations de deux biens à une même clôture', () => {
+    const exercise = generateExercise('A05', 5, 0);
+    expect(exercise.data.assets.map(({ gross, years, date }) => [gross, years, date])).toEqual([
+      [3540000, 4, '2031-01-01'], [1260000, 3, '2031-01-01'],
+    ]);
+    // 35 400 ÷ 4 = 8 850 et 12 600 ÷ 3 = 4 200. Total 13 050 €.
+    expect(exerciseFields(exercise).map(field => field.answer)).toEqual([885000, 420000, 1305000]);
   });
   it('enregistre un achat au comptant de 250 € HT et rejette un mauvais compte malgré l’équilibre', () => {
     const lines = invoiceJournal({ kind: 'purchase', net: 25000, rate: 2000, immediate: true });
@@ -179,6 +197,7 @@ function verifyDepreciation(exercise, answers, check) {
   }
   if (exercise.family.id === 'A03') check(answers.get('days') === plan.rows[0].days && answers.get('annual') === firstAssets[0]);
   if (exercise.family.id === 'A05') {
+    check(assets.every(item => item.year === asset.year));
     check(answers.get('total') === firstAssets.reduce((sum, amount) => sum + amount, 0));
     firstAssets.forEach((amount, i) => check(answers.get(`annual-${i}`) === amount && (!answers.has(`net-${i}`) || answers.get(`net-${i}`) === assets[i].gross - amount)));
   }
