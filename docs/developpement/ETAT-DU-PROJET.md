@@ -28,7 +28,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 | **Déployé** | [Pages #68](https://github.com/Vladoche/mon-bprea/actions/runs/45072795727), succès du 22/11 à 21:34:12 UTC. Mon parcours BPREA dans le Profil, améliorations du lot B, notice V1.4 et configuration publique Auth PROD. |
 | **Distribution séparée** | Admin Windows 2.3, contrôle du quota et requalification des sauvegardes. [Guide Admin](../../tools/mon-bprea-admin/README.md). |
 | **Fusionné sur main** | [PR #94, calendrier personnel](https://github.com/Vladoche/mon-bprea/pull/94), migration dédiée et notice V1.5. Leur mise en service reste à programmer. [Contrat et sources](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel). |
-| **En revue** | UC4-A, comptabilité agricole. Quinze cours, quarante nouvelles questions Drill et quinze familles interactives. [Contrat](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) · [Sources et conventions](SOURCES-COMPTABILITE-UC4.md). |
+| **En revue** | [PR #97, comptabilité agricole UC4-A](https://github.com/Vladoche/mon-bprea/pull/97). Quinze cours, quarante nouvelles questions Drill et quinze familles interactives. [Contrat](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) · [Sources et conventions](SOURCES-COMPTABILITE-UC4.md). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
 Après #68, la lecture HTTP du 22/11 a retrouvé le SHA publié dans les ressources
