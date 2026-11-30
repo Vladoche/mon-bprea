@@ -14,7 +14,7 @@ La version de l’application Windows reste propre à cet outil.
   ou masquer un bloc, d’ajouter une activité et d’importer un planning JSON.
   Les données sont synchronisées par compte avec résolution des conflits.
   La notice V1.5 et le contrat de sauvegarde couvrent le nouveau domaine.
-  [Architecture](docs/architecture/ARCHITECTURE.md#calendrier-de-formation-personnel).
+  [PR #94](https://github.com/Vladoche/mon-bprea/pull/94) · [Architecture](docs/architecture/ARCHITECTURE.md#calendrier-de-formation-personnel).
 
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes

@@ -6,6 +6,8 @@ import { personalRecords } from '../helpers/personal-browser.js';
 import { CALENDAR_DB } from '../../assets/export-sources.js';
 import { emptyCalendar } from '../../assets/calendar-model.js';
 
+test.use({ actionTimeout: 10000 });
+
 const path = LOCAL_SITE + 'calendrier.html?month=2026-12';
 const status = page => page.locator('[data-calendar-status]');
 const agenda = page => page.locator('#calendar-agenda-content');
@@ -16,9 +18,6 @@ const month = page => page.getByLabel('Aller au mois');
 const sync = async page => expect(status(page)).toContainText('Calendrier synchronisé');
 const commit = async page => {
   await dialog(page).getByRole('button', { name: 'Enregistrer', exact: true }).click();
-  if (await dialog(page).getByText('Appuie de nouveau', { exact: false }).isVisible()) {
-    await dialog(page).getByRole('button', { name: 'Enregistrer', exact: true }).click();
-  }
   await expect(dialog(page)).toBeHidden();
 };
 
@@ -128,6 +127,7 @@ test('Calendrier personnel, deux comptes, opérations, import et échéances Par
     await expect(dialog(mobile).getByText(/0 période.*1 déjà/)).toBeVisible();
     await mobile.keyboard.press('Escape');
     await event(mobile, 'Import synthétique').click();
+    await expect(dialog(mobile).getByText(/Chevauchement possible avec Noël/)).toBeVisible();
     await dialog(mobile).getByLabel('Titre').fill('Import modifié');
     await commit(mobile);
     await sync(mobile);
@@ -168,7 +168,8 @@ test('Calendrier personnel, deux comptes, opérations, import et échéances Par
     await mobile.getByText('Préparer mes examens', { exact: true }).click();
     await expect(mobile.locator('.exam-preparation').getByText(/Date personnelle indicative/)).toBeVisible();
 
-    await mobile.locator('header').getByRole('button', { name: 'Déconnexion', exact: true }).click();
+    await mobile.goto(LOCAL_SITE + 'profil.html');
+    await mobile.getByRole('button', { name: 'Se déconnecter', exact: true }).click();
     await signInDrill(mobile, a);
     await mobile.goto(path);
     await sync(mobile);
@@ -198,8 +199,11 @@ test('Calendrier hors connexion, conflit de révision et reprise sur un deuxièm
     const calendarRpc = '**/rest/v1/rpc/personal_save_calendar';
     const fail = route => route.abort();
     await page.route(calendarRpc, fail);
+    await page.context().setOffline(true);
     await add(page, 'Édition en attente', '2026-12-19');
     await expect.poll(async () => (await personalRecords(page, CALENDAR_DB))[0]?.draft?.value.events[0]?.title).toBe('Édition en attente');
+    await expect(status(page)).toContainText('Synchronisation en attente');
+    await page.context().setOffline(false);
     await page.reload();
     await expect(event(page, 'Édition en attente')).toBeVisible();
     await add(second, 'Édition synchronisée', '2026-12-20');

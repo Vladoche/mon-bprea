@@ -158,6 +158,7 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
       form.elements.type.value = event?.type ?? 'personnel';
       form.elements.unit.value = event?.unit ?? '';
       showHours(form);
+      showOverlaps(form);
       if (event) {
         try { context.original = JSON.stringify(readForm(form)); }
         catch { /* Historical titles can exceed the length allowed for a new personal title. */ }
@@ -180,7 +181,7 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
       startTime: allDay ? null : field('startTime'), endTime: allDay ? null : field('endTime') });
   }
 
-  function overlaps(form, confirmed = false) {
+  function showOverlaps(form) {
     const warning = form.querySelector('[data-calendar-overlap]');
     let labels = [];
     try {
@@ -188,8 +189,7 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
       labels = data.events.filter(item => item.id !== context.event?.id && calendarOverlaps(item, event)).map(item => item.title);
     } catch { /* Incomplete fields are validated on submit. */ }
     warning.hidden = !labels.length;
-    warning.textContent = labels.length ? `Chevauchement possible avec ${labels.slice(0, 3).join(', ')}${labels.length > 3 ? ' et d’autres activités' : ''}.${confirmed ? ' Appuie de nouveau sur Enregistrer pour confirmer.' : ''}` : '';
-    return labels.length > 0;
+    warning.textContent = labels.length ? `Chevauchement possible avec ${labels.slice(0, 3).join(', ')}${labels.length > 3 ? ' et d’autres activités' : ''}.` : '';
   }
 
   const without = (list, id) => list.filter(item => item.id !== id);
@@ -294,8 +294,7 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
         context.start = form.elements.start.value;
       }
       showHours(form);
-      context.overlapConfirmed = false;
-      overlaps(form);
+      showOverlaps(form);
     }
     if (!change.target.matches('[data-calendar-file]')) return;
     const file = change.target.files[0], current = context, preview = find('preview');
@@ -318,7 +317,9 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
     }
   });
 
-  listen(dialog, 'input', () => { if (context) context.overlapConfirmed = false; });
+  listen(dialog, 'input', event => {
+    if (context?.kind === 'event' && event.target.form) showOverlaps(event.target.form);
+  });
   listen(dialog, 'submit', event => {
     event.preventDefault();
     if (!context) return;
@@ -330,7 +331,6 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
     try {
       const value = readForm(form);
       if (current.original === JSON.stringify(value)) { dialog.close(); return; }
-      if (!current.overlapConfirmed && overlaps(form, true)) { current.overlapConfirmed = true; return; }
       const { event: original, values } = current;
       if (original && !original.localId) {
         void save(current, replaceOverride(values, original.id, { hidden: false, event: value,
