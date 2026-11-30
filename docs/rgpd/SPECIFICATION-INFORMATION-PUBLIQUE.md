@@ -13,8 +13,8 @@ référence la preuve privée `NOTICE-V12-20261120`. La V1.2 est servie par Page
 
 La **V1.4** reprend la capacité de la V1.3 intermédiaire et décrit les choix
 de « Mon parcours BPREA ». Les contrôles de publication s’appliquent à la
-V1.4 selon la même règle qu’à toute version. La V1.2 reste la version publiée
-au dernier relevé du registre.
+V1.4 selon la même règle qu’à toute version. La V1.4 est servie par Pages #68.
+La **V1.5** décrit le calendrier personnel, les imports et la synchronisation.
 
 Depuis la décision du 22 novembre 2026, [la règle permanente](../../AGENTS.md#sécurité-git-et-limites-dintervention) s’applique à toute mise à jour documentaire. Git conserve la source, le HTML et leurs versions antérieures. Pour mettre à jour la notice, éditer [la source Markdown](POLITIQUE-CONFIDENTIALITE-PROJET.md), puis exécuter `npm run build:privacy-notice` et versionner les deux fichiers.
 

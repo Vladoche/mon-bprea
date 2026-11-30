@@ -1,8 +1,10 @@
 import { units } from './content.js';
 import { renderBreadcrumbs } from './breadcrumbs.js';
-import { loadCalendar, parseDate, dateKey, todayKey, eventTypes } from './calendar-data.js';
+import { parseDate, dateKey, todayKey, eventTypes } from './calendar-data.js';
 
-const clean = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+import { coversCalendarDay as coversDay } from './calendar-model.js';
+import { watchCalendar } from './calendar-service.js';
+import { attachCalendarEditor, calendarWorkspaceMarkup, calendarEscape as clean } from './calendar-editor.js';
 const monthFormat = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
 const dayFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const fullDayFormat = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -11,7 +13,7 @@ const controllers = new WeakMap();
 const unitFor = event => units.find(unit => unit.id === event.unit);
 const categoryLabel = event => eventTypes[event.type] + (event.example ? ' · Exemple fictif' : '');
 const eventCount = count => `${count} événement${count > 1 ? 's' : ''}`;
-const coversDay = (event, day) => event.start <= day && event.end >= day;
+const provenance = event => [event.provenance, event.status].filter(Boolean).map(clean).join(' · ');
 
 function dateMarkup(key) {
   return `<time datetime="${key}">${dayFormat.format(parseDate(key))}</time>`;
@@ -34,9 +36,10 @@ function pageMarkup() {
     <header class="page-top wrap calendar-intro">
       ${renderBreadcrumbs('calendar')}
       <h1>Calendrier de formation</h1>
-      <p>Retrouve les cours, les stages, les vacances et les examens de ta formation.</p>
+      <p>Le planning du CFPPA de Tulle-Naves sert de base. Tu peux l’adapter à ta formation avec ton compte.</p>
     </header>
     <div class="wrap calendar-section">
+      ${calendarWorkspaceMarkup()}
       <section class="calendar-board" aria-labelledby="calendar-month-title">
         <div class="calendar-toolbar">
           <h2 id="calendar-month-title" aria-live="polite" aria-atomic="true" tabindex="-1"></h2>
@@ -58,7 +61,7 @@ function pageMarkup() {
         </table>
         <div class="calendar-grid-footer">
           <ul class="calendar-legend" role="list" aria-label="Catégories d’événements">
-            ${Object.entries(eventTypes).map(([type, label]) => `<li class="calendar-category calendar-type-${type}">${label}</li>`).join('')}
+            ${Object.entries(eventTypes).filter(([type]) => ['cours','stage','vacances','examen','dispense','ucare','interruption'].includes(type)).map(([type, label]) => `<li class="calendar-category calendar-type-${type}">${label}</li>`).join('')}
           </ul>
           <a class="calendar-agenda-link" href="#calendar-agenda-title" data-calendar-agenda>Voir l’agenda <span aria-hidden="true">↓</span></a>
           <p class="calendar-grid-note calendar-grid-hint" hidden>Choisis un nombre pour ouvrir l’agenda du jour.</p>
@@ -74,6 +77,12 @@ function pageMarkup() {
         <div class="calendar-feedback"></div>
         <div id="calendar-agenda-content"></div>
       </section>
+      <details class="calendar-exam-tools" hidden>
+        <summary>Préparer mes examens</summary>
+        <section class="exam-preparation" aria-labelledby="exam-heading">
+          <p role="status">Chargement des prochaines échéances…</p>
+        </section>
+      </details>
     </div>
     <dialog class="calendar-dialog" aria-labelledby="calendar-detail-title">
       <div class="calendar-dialog-content" id="calendar-detail-content"></div>
@@ -83,16 +92,16 @@ function pageMarkup() {
     </dialog>`;
 }
 
-function eventButton(event) {
+function eventButton(event, editing) {
   const unit = unitFor(event);
-  const label = `${categoryLabel(event)} : ${event.title}${unit ? `, ${unit.code}` : ''}. Consulter le détail.`;
+  const label = `${categoryLabel(event)} : ${event.title}${unit ? `, ${unit.code}` : ''}. ${editing ? 'Modifier' : 'Consulter le détail'}.`;
   return `<button type="button" class="calendar-event calendar-type-${event.type}" data-calendar-event="${clean(event.id)}" aria-label="${clean(label)}" title="${clean(event.title)}">
     <span class="calendar-event-type">${categoryLabel(event)}${unit ? ` · ${clean(unit.code)}` : ''}</span>
     <span class="calendar-event-title">${clean(event.title)}</span>
   </button>`;
 }
 
-function dayMarkup(day, month, offset, today, inMonth) {
+function dayMarkup(day, month, offset, today, inMonth, editing) {
   const key = dateKey(day);
   const outside = day.getMonth() !== month;
   const current = key === today;
@@ -112,14 +121,14 @@ function dayMarkup(day, month, offset, today, inMonth) {
       ${current && !outside ? '<span class="calendar-today-label" aria-hidden="true">Aujourd’hui</span>' : ''}
     </div>
     ${dayEvents.length ? `
-      <div class="calendar-day-events">${dayEvents.slice(0, 2).map(eventButton).join('')}
+      <div class="calendar-day-events">${dayEvents.slice(0, 2).map(event => eventButton(event, editing)).join('')}
         ${dayEvents.length > 2 ? `<button class="calendar-more" type="button" data-calendar-day="${key}" aria-label="${moreLabel}. ${agendaLabel}">${moreLabel}</button>` : ''}
       </div>
       <button class="calendar-mobile-count ${countStyle}" type="button" data-calendar-day="${key}" aria-label="${agendaLabel}"><span aria-hidden="true">${dayEvents.length}${examples ? '*' : ''}</span></button>` : ''}
   </div></td>`;
 }
 
-function agendaItem(event, first, last) {
+function agendaItem(event, first, last, editing) {
   const unit = unitFor(event);
   return `<li class="calendar-agenda-item calendar-type-${event.type}">
     <div class="calendar-agenda-date">
@@ -129,8 +138,9 @@ function agendaItem(event, first, last) {
     <div class="calendar-agenda-body">
       ${category(event)}
       <h3><button class="calendar-agenda-event" type="button" data-calendar-event="${clean(event.id)}">
-        ${clean(event.title)}<span class="calendar-detail-invitation">Consulter le détail <span aria-hidden="true">→</span></span>
+        ${clean(event.title)}<span class="calendar-detail-invitation">${editing ? 'Modifier' : 'Consulter le détail'} <span aria-hidden="true">→</span></span>
       </button></h3>
+      ${provenance(event) ? `<p class="calendar-provenance">${provenance(event)}</p>` : ''}
       ${unit ? unitLink(unit) : event.type === 'examen' ? '<p>UC non renseignée</p>' : ''}
       ${event.location ? `<p>${clean(event.location)}</p>` : ''}
     </div>
@@ -142,6 +152,11 @@ function detailMarkup(event) {
   return `${category(event)}
     <h2 id="calendar-detail-title" tabindex="-1" autofocus>${clean(event.title)}</h2>
     <p class="calendar-detail-date">${rangeMarkup(event)}</p>
+    ${event.startTime ? `<p>${event.startTime} → ${event.endTime}</p>` : ''}
+    ${provenance(event) ? `<p class="calendar-provenance">${provenance(event)}</p>` : ''}
+    ${event.type === 'confirmation' ? '<p><a class="text-link" href="profil.html#mon-parcours">Configurer mon parcours BPREA</a></p>' : ''}
+    ${event.sourceHours > 0 && event.status !== 'Modifié' ? `<p>${event.sourceHours} h dans le planning de référence</p>` : ''}
+    ${event.excluded?.length ? `<p>Interruption${event.excluded.length > 1 ? 's' : ''} le ${event.excluded.map(dateMarkup).join(', ')}</p>` : ''}
     ${unit || event.type === 'examen' || event.location ? `
       <dl class="calendar-detail-facts">
         ${unit ? `<div><dt>Unité capitalisable</dt><dd>${unitLink(unit)}</dd></div>` : event.type === 'examen' ? '<div><dt>Unité capitalisable</dt><dd>UC non renseignée</dd></div>' : ''}
@@ -172,6 +187,10 @@ export function renderCalendar(root, initialData) {
   let selectedDay = null;
   let returnFocus = null;
   let monthChanged = false;
+  let service, lastView, scope;
+  let linkOpened = false;
+  let examToolsStarted = false;
+  let renderPreparation;
 
   root.innerHTML = pageMarkup();
   const monthTitle = root.querySelector('#calendar-month-title');
@@ -185,8 +204,30 @@ export function renderCalendar(root, initialData) {
   const clearDay = root.querySelector('.calendar-reset');
   const feedback = root.querySelector('.calendar-feedback');
   const sourceFeedback = root.querySelector('.calendar-source-feedback');
-  const dialog = root.querySelector('.calendar-dialog');
+  const dialog = root.querySelector('#calendar-detail-content').closest('dialog');
   const detail = root.querySelector('#calendar-detail-content');
+
+  const editor = attachCalendarEditor(root, signal, () => service, () => selectedDay ??
+    (todayKey().startsWith(dateKey(displayed).slice(0, 7)) ? todayKey() : dateKey(displayed)), refresh);
+
+  const examTools = root.querySelector('.calendar-exam-tools');
+  on(examTools, 'toggle', async () => {
+    if (!examTools.open || examToolsStarted) return;
+    examToolsStarted = true;
+    const panel = examTools.querySelector('.exam-preparation');
+    try {
+      const [exam, courses] = await Promise.all([import('./exam-preparation.js'), import('./course-quiz-service.js')]);
+      const courseService = await courses.getCourseQuizService();
+      if (!signal.aborted) await exam.initExamPreparation(panel, courseService, (consume, examSignal) => {
+        renderPreparation = consume;
+        if (data) consume(data);
+        examSignal.addEventListener('abort', () => { renderPreparation = null; }, { once: true });
+        return { reload: () => service.reload() };
+      });
+    } catch {
+      if (!signal.aborted) panel.textContent = 'La préparation des examens est momentanément indisponible.';
+    }
+  });
 
   function renderAgenda() {
     const available = data && !data.error;
@@ -203,7 +244,7 @@ export function renderCalendar(root, initialData) {
       : data.events.length ? 'Tu peux consulter les dates enregistrées en parcourant les autres mois.'
         : 'Aucune date de formation n’a encore été renseignée.';
     agenda.innerHTML = list.length
-      ? `<ol class="calendar-agenda-list" role="list">${list.map(event => agendaItem(event, first, last)).join('')}</ol>`
+      ? `<ol class="calendar-agenda-list" role="list">${list.map(event => agendaItem(event, first, last, editor.isEditing())).join('')}</ol>`
       : `<div class="calendar-month-empty"><strong>Aucun événement prévu dans ce mois.</strong><p>${explanation}</p></div>`;
   }
 
@@ -214,7 +255,7 @@ export function renderCalendar(root, initialData) {
     const lastDate = new Date(displayed);
     lastDate.setMonth(month + 1, 0);
     last = dateKey(lastDate);
-    inMonth = (data?.events || []).filter(event => event.start <= last && event.end >= first);
+    inMonth = (data?.events || []).filter(event => event.start <= last && event.end >= first && editor.matches(event));
     const label = monthFormat.format(displayed);
     if (monthTitle.textContent !== label) monthTitle.textContent = label;
     monthInput.value = first.slice(0, 7);
@@ -231,18 +272,18 @@ export function renderCalendar(root, initialData) {
         const offset = week * 7 + column;
         const day = new Date(start);
         day.setDate(start.getDate() + offset);
-        return dayMarkup(day, month, offset, today, inMonth);
+        return dayMarkup(day, month, offset, today, inMonth, editor.isEditing());
       }).join('');
       return `<tr>${cells}</tr>`;
     }).join('');
     root.querySelector('.calendar-grid-hint').hidden = !inMonth.length;
     root.querySelector('.calendar-grid-example').hidden = !inMonth.some(event => event.example);
-    selectedDay = null;
+    if (selectedDay && !selectedDay.startsWith(first.slice(0, 7))) selectedDay = null;
     renderAgenda();
   }
 
   function openEvent(event, trigger = null) {
-    if (!event || dialog.open) return;
+    if (!event || dialog.open || (trigger && editor.openEvent(event, trigger))) return;
     returnFocus = trigger || monthTitle;
     detail.innerHTML = detailMarkup(event);
     dialog.showModal();
@@ -250,7 +291,20 @@ export function renderCalendar(root, initialData) {
   }
 
   function showData(nextData) {
+    if (scope !== nextData.scope) {
+      if (dialog.open) dialog.close();
+      detail.replaceChildren();
+      scope = nextData.scope;
+    }
+    examTools.hidden = !nextData.scope;
+    if (examTools.hidden) examTools.open = false;
+    editor.update(nextData);
+    const signature = JSON.stringify([nextData.events, nextData.error, nextData.warnings]);
     data = nextData;
+    renderPreparation?.(data);
+    if (lastView === signature) return;
+    lastView = signature;
+    const focused = root.contains(document.activeElement) ? document.activeElement : null;
     const requestedEvent = data.events.find(event => event.id === query.get('event'));
     if (requestedEvent && !requestedDate && !monthChanged) {
       displayed = parseDate(requestedEvent.start);
@@ -270,22 +324,10 @@ export function renderCalendar(root, initialData) {
       </details>` : '';
     }
     refresh();
-    openEvent(requestedEvent);
-  }
-
-  async function reload(restoreFocus = false) {
-    sourceFeedback.innerHTML = '<p class="calendar-notice calendar-loading" role="status" tabindex="-1">Chargement des événements de formation…</p>';
-    const loading = sourceFeedback.firstElementChild;
-    if (restoreFocus) loading.focus({ preventScroll: true });
-    const nextData = await loadCalendar();
-    if (signal.aborted) return nextData;
-    const hadFocus = document.activeElement === loading;
-    showData(nextData);
-    if (hadFocus && !dialog.open) {
-      const target = sourceFeedback.querySelector('[data-calendar-retry]') || monthTitle;
-      target.focus({ preventScroll: true });
+    if (focused?.dataset.calendarEvent && !focused.isConnected) {
+      root.querySelector(`[data-calendar-event="${CSS.escape(focused.dataset.calendarEvent)}"]`)?.focus({ preventScroll: true });
     }
-    return nextData;
+    if (requestedEvent && !linkOpened) { linkOpened = true; openEvent(requestedEvent); }
   }
 
   function goToMonth(date, control) {
@@ -324,7 +366,11 @@ export function renderCalendar(root, initialData) {
       event.preventDefault();
       showAgenda(null);
     }
-    if (event.target.closest('[data-calendar-retry]')) reload(true);
+    if (event.target.closest('[data-calendar-retry]') && service) {
+      void service.reload().then(() => {
+        if (!signal.aborted) (sourceFeedback.querySelector('[data-calendar-retry]') || monthTitle).focus({ preventScroll: true });
+      });
+    }
   });
 
   on(monthInput, 'change', () => {
@@ -342,9 +388,11 @@ export function renderCalendar(root, initialData) {
   });
 
   if (initialData) {
-    showData({ events: [], warnings: [], ...initialData });
+    showData({ events: [], warnings: [], hidden: [], undated: [], ...initialData });
     return;
   }
   refresh();
-  return reload();
+  sourceFeedback.innerHTML = '<p class="calendar-notice calendar-loading" role="status">Chargement des événements de formation…</p>';
+  service = watchCalendar(showData, signal);
+  window.addEventListener('pagehide', event => { if (!event.persisted) controller.abort(); }, { signal });
 }

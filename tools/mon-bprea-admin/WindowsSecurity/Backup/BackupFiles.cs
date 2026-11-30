@@ -37,14 +37,18 @@ internal static class BackupFiles
         .Where(name => name.StartsWith(MigrationPrefix, StringComparison.Ordinal))
         .Select(name => name[MigrationPrefix.Length..]).Order(StringComparer.Ordinal).ToArray();
     internal sealed record BackupSchema(string[] Migrations, string[] Tables, string Hash);
+    private const string CalendarMigration = "20261130065705_create_calendar_preferences.sql";
     private const string ParcoursMigration = "20261121171000_create_parcours_preferences.sql";
     private const string AppearanceMigration = "20261120092557_appearance_custom_colors.sql";
-    private static readonly string[] PreviousTables = Tables.Where(table => table != "parcours_preferences").ToArray();
+    private static readonly string[] PreviousTables = Tables.Where(table => table != "calendar_preferences").ToArray();
+    private static readonly string[] BeforeParcoursTables = PreviousTables.Where(table => table != "parcours_preferences").ToArray();
     internal static readonly BackupSchema CurrentSchema = Describe(Migrations, Tables);
     internal static readonly BackupSchema PreviousSchema =
-        Describe(Migrations.TakeWhile(name => name != ParcoursMigration).ToArray(), PreviousTables);
+        Describe(Migrations.TakeWhile(name => name != CalendarMigration).ToArray(), PreviousTables);
+    internal static readonly BackupSchema BeforeParcoursSchema =
+        Describe(Migrations.TakeWhile(name => name != ParcoursMigration).ToArray(), BeforeParcoursTables);
     internal static readonly BackupSchema AppearanceBaselineSchema =
-        Describe(Migrations.TakeWhile(name => name != AppearanceMigration).ToArray(), PreviousTables);
+        Describe(Migrations.TakeWhile(name => name != AppearanceMigration).ToArray(), BeforeParcoursTables);
     internal static readonly string SchemaHash = CurrentSchema.Hash;
     internal static readonly string SourceCommit = Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!
         .InformationalVersion.Split('+').Last();
@@ -171,7 +175,7 @@ internal static class BackupFiles
         var manifest = Parse(Read(Path.Combine(generation, Manifest)));
         var proof = Parse(Read(Path.Combine(generation, proofName)));
         var recordedSchemaHash = manifest.GetProperty("schemaHash").GetString();
-        var schema = new[] { CurrentSchema, PreviousSchema, AppearanceBaselineSchema }
+        var schema = new[] { CurrentSchema, PreviousSchema, BeforeParcoursSchema, AppearanceBaselineSchema }
             .FirstOrDefault(candidate => candidate.Hash == recordedSchemaHash) ?? throw new AdminException("backup_evidence");
         var version = manifest.GetProperty("version").GetInt32();
         Require(version is 1 or 2 && manifest.GetProperty("projectRef").GetString() == project

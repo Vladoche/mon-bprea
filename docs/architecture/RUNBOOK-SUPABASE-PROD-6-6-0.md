@@ -254,3 +254,21 @@ et l’accès direct ainsi que l’exécution du RPC sont refusés à `anon` et
 `service_role`. Les contrôles SQL des dix tables antérieures concordent avec
 le relevé préalable. Le point du nouveau schéma a été restauré et reconnu
 par l’Admin. [PR #89](https://github.com/Vladoche/mon-bprea/pull/89).
+
+## Mise en service du calendrier personnel
+
+1. Relever la cible et le schéma effectifs. Avec l’Admin compatible, qualifier
+   la génération pré-migration du schéma Parcours à sept migrations et onze
+   tables. Garder son archive, son manifeste, sa preuve et le journal.
+2. Après l’autorisation d’opération PROD, appliquer la
+   [migration du calendrier](../../supabase/migrations/20261130065705_create_calendar_preferences.sql).
+   Vérifier l’historique, la table supplémentaire, la RLS, le RPC, les droits
+   et la cascade. Le schéma attendu compte huit migrations et douze tables.
+3. Produire la sauvegarde post-migration, la restaurer en cible isolée et
+   comparer catalogue, droits et données applicatives. Vérifier que l’Admin
+   reconnaît la génération courante avec la précédente conservée.
+4. Après autorisation de publication, vérifier l’artefact Pages avec la
+   notice V1.5. Recetter le planning public, le calendrier connecté et les
+   dates dans le Profil selon le [plan de publication](../deploiement/PLAN-PUBLICATION-2027.md).
+   Pour un retour frontend, servir le dernier artefact compatible et conserver
+   les données calendaires derrière les droits existants.

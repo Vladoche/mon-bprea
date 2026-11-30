@@ -49,7 +49,7 @@ L’import visiteur vers un compte est volontaire. Les copies historiques et les
 
 Le lecteur Drill valide les données avant les calculs. L’adaptateur Dashboard reste en lecture seule. Le stockage peut être bloqué, saturé ou contenir un ancien format : les tests vérifient les états d’erreur, la relecture persistée et la conservation des chaînes inconnues. Le repli `localStorage` ne garantit pas une transaction parfaite entre onglets, même lorsque les verrous Web Locks sont utilisés quand ils sont disponibles.
 
-Les semaines Drill et l’anecdote suivent Europe/Paris ; les saisons et ambiances suivent le calendrier et l’heure du navigateur ; les événements sont des dates civiles sans horaire. Les tests fixent l’instant et couvrent les transitions pertinentes sans changer ces conventions. L’expiration des JWT réels conserve le temps réel.
+Les semaines Drill et l’anecdote suivent Europe/Paris ; les saisons et ambiances suivent le calendrier et l’heure du navigateur ; les événements utilisent des dates civiles et peuvent recevoir des horaires personnels. Les tests fixent l’instant et couvrent les transitions pertinentes sans changer ces conventions. L’expiration des JWT réels conserve le temps réel.
 
 ## Chemins, publication et outils
 
@@ -69,14 +69,7 @@ Les flèches gardent une cible de 44 × 44 px et le champ mois reste un
 `input[type="month"]`. Les jours, événements et compteurs tactiles ont leurs
 propres repères. Le lien de la grille mène à l’agenda.
 
-Le fichier **`assets/calendar-events.json`** est la seule source des dates du calendrier et du moteur de préparation aux examens conservé. Il est livré vide :
-
-```json
-{
-  "version": 1,
-  "events": []
-}
-```
+Le fichier [calendar-events.json](../../assets/calendar-events.json) porte les périodes du planning commun. La vue personnelle applique les choix du Parcours et les personnalisations.
 
 Ajoute des objets dans `events`. Exemple **entièrement fictif**, qui ne représente aucune date réelle de formation :
 
@@ -103,14 +96,14 @@ Ajoute des objets dans `events`. Exemple **entièrement fictif**, qui ne représ
 | --- | --- |
 | `id` | Texte obligatoire, unique et stable. |
 | `title` | Intitulé obligatoire, affiché comme du texte (pas de HTML). |
-| `type` | `cours`, `stage`, `vacances` ou `examen`. |
+| `type` | Catégorie déclarée dans [calendar-data.js](../../assets/calendar-data.js), dont les catégories historiques `cours`, `stage`, `vacances` et `examen`. |
 | `start` | Date obligatoire au format strict `YYYY-MM-DD`. |
 | `end` | Facultatif ; même date que `start` si omis. Doit être postérieur ou égal au début. |
 | `unit` | Facultatif : `uc1`, `uc2`, `uc3`, `uc4`, `uc5`, `ucare1` ou `ucare2`. Recommandé pour chaque examen afin d’afficher ses statistiques. |
 | `location`, `description` | Textes facultatifs. Les retours à la ligne de la description sont conservés. |
 | `example` | Booléen facultatif, `false` par défaut. `true` identifie visiblement un exemple fictif et l’exclut toujours du bandeau d’examen. |
 
-Les journées de début **et** de fin sont incluses. Les périodes peuvent chevaucher des mois ou des années. Les dates sont des journées civiles dans le fuseau du navigateur, sans horaires ; le compte à rebours reste exact lors d’un changement d’heure. Pour enregistrer un véritable examen, utilise uniquement les dates communiquées par le centre et omets `example` ou mets-le à `false`.
+Les journées de début **et** de fin sont incluses. Les périodes peuvent chevaucher des mois ou des années. Les dates du planning commun sont des journées civiles dans le fuseau du navigateur ; le compte à rebours reste exact lors d’un changement d’heure. Pour enregistrer un véritable examen, utilise uniquement les dates communiquées par le centre et omets `example` ou mets-le à `false`.
 
 Le calendrier ouvre le mois courant et permet de revenir à aujourd’hui, d’avancer ou de reculer et de choisir directement un mois. Dans la grille compacte, le nombre d’événements ouvre l’agenda du jour. Sur grand écran, la commande de débordement joue le même rôle au-delà de deux événements dans une case. **Voir tout le mois** rétablit l’agenda complet, avec les titres, les périodes et l’accès au dialogue de détail. Un nouvel essai de chargement conserve le mois consulté. Les liens directs gardent leur forme `calendrier.html?month=2027-06`, `?date=2027-06-14` ou `?event=identifiant-evenement`.
 
@@ -118,9 +111,52 @@ Un événement invalide (date impossible, fin avant début, catégorie inconnue,
 
 Les chemins sont relatifs et fonctionnent sous le sous-dossier GitHub Pages. Le workflow copie et versionne les pages et les ressources publiques, y compris ce JSON. La modification se prépare sur la branche dédiée ; **ne pas fusionner vers `main`, pousser vers `main` ou lancer le workflow de publication sans validation préalable**.
 
+## Calendrier de formation personnel
+
+Le [planning de référence](../../assets/calendar-events.json) transcrit ADM-01
+du CFPPA de Tulle-Naves, du 21 septembre 2026 au 25 juin 2027. Ses 40 semaines
+totalisent 1 296 h, dont 280 h pour huit stages. Les heures sont des données de
+source. Les périodes et interruptions utilisent des dates civiles inclusives.
+Aucun horaire journalier ni calendrier individuel officiel n’est déduit du document.
+
+[Le moteur](../../assets/calendar-model.js) compose le planning commun et les
+périodes importées, puis applique le Parcours et les modifications personnelles.
+Les blocs mixtes restent visibles lorsque les autres UC sont filtrées. Le bloc
+2026-S49 affiche « UC1 », « UC1 dispensée » ou « UC1 · Parcours à configurer ».
+Une activité choisie par la personne prime sur cet affichage et garde
+l’identifiant d’origine. Un changement d’UC1 conserve la surcharge et affiche un
+signalement. La restauration recalcule le bloc selon le Profil courant.
+Les UCARE relevées restent des suggestions tant que leur disponibilité et leurs
+fenêtres sont à confirmer. Les dates officielles actives et les dates personnelles
+indicatives viennent des affectations du Parcours. Une épreuve datée remplace
+la fenêtre correspondante dans la vue personnelle. La préparation aux examens depuis le calendrier utilise le même
+moteur pour les échéances. Le formulaire de date écrit dans le Parcours.
+
+Le [modèle JSON](../../assets/calendar-import-2026-2027.json) contient
+`version: 1` et une liste `events`. Chaque période a un `id` stable et
+`referenceId` vaut l’identifiant du bloc à remplacer ou `null` pour une
+période nouvelle. Les bornes sont `AAAA-MM-JJ`. Renseigner les deux heures
+(`HH:MM`) ou deux valeurs `null` pour une journée entière. Pour conserver
+une semaine sans horaires connus, garder les deux valeurs à `null`.
+L’aperçu rejette les fichiers invalides et prévient les doublons. Une période
+déjà importée se modifie dans le calendrier. La vue visiteur consulte le planning
+commun et donne accès au Profil pour configurer le calendrier personnel.
+
+Le document v1 enregistre trois listes indépendantes. Elles contiennent les
+événements ajoutés, les périodes importées et les modifications ou masquages
+par identifiant stable. À l’échelle du service, un instantané versionné permet
+un import et une réinitialisation atomiques. En cas d’édition concurrente, le
+choix porte sur l’instantané intégral. Le cache `mon-bprea-calendar-personal-v1`
+est isolé par environnement, projet et UUID. Il conserve le dernier état
+confirmé et le brouillon à synchroniser. La validation côté serveur, la RLS,
+les droits par colonne et le RPC avec révision et identifiant d’opération
+utilisent les primitives des autres domaines. La cascade Auth couvre la
+nouvelle table. Lors d’une restauration assistée, le brouillon du même compte
+requiert une confirmation de synchronisation dans le calendrier.
+
 ## Comprendre le bandeau de préparation
 
-Depuis PR2, le bandeau et son initialisation sont **retirés de l’accueil** ; aucune autre page ne l’initialise actuellement. Le module `exam-preparation.js` et ses calculs restent conservés et testables ; les paragraphes suivants décrivent son contrat technique en cas d’intégration, sans annoncer un affichage actuel. Le moteur choisit l’examen non fictif en cours ou à venir dont le début est le plus ancien. Une période en cours est donc prioritaire ; après sa date de fin, elle disparaît de la sélection. Si plusieurs périodes commencent ensemble ou sont en cours, un message renvoie au calendrier pour consulter toutes les UC. Le lien du bandeau ouvre le mois du début. Le compte à rebours se met à jour au retour sur l’onglet et au changement de jour (vérification chaque minute).
+Le module de préparation est accessible à la demande depuis le calendrier du compte. Il réutilise les dates personnelles et les sessions officielles issues du Parcours. Le moteur choisit l’examen non fictif en cours ou à venir dont le début est le plus ancien. Une période en cours est donc prioritaire ; après sa date de fin, elle disparaît de la sélection. Si plusieurs périodes commencent ensemble ou sont en cours, un message renvoie au calendrier pour consulter toutes les UC. Le lien du bandeau ouvre le mois du début. Le compte à rebours se met à jour au retour sur l’onglet et au changement de jour (vérification chaque minute).
 
 Les statistiques concernent **les questions des QCM disponibles de l’UC**, et non les cours cochés comme terminés :
 
@@ -138,7 +174,7 @@ Sans examen, sans UC associée, sans QCM disponible ou sans tentative historisé
 
 En visiteur, la clé existante `bprea-demo-progress-v1` reste utilisée. Les champs `done`, `score` (meilleur score) et les autres propriétés sont conservés ; chaque correction ajoute, sous l’identifiant du cours, une entrée à `quizAttempts` contenant `score`, `total` et `completedAt` (date ISO de correction). Les tentatives ne sont pas remplacées lors d’un nouveau QCM. `legacyQuizScore` conserve le meilleur score antérieur à cet historique, sans lui attribuer de date fictive. Les valeurs illisibles sont conservées dans des champs d’archive et exclues des calculs. Les écritures relisent la sauvegarde courante pour préserver les modifications réalisées dans un autre onglet avant l’enregistrement. Le compte configuré utilise un cache personnel IndexedDB par environnement/projet/UUID et ne lit pas cette clé comme progression personnelle.
 
-Les clés `bprea-demo-itk-v1` et `bprea-demo-theme-v1` restent indépendantes. Le calendrier ne modifie aucune donnée utilisateur. En visiteur, aucun résultat n’est envoyé au serveur et le stockage reste propre au navigateur et à l’adresse du site. Dans un compte configuré, cours et QCM sont disponibles sur un autre appareil après confirmation distante ; une panne conserve les opérations sur l’appareil en attente de reprise. Si l’espace local est indisponible ou saturé, le QCM signale que la tentative ne peut pas être conservée. L’historique grandit au fil des corrections, sans purge automatique.
+Les clés `bprea-demo-itk-v1` et `bprea-demo-theme-v1` restent indépendantes. En visiteur, aucun résultat n’est envoyé au serveur et le stockage reste propre au navigateur et à l’adresse du site. Dans un compte configuré, cours et QCM sont disponibles sur un autre appareil après confirmation distante ; une panne conserve les opérations sur l’appareil en attente de reprise. Si l’espace local est indisponible ou saturé, le QCM signale que la tentative ne peut pas être conservée. L’historique grandit au fil des corrections, sans purge automatique.
 
 Les parcours vérifiés et les limites de la vérification sont consignés dans [VALIDATION-LOT1.md](../archives/validations/VALIDATION-LOT1.md).
 
@@ -154,8 +190,7 @@ chaque épreuve a une date indicative ou une session active, et les choix respec
 le minimum d’UCARE éventuellement défini. Une dispense et une épreuve UC1
 simultanées restent modifiables et signalées comme incohérentes.
 
-[Le référentiel JSON v1](../../assets/parcours-catalogue.json) démarre avec les
-deux listes vides. Dans `ucare`, chaque entrée contient `id`, `label`, `active` et
+[Le référentiel JSON v1](../../assets/parcours-catalogue.json) démarre avec trois mentions UCARE inactives issues d’ADM-01 et une liste de sessions vide. Dans `ucare`, chaque entrée contient `id`, `label`, `active` et
 éventuellement `description` et `group`. `ucareMinimum` vaut `null` en l’absence de
 règle. Dans `sessions`, chaque entrée contient `id`, `examId`, `label`, `date` au
 format ISO civil et `active`. Réutiliser les identifiants stables et désactiver

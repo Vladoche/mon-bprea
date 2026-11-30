@@ -8,7 +8,10 @@ Les demandes de copie passent par le contact existant de Mon BPREA. Le
 [circuit de droits](../rgpd/PROCEDURE-DEMANDES-ET-INCIDENTS-PROJET.md) porte
 les décisions applicables. Sur main, #86 ajoute à la copie de compte la table
 `parcours_preferences` si elle est disponible, ainsi que l’instantané et le
-brouillon du cache Parcours.
+brouillon du cache Parcours. La copie inclut également la table facultative
+`calendar_preferences` et le cache du calendrier quand ils sont disponibles.
+Les exports v1 antérieurs restent lisibles. La restauration du même compte
+prépare un brouillon du calendrier à vérifier puis synchroniser explicitement.
 [Contact](../../contact.html) · [Confidentialité](../../confidentialite.html).
 
 **Complément 6.5.4.A :** « Restaurer une sauvegarde » comprend les copies de compte v1 sans changer leur format ni leurs exclusions. [Architecture et matrice](RESTAURATION-DONNEES-PERSONNELLES.md), [preuves](../archives/validations/VALIDATION-LOT6-5-4A.md). Analyse sans écriture, Auth fraîche, même portée et confirmation obligatoires. Les sources absentes/exclues, séries Drill absentes, révisions historiques et manifestes incomplets ne sont pas récupérés intégralement. Une copie partielle ne devient pas une sauvegarde d'Auth ou un dump PostgreSQL restaurable.
@@ -23,7 +26,7 @@ Cette fonctionnalité technique ne traite pas à elle seule toutes les demandes 
 
 | Module | Responsabilité |
 | --- | --- |
-| [export-sources.js](../../assets/export-sources.js) | Tables et colonnes explicites, clés locales autorisées, cinq bases de compte sur main et limites. |
+| [export-sources.js](../../assets/export-sources.js) | Tables et colonnes explicites, clés locales autorisées, six caches de compte et limites. |
 | [export-model.js](../../assets/export-model.js) | Projection récursive par listes de champs, contrôle de propriétaire, enveloppe/dictionnaire, volume et sérialisation. Jamais de copie générique du stockage ou d'un objet session. |
 | [export-transport.js](../../assets/export-transport.js) | SELECT paginés, vérification Auth et JWT fixé à chaque requête, filtres propriétaires, annulation et contrôle de progression. |
 | [export-service.js](../../assets/export-service.js) | Identité/génération, passes bornées, compléments locaux, couverture et invalidation du résultat privé en mémoire. Les abonnés ne reçoivent que l'état et les catégories/comptages. |

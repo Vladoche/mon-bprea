@@ -523,3 +523,85 @@
   .calendar-day-events { display: grid; }
   .calendar-event-title { display: block; }
 }
+
+.calendar-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.calendar-workspace-actions,
+.calendar-workspace-actions > div,
+.calendar-filters,
+.calendar-editor-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.calendar-workspace-actions { justify-content: space-between; }
+.calendar-workspace .btn { max-width: 100%; white-space: normal; }
+.calendar-filters label { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 12rem); }
+.calendar-workspace :is(p, ul) { margin-block: 0; }
+.calendar-status, .calendar-provenance { color: var(--color-muted); }
+.calendar-workspace [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+.calendar-workspace [hidden], .calendar-edit-dialog [hidden] { display: none; }
+.calendar-edit-dialog form { display: grid; gap: var(--space-3); }
+.calendar-edit-dialog label { display: grid; gap: var(--space-1); min-width: 0; }
+.calendar-edit-dialog .calendar-checkbox { display: flex; align-items: center; }
+.calendar-edit-dialog :is(input:not([type="checkbox"]), textarea, select),
+.calendar-filters select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  font: inherit;
+}
+.calendar-form-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--space-2);
+}
+.calendar-edit-dialog [role="alert"]:empty { display: none; }
+.calendar-edit-dialog [role="alert"], .calendar-edit-dialog [data-calendar-overlap] {
+  border-inline-start: 3px solid currentColor;
+  padding-inline-start: var(--space-2);
+}
+.calendar-description { overflow-wrap: anywhere; white-space: pre-wrap; }
+.calendar-type-foad, .calendar-type-sortie {
+  --category-text: var(--color-tone-sky);
+  --category-bg: var(--color-tone-sky-bg);
+}
+.calendar-type-stage-complementaire, .calendar-type-ucare {
+  --category-text: var(--color-tone-green);
+  --category-bg: var(--color-tone-green-bg);
+}
+.calendar-type-interruption, .calendar-type-confirmation {
+  --category-text: var(--color-tone-sand);
+  --category-bg: var(--color-tone-sand-bg);
+}
+.calendar-type-evaluation {
+  --category-text: var(--color-terracotta-text);
+  --category-bg: var(--color-terracotta-soft);
+}
+.calendar-type-dispense, .calendar-type-personnel, .calendar-type-revision {
+  --category-text: var(--color-text);
+  --category-bg: var(--color-surface-soft);
+}
+
+
+.calendar-exam-tools { margin-top: var(--space-4); }
+.calendar-exam-tools .exam-preparation {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}

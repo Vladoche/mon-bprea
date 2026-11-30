@@ -5,12 +5,13 @@ import { validateSettingsDocument } from './settings-model.js';
 import { readScopedRecord } from './personal-idb.js';
 import { changeErasureScope } from './erasure-store.js';
 import { validateParcoursDocument } from './parcours-service.js';
+import { validateCalendarDocument } from './calendar-service.js';
 import { CACHES, VISITOR_SOURCES } from './export-sources.js';
 import { publishPrivacy } from './privacy-events.js';
 
-export const PERSONAL_ERASURE = Object.freeze({ drill: 'Exercices Drill', courses: 'Cours et QCM', botanical: 'Botanique', itk: 'Paramètres ITK', appearance: 'Apparence', parcours: 'Parcours BPREA' });
+export const PERSONAL_ERASURE = Object.freeze({ drill: 'Exercices Drill', courses: 'Cours et QCM', botanical: 'Botanique', itk: 'Paramètres ITK', appearance: 'Apparence', parcours: 'Parcours BPREA', calendar: 'Calendrier personnel' });
 const error = code => Object.assign(new Error(code), { code });
-const validators = { drill: validatePersonalDocument, courses: validateCourses, botanical: validateBotanical, settings: validateSettingsDocument, parcours: validateParcoursDocument };
+const validators = { drill: validatePersonalDocument, courses: validateCourses, botanical: validateBotanical, settings: validateSettingsDocument, parcours: validateParcoursDocument, calendar: validateCalendarDocument };
 const settingsKeys = 'version,scope,values,remote,operations,conflicts,imports,archives,archivedCount,lastReconciledAt'.split(',');
 export async function privacyLock(run) {
   if (!globalThis.navigator?.locks) throw error('locking');

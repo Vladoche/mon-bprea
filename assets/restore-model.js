@@ -74,7 +74,7 @@ export function validateServer(server, userId) {
       for (const field of ['id', 'operation_id', 'series_id', 'attempt_id']) if (Object.hasOwn(row, field)) check(validUUID(row[field]), 'uuid');
       if (name === 'profiles') check(row.pseudo === null || typeof row.pseudo === 'string' && [...row.pseudo].length <= 40);
     }
-    if (['profiles', 'itk_settings', 'appearance_preferences', 'parcours_preferences'].includes(name)) check(rows.length <= 1, 'duplicate');
+    if (['profiles', 'itk_settings', 'appearance_preferences', 'parcours_preferences', 'calendar_preferences'].includes(name)) check(rows.length <= 1, 'duplicate');
   }
   const drill = { series: server.drill_series || [], answers: server.drill_answers || [], training: server.drill_training_attempts || [] };
   remoteDocument(drill, userId);
@@ -89,7 +89,7 @@ export function validateServer(server, userId) {
 function localDocument(domain, source, scope) {
   check(record(source) && source.scope === scope, 'ownership');
   check(source.version === 1, 'version');
-  if (domain === 'parcours') {
+  if (domain === 'parcours' || domain === 'calendar') {
     const projected = projectLocal(domain, source, scope);
     check(projected.omitted === 0 && canonical(projected.data) === canonical(source));
     return source;

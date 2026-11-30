@@ -74,6 +74,9 @@ export async function exercise(pgBin) {
         user_id: user, preferences: { version: 1, uc1: 'attending', units: [], ucare: [], exams: ['uc1'], assignments: {} },
         operation_id: user, base_revision: 0, revision: 1, schema_version: 1, created_at: stamp, updated_at: stamp,
       });
+      rows.calendar_preferences.push({
+        ...rows.parcours_preferences[0], preferences: { version: 1, events: [], overrides: [], imports: [] },
+      });
       for (const [table, values] of Object.entries(rows)) {
         if (table === 'profiles') continue; // créé par le vrai trigger de migration
         for (const row of values) {

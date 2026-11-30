@@ -33,8 +33,8 @@ async function newDevice(browser, student) {
   await signInDrill(page, student); await openMaintenanceFixture(page); await stopOrdinarySync(page);
   await page.unroute(routePattern); return { context, page };
 }
-async function addIntentions(page, scope, ids, { firstSettings = false, botanicalHistory = null } = {}) {
-  await page.evaluate(async ({ scope, ids, stamp, questions, parameters, session, firstSettings, botanicalHistory }) => {
+async function addIntentions(page, scope, ids, { firstSettings = false, botanicalHistory = null, calendarRow = null } = {}) {
+  await page.evaluate(async ({ scope, ids, stamp, questions, parameters, session, firstSettings, botanicalHistory, calendarRow }) => {
     const app = new URL(document.querySelector('script[type=module][src]').src);
     async function module(file) { const url = new URL(`./${file}`, app); url.search = app.search; return import(url.href); }
     const courseModel = await module('course-quiz-model.js'), { createCourseQuizRepository } = await module('course-quiz-store.js');
@@ -43,6 +43,18 @@ async function addIntentions(page, scope, ids, { firstSettings = false, botanica
       courseModel.enqueueImportedQuiz(doc, 'restore-pending-quiz', { score: 0, total: 3, completedAt: stamp }, ids.quiz);
       courseModel.mutateCourse(doc, 'restore-pending-course', false, () => ids.course);
     }); await repo.close();
+    if (calendarRow) {
+      const { createCalendarRepository } = await module('calendar-service.js');
+      const calendar = createCalendarRepository(scope);
+      await calendar.change(doc => {
+        doc.observed = true;
+        doc.remote = calendarRow;
+        const events = calendarRow.preferences.events.map(event => ({ ...event, title: 'Activité restaurée' }));
+        doc.draft = { token: ids.calendar, base: calendarRow.revision, requested: false,
+          value: { ...calendarRow.preferences, events } };
+      });
+      await calendar.close();
+    }
     if (firstSettings) {
       const { createSettingsRepository } = await module('settings-store.js'), { queueSettings } = await module('settings-model.js');
       const settings = createSettingsRepository(scope);
@@ -64,24 +76,24 @@ async function addIntentions(page, scope, ids, { firstSettings = false, botanica
         recordPersonalAnswer(doc, botanicalHistory.answer, () => ids.botanical);
       }); await botanical.close();
     }
-  }, { scope, ids, stamp, questions, parameters: itkParameters, session: botanicalSession('restore-open-session'), firstSettings, botanicalHistory });
+  }, { scope, ids, stamp, questions, parameters: itkParameters, session: botanicalSession('restore-open-session'), firstSettings, botanicalHistory, calendarRow });
 }
 
 test('JSON réel : nouvel appareil A, historiques et intentions manquantes, conflits, relecture JWT et refus A/B/visiteur', async ({ page, browser }) => {
   test.setTimeout(180000); const students = [], contexts = []; let stage = 'comptes éphémères', failure;
   try {
     const a = await createDrillStudent(); students.push(a); const b = await createDrillStudent(); students.push(b);
-    stage = 'dix tables par JWT et témoins B'; await seedPersonalTables(a, 2); await seedPersonalTables(b, 2);
+    stage = 'douze tables par JWT et témoins B'; await seedPersonalTables(a, 2); await seedPersonalTables(b, 2);
     const beforeB = await readPersonalTables(b), seededA = await readPersonalTables(a), scope = personalScope({ environment: 'development', url: a.environment.url, userId: a.userId });
     await configureDrillPage(page, a.environment); await signInDrill(page, a);
     await expect.poll(async () => (await personalRecords(page, CACHES.drill).catch(() => [])).some(doc => doc.remote.series.length === 1)).toBe(true);
     await openMaintenanceFixture(page); await stopOrdinarySync(page);
     await page.route(`${a.environment.url}/rest/v1/rpc/**`, route => route.abort('failed'));
-    const ids = Object.fromEntries(['quiz', 'course', 'answer', 'training', 'botanical'].map(key => [key, randomUUID()]));
+    const ids = Object.fromEntries(['quiz', 'course', 'answer', 'training', 'botanical', 'calendar'].map(key => [key, randomUUID()]));
     const parent = seededA.botanical_sessions[0];
     const botanicalHistory = { sessions: seededA.botanical_sessions, answers: seededA.botanical_answers,
       answer: botanicalAnswer(botanicalSession(parent.session_id, { revision: parent.is_revision, startedAt: parent.started_at }), 2) };
-    stage = 'intentions locales, export JSON réel'; await addIntentions(page, scope, ids, { botanicalHistory }); const file = await exportFile(page);
+    stage = 'intentions locales, export JSON réel'; await addIntentions(page, scope, ids, { botanicalHistory, calendarRow: seededA.calendar_preferences[0] }); const file = await exportFile(page);
     const beforeA = await readPersonalTables(a); expect(beforeA.quiz_attempts.some(row => row.attempt_id === ids.quiz)).toBe(false);
     stage = 'concurrence serveur conservée';
     const old = beforeA.course_states[0];
@@ -104,6 +116,10 @@ test('JSON réel : nouvel appareil A, historiques et intentions manquantes, conf
     expect(after.drill_series[0].id === beforeA.drill_series[0].id).toBe(true);
     const cached = (await personalRecords(fresh.page, CACHES.courses)).find(doc => doc.scope === scope);
     expect(cached.attempts[ids.quiz].score).toBe(0);
+    const calendar = (await personalRecords(fresh.page, CACHES.calendar)).find(doc => doc.scope === scope);
+    expect(calendar.draft.requested).toBe(false);
+    expect(calendar.draft.value.events[0].title).toBe('Activité restaurée');
+    expect(after.calendar_preferences[0].preferences.events[0].title).toBe('Activité de test');
     for (const database of Object.values(CACHES)) expect((await personalRecords(fresh.page, database)).some(doc => doc.scope === scope)).toBe(true);
     expect(JSON.stringify(await readPersonalTables(b)) === JSON.stringify(beforeB)).toBe(true);
     stage = 'reload et seconde importation sans doublon';
