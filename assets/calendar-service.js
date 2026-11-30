@@ -203,7 +203,8 @@ export function watchCalendar(paint, signal) {
   return {
     reload, retry,
     save(scope, previous, value) {
-      return write(scope, 'calendar', previous, (service, doc) => service.saveLocally(doc, value));
+      return write(scope, 'calendar', previous, (service, doc) =>
+        service.saveLocally(doc, value, { requested: doc.draft?.requested ?? true }));
     },
     examDate(scope, previous, examId, personalDate) {
       return write(scope, 'profile', previous, (service, doc) => {

@@ -99,7 +99,7 @@ export function definePersonalSnapshot({ databaseName, table, columns, saveRpc, 
             : { token: crypto.randomUUID(), base, requested: false, value: preferences };
         });
       },
-      saveLocally(previous, value) {
+      saveLocally(previous, value, { requested = true } = {}) {
         const preferences = validateValue(value);
         return change(doc => {
           expectDraft(doc, previous.draft?.token ?? null);
@@ -108,7 +108,7 @@ export function definePersonalSnapshot({ databaseName, table, columns, saveRpc, 
           }
           if (same(doc.draft?.value ?? doc.remote?.preferences ?? emptyValue(), preferences)) return;
           doc.draft = { token: crypto.randomUUID(), base: doc.draft ? doc.draft.base :
-            doc.remote?.revision ?? (doc.observed ? 0 : null), requested: true, value: preferences };
+            doc.remote?.revision ?? (doc.observed ? 0 : null), requested, value: preferences };
         });
       },
       resolveDraft(previous, keep, rebase) {

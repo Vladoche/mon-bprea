@@ -170,6 +170,10 @@ test('Calendrier personnel, deux comptes, opérations, import et échéances Par
 
     await mobile.goto(LOCAL_SITE + 'profil.html');
     await mobile.getByRole('button', { name: 'Se déconnecter', exact: true }).click();
+    await expect(mobile.getByRole('heading', { name: 'Connexion nécessaire' })).toBeVisible();
+    await mobile.goto(path);
+    await expect(event(mobile, 'UC1 · Parcours à configurer')).toBeVisible();
+    await expect(event(mobile, 'Import synthétique')).toHaveCount(0);
     await signInDrill(mobile, a);
     await mobile.goto(path);
     await sync(mobile);

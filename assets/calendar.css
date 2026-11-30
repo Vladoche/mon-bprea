@@ -546,7 +546,13 @@
 }
 .calendar-workspace-actions { justify-content: space-between; }
 .calendar-workspace .btn { max-width: 100%; white-space: normal; }
-.calendar-filters label { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 12rem); }
+.calendar-filters label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 9rem;
+  max-width: 12rem;
+  min-width: 0;
+}
 .calendar-workspace :is(p, ul) { margin-block: 0; }
 .calendar-status, .calendar-provenance { color: var(--color-muted); }
 .calendar-workspace [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }

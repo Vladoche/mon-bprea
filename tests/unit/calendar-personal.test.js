@@ -118,6 +118,19 @@ describe('Composition du calendrier', () => {
     expect(view({ uc1: 'attending', exams: ['uc3'] }).undated[0].status).toBe('Date à confirmer');
   });
 
+  it('présente la date indicative séparément quand une session officielle est choisie', () => {
+    const official = { id: 'session-test', examId: 'uc3', label: 'Session fictive', active: true, date: '2027-06-24' };
+    const parcours = { ...emptyParcours(), exams: ['uc3'], assignments: { uc3: { sessionId: official.id, personalDate: examDate } } };
+    const result = personaliseCalendar(reference, parcours, { ...catalogue, sessions: [official] });
+    expect(result.events.filter(event => event.examId === 'uc3').map(event => event.status)).toEqual([
+      'Date personnelle indicative avec session officielle', 'Session officielle datée',
+    ]);
+    expect(selectUpcomingExams(result.events, '2027-06-20').map(event => event.start)).toEqual(['2027-06-24']);
+    parcours.assignments.uc3.personalDate = official.date;
+    expect(personaliseCalendar(reference, parcours, { ...catalogue, sessions: [official] })
+      .events.filter(event => event.examId === 'uc3')).toHaveLength(1);
+  });
+
   it('importe le modèle une fois, prévisualise et garde des identifiants stables', () => {
     const preview = previewCalendarImport(template, emptyCalendar(), reference.events);
     expect(preview.added).toHaveLength(40);
@@ -137,6 +150,7 @@ describe('Composition du calendrier', () => {
     const event = { ...activity, end: activity.start, startTime: '08:00', endTime: '10:00' };
     expect(calendarOverlaps(event, { ...event, startTime: '10:00', endTime: '11:00' })).toBe(false);
     expect(calendarOverlaps(event, { ...event, startTime: '09:00', endTime: '11:00' })).toBe(true);
+    expect(calendarOverlaps({ ...event, start: '2026-11-29', endTime: '07:00' }, event)).toBe(false);
     expect(calendarOverlaps(block(view({}), 'bprea-2026-s46'), { start: '2026-11-11', end: '2026-11-11' })).toBe(false);
     expect(() => validateCalendar({ ...emptyCalendar(), events: [{ ...event, id: 'x', end: '2026-01-01' }] })).toThrow();
   });
