@@ -1,3 +1,5 @@
+import { quizQuestionCount } from './content.js';
+
 /**
  * Statistiques locales des QCM. Ce module ne lit ni ne modifie localStorage.
  * Les cours marqués « terminés » ne constituent pas une preuve de QCM réalisé.
@@ -72,7 +74,7 @@ export function recordQuizAttempt(previous, { score, total, completedAt } = {}) 
 export function getUnitExamStats(unitId, lessons, progress) {
   const source = isRecord(progress) ? progress : {};
   const unitLessons = Array.isArray(lessons)
-    ? lessons.filter(lesson => isRecord(lesson) && lesson.unit === unitId && Array.isArray(lesson.quiz) && lesson.quiz.length)
+    ? lessons.filter(lesson => isRecord(lesson) && lesson.unit === unitId && quizQuestionCount(lesson))
     : [];
   let availableQuestions = 0;
   let completedQuestions = 0;
@@ -86,7 +88,7 @@ export function getUnitExamStats(unitId, lessons, progress) {
   for (const lesson of unitLessons) {
     if (typeof lesson.id !== 'string' || seen.has(lesson.id)) continue;
     seen.add(lesson.id);
-    const total = lesson.quiz.length;
+    const total = quizQuestionCount(lesson);
     availableQuestions += total;
     const saved = isRecord(source[lesson.id]) ? source[lesson.id] : {};
     if (hasOwn(source, lesson.id) && !isRecord(source[lesson.id])) hasInvalidHistory = true;

@@ -27,14 +27,14 @@ Voir la [validation PR3 lot 3](../validations/VALIDATION-UI-2027-PR3-LOT3.md).
 
 ## Banque livrée et portée pédagogique
 
-[assets/drill-bank.json](../../assets/drill-bank.json) contient **12 QCM UC3**, repris sans changement d’énoncé, d’options, de bonne réponse ou d’explication des quatre cours existants :
+[assets/drill-bank.json](../../assets/drill-bank.json) contient **12 QCM UC3**, repris sans changement d’énoncé, d’options, de bonne réponse ou d’explication des quatre cours existants, et **40 questions UC4**, dix par chapitre comptable. Les références de chaque question UC4 ouvrent la leçon associée.
 
 - [Le cycle de la matière organique](../../cours.html?id=matiere-organique) ;
 - [Le rapport carbone / azote](../../cours.html?id=rapport-cn) ;
 - [La pédofaune et les vers de terre](../../cours.html?id=pedofaune) ;
 - [Pédoflore et indicateurs biologiques](../../cours.html?id=pedoflore).
 
-Ces contenus de démonstration ne constituent pas un référentiel officiel ni une couverture complète de l’UC3. Les autres UC n’ont pas encore de banque ; leur interface indique explicitement « Banque incomplète ». Aucune question n’est dupliquée pour atteindre dix exercices.
+Ces contenus sont des supports de révision indépendants à couverture partielle. L’interface indique « Banque incomplète » dans les unités sans dix questions distinctes. L’[entraînement comptable](ARCHITECTURE.md#entraînement-comptable-uc4) possède ses propres tableaux et corrections et ne contribue pas au Drill.
 
 ## Ajouter ou corriger des questions
 
@@ -109,7 +109,7 @@ La sélection est reproductible pour une même UC, une même semaine et le même
 2. Le départ dans ce paquet avance de dix positions par semaine, avec retour au début si nécessaire.
 3. Les dix questions sélectionnées sont remélangées selon l’UC et la semaine.
 
-Une série ne contient jamais deux fois le même identifiant. Le chevauchement entre deux semaines consécutives est minimal pour la banque disponible : `max(0, 20 − nombre de questions)`. Avec les **12 questions actuelles**, huit questions réapparaissent nécessairement entre deux semaines voisines ; la composition se répète après six semaines, avec un ordre propre à la semaine. Une banque plus large réduit ce chevauchement. Avec exactement dix questions, la composition reste la même et l’ordre varie selon la semaine.
+Une série contient dix identifiants distincts. Le chevauchement entre deux semaines consécutives est `max(0, 20 − nombre de questions)`. Les 12 questions de l’UC3 en font réapparaître huit d’une semaine à l’autre et la composition se répète après six semaines. Les 40 questions de l’UC4 se répartissent en quatre semaines successives disjointes, avant reprise du cycle. Avec exactement dix questions, la composition reste la même et l’ordre varie selon la semaine.
 
 Changer l’ordre du JSON ou la version d’une question ne change pas les identifiants sélectionnés. Ajouter ou retirer des identifiants peut modifier les séries qui n’ont pas encore été commencées. Les séries commencées gardent leur composition et leur contenu sauvegardés.
 

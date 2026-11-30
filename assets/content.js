@@ -1,3 +1,5 @@
+import { accountingLessons } from './content-uc4.js';
+
 /** Contenus de démonstration : à adapter à la progression et aux supports du centre. */
 export const units = [
   { id: 'uc1', code: 'UC 01', title: 'Se situer en tant que professionnel', short: 'Pratiques agricoles, environnement et territoire', icon: 'compass', tone: 'sky' },
@@ -103,7 +105,12 @@ export const lessons = [
       {q:'Le meilleur diagnostic biologique repose sur…',options:['Un seul indicateur','Une combinaison d’indicateurs et le contexte du sol','Uniquement la couleur de la terre'],answer:1,why:'L’activité et la diversité biologiques ne se résument pas à une seule mesure.'},
     ],
   },
+  ...accountingLessons,
 ];
+
+// UC4 quiz payloads are loaded only from their quiz route.
+export const quizQuestionCount = lesson => Array.isArray(lesson.quiz) ? lesson.quiz.length :
+  Number.isSafeInteger(lesson.quizSize) && lesson.quizSize > 0 ? lesson.quizSize : 0;
 
 export const crops = {
   tomate: {name:'Tomate', family:'Solanacées', type:'plant', baseDensity:2.3, densityRange:'2 à 3 plants/m² sous abri ; à adapter au système', weeks:[-7,-2,0,2,5,9,15], tasks:[

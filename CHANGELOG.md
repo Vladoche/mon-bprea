@@ -9,6 +9,12 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
+- **Comptabilité agricole UC4**. Quatre chapitres, quinze leçons et leurs
+  QCM, quarante questions Drill et quinze familles d’exercices interactifs
+  à trois niveaux. Les bilans, plans d’amortissement et journaux se
+  complètent dans le navigateur avec indices et corrections.
+  [PR #97](https://github.com/Vladoche/mon-bprea/pull/97) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours

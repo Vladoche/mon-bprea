@@ -113,7 +113,7 @@ test('progression inconnue : stockage bloqué et banque malformée ne bloquent p
   await expect(page.locator('.daily-fact')).toBeHidden();
   await capture(page, 'pr2-progress-unavailable.png', testInfo);
   await page.locator('[data-learning-unit="uc3"]').click();
-  await expect(page.locator('.lesson-row')).toHaveCount(lessons.length);
+  await expect(page.locator('.lesson-row')).toHaveCount(lessons.filter(lesson => lesson.unit === 'uc3').length);
 });
 
 test('compte A/B : reprise datée, cache hors ligne et historique visiteur préservé', async ({ page }) => {
@@ -202,8 +202,8 @@ for (const [file, label] of [['s-exercer.html', 'practice'], ['outils.html', 'to
   const requests = []; page.on('request', request => requests.push(request.url()));
   await page.goto(prefix + file);
   const links = page.locator('main .hub-link-card');
-  const hrefs = label === 'tools' ? ['itk.html', 'ressources.html', 'reconnaissance-plantes.html'] : ['drill.html', 'tableau-de-bord.html', 'calendrier.html'];
-  await expect(links).toHaveCount(3);
+  const hrefs = label === 'tools' ? ['itk.html', 'ressources.html', 'reconnaissance-plantes.html'] : ['drill.html', 'comptabilite.html', 'tableau-de-bord.html', 'calendrier.html'];
+  await expect(links).toHaveCount(hrefs.length);
   for (const [index, href] of hrefs.entries()) await expect(links.nth(index)).toHaveAttribute('href', href);
   if (label === 'practice') {
     await expect(page.locator('.hub-status')).toContainText('Aucune réponse validée cette semaine');

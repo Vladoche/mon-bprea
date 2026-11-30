@@ -14,6 +14,7 @@ const pageLoaders = {
   itk: () => import('./itk.js').then(({ initItk }) => root => initItk(root, icon)),
   resources: () => import('./resource-library.js').then(module => module.initResources),
   calendar: () => import('./calendar.js').then(module => module.initCalendar),
+  accounting: () => import('./accounting-ui.js').then(module => module.initAccounting),
   drill: () => import('./drill.js').then(module => module.initDrill),
   dashboard: () => import('./dashboard.js').then(module => module.initDashboard),
   botanical: () => import('./botanical.js').then(module => module.initBotanical),
@@ -79,10 +80,12 @@ function unit() {
   import('./resource-library.js').then(({ initUnitResources }) => initUnitResources(resources, u))
     .catch(() => showAssociatedResourceError(resources));
 }
-function course() {
+async function course() {
   const l = lessons.find(item => item.id === params.get('id')) || lessons[0];
   const u = units.find(item => item.id === l.unit);
-  $('#app-main').innerHTML = renderCourse(l, u, lessons, icon);
+  const reading = l.unit === 'uc4' ? (await import('./content-uc4-reading.js')).accountingReadings[l.id] : l.body;
+  if (!reading) throw new Error('Leçon indisponible');
+  $('#app-main').innerHTML = renderCourse(l, u, lessons, icon, reading);
   initCourseReading($('#app-main'));
   const resources = $('#course-resources');
   import('./resource-library.js').then(({ initCourseResources }) => initCourseResources(resources, l))
@@ -113,8 +116,11 @@ function course() {
     if (restoreFocus && [document.body,checkbox].includes(document.activeElement)) checkbox.focus({ preventScroll: true });
   });
 }
-function quizzes() {
-  const l = lessons.find(x => x.id === params.get('id')) || lessons[0];
+async function quizzes() {
+  const lesson = lessons.find(x => x.id === params.get('id')) || lessons[0];
+  const quiz = lesson.unit === 'uc4' ? (await import('./content-uc4-quiz.js')).accountingQuizzes[lesson.id] : lesson.quiz;
+  if (!quiz) throw new Error('QCM indisponible');
+  const l = { ...lesson, quiz };
   let answers = {}, submitted = false, saving = false, attempt = null, savedLocally = false;
   let source = `${progressState.mode}:${progressState.scope}`;
   $('#app-main').innerHTML = renderQuizPage(l, icon);
@@ -275,7 +281,7 @@ async function init(){
     } catch { showPageError(main, page); }
   } else {
     const render = { home, courses: initCourseHub, practice: initPracticeHub, tools: initToolsHub, uc: unit, course, quiz: quizzes }[page] || home;
-    render(main);
+    try { await render(main); } catch { showPageError(main, page); }
   }
   // Render the expanded footer after the initial page content. Hydrating it
   // before the course source resolves briefly filled the viewport with footer

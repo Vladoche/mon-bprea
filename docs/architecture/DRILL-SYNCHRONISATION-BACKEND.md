@@ -30,7 +30,7 @@ première réponse = {
 }
 ```
 
-Ce bloc décrit une structure, pas un document JSON à importer. Une série réelle contient exactement dix snapshots complets. `id` vaut par exemple `uc3__2026-W43`. Les UC reconnues par [content.js](../../assets/content.js) sont `uc1` à `uc5`, `ucare1` et `ucare2` ; la banque livrée comporte douze questions UC3 seulement. Les anciennes séries non terminées restent accessibles et ne bloquent pas les suivantes.
+Ce bloc illustre le format d’une série. Une série réelle contient exactement dix snapshots complets. `id` vaut par exemple `uc3__2026-W43`. Les UC reconnues par [content.js](../../assets/content.js) sont `uc1` à `uc5`, `ucare1` et `ucare2`. Le [mode Drill](MODE-DRILL.md#banque-livrée-et-portée-pédagogique) décrit la couverture de la banque courante. Les anciennes séries non terminées restent accessibles.
 
 Chaque question conserve `id`, `version`, `unit`, `chapter`, `concept`, `type`, `prompt`, `options` avec identifiants et textes, `answer`, `explanation` et `difficulty`. `reference`, `sourceLesson` et `sourceQuestionIndex` sont facultatifs. Seul `single-choice` est accepté actuellement. Une question a au moins deux options distinctes et sa bonne réponse est l'identifiant d'une option, jamais un index numérique. La version d'une question est un entier JavaScript sûr positif. Identifiants de questions et d'options : minuscules, chiffres et tirets, en commençant par une lettre ou un chiffre. Un identifiant comme `constructor` reste une donnée ordinaire ; le lecteur utilise des maps sans prototype et `hasOwn`.
 

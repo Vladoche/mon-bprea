@@ -15,7 +15,7 @@ L’accès personnel du site publié est **sur invitation avec Auth PROD activé
 - **Apparence** : icône clair/sombre dans le header, saisons et ambiances horaires dans Profil → Paramètres ; mémorisation d’appareil volontaire et préférences personnelles synchronisées.
 - **Espace personnel configuré** : activation sur invitation, connexion, récupération assistée et synchronisation des cours, QCM, Drill, botanique, paramètres ITK et apparence. Les demandes de copie, d’effacement et de clôture passent par le [contact officiel](contact.html).
 
-La banque Drill couvre surtout l’UC 03 et les autres UC signalent leur banque incomplète. Le quiz botanique propose 24 plantes réparties entre quatre catégories. Le calendrier affiche les dates de formation renseignées. La banque distribuée est actuellement vide. Les statistiques portent sur les exercices réalisés, sans badge ni récompense. L’ITK et les indices de préparation sont des repères pédagogiques, sans valeur de prescription ou de prédiction de réussite.
+La banque Drill publiée couvre l’UC 03. Le quiz botanique propose 24 plantes réparties entre quatre catégories. Le calendrier affiche les dates de formation renseignées. La banque distribuée est actuellement vide. Les statistiques portent sur les exercices réalisés, sans badge ni récompense. L’ITK et les indices de préparation sont des repères pédagogiques, sans valeur de prescription ou de prédiction de réussite.
 
 ## Démarrer localement
 
@@ -26,6 +26,8 @@ python -m http.server 8000
 ```
 
 Ouvrir [la démo locale](http://localhost:8000). Le serveur HTTP est nécessaire aux modules JavaScript ; l’ouverture directe en `file://` ne convient pas.
+
+L’UC4-A en revue ajoute les cours de comptabilité agricole, des questions Drill et un entraînement interactif accessible depuis l’UC4 ou S’exercer. [État du projet](docs/developpement/ETAT-DU-PROJET.md) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
 Pour développer, utiliser **Node.js 24 LTS** :
 
