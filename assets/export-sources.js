@@ -1,4 +1,7 @@
 // Explicit contracts: never SELECT *, enumerate accounts, or serialize SDK state.
+export const CALENDAR_DB = 'mon-bprea-calendar-personal-v1';
+export const CALENDAR_TABLE = 'calendar_preferences';
+export const calendarColumns = 'user_id,preferences,operation_id,revision,updated_at';
 export const PARCOURS_DB = 'mon-bprea-parcours-personal-v1';
 export const PARCOURS_TABLE = 'parcours_preferences';
 export const parcoursColumns = 'user_id,preferences,operation_id,revision,updated_at';
@@ -21,10 +24,11 @@ export const TABLES = Object.freeze({
     optionalFields: appearanceColorColumns,
   },
   [PARCOURS_TABLE]: { ...table(parcoursColumns, 'user_id', 'P07'), optionalTable: true },
+  [CALENDAR_TABLE]: { ...table(calendarColumns, 'user_id', 'P09'), optionalTable: true },
 });
 export const CACHES = Object.freeze({
   drill: 'mon-bprea-drill-personal-v1', courses: 'mon-bprea-course-quiz-personal-v1',
-  botanical: 'mon-bprea-botanical-personal-v1', settings: 'mon-bprea-settings-personal-v1', parcours: PARCOURS_DB,
+  botanical: 'mon-bprea-botanical-personal-v1', settings: 'mon-bprea-settings-personal-v1', parcours: PARCOURS_DB, calendar: CALENDAR_DB,
 });
 export const VISITOR_SOURCES = Object.freeze({
   drill: { key: 'bprea-demo-drill-v1', label: 'Exercices Drill', inventory: 'D01' },

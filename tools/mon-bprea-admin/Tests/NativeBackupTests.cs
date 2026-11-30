@@ -89,7 +89,7 @@ internal static partial class Program
                 "20261022000100_profiles.sql", "20261024083417_create_drill_sync_schema.sql",
                 "20261025143831_create_personal_data_backend.sql", "20261106093143_restrict_application_service_role.sql",
                 "20261106174551_return_conflict_for_personal_revision.sql", "20261120092557_appearance_custom_colors.sql",
-                "20261121171000_create_parcours_preferences.sql"
+                "20261121171000_create_parcours_preferences.sql", "20261130065705_create_calendar_preferences.sql"
             ];
             Check("release embeds the exact migrations", Migrations.SequenceEqual(expectedMigrations));
             foreach (var migration in AppearanceBaselineSchema.Migrations)
@@ -107,14 +107,21 @@ internal static partial class Program
                     is { Ready: false, Problem: "backup_drift", PreviousPointQualified: false });
 
             _stage = "native-test-pre-migration";
+            await Apply(expectedMigrations[^3]);
             await Apply(expectedMigrations[^2]);
+            await native.Sql(source, $$"""
+                SET request.jwt.claim.sub = '{{RecoveryId}}';
+                INSERT INTO public.parcours_preferences(user_id, preferences, operation_id, base_revision)
+                VALUES ('{{RecoveryId}}', '{"version":1,"uc1":"exempt","units":["uc2"],"ucare":[],"exams":[],"assignments":{} }',
+                  '6b8e33aa-d0f0-4939-9fdf-52092888ee03', 0);
+                """);
             var beforeUpgrade = await PostgresSnapshot.Measure(native, source, data: true, schema: PreviousSchema);
             var previous = Generation("previous-schema");
             await ProductionBackup.CheckRenewalBaseline(native, previous, historical, identity, beforeUpgrade, PreviousSchema, AppearanceBaselineSchema);
             var previousQualification = await Qualify(previous, PreviousSchema, identity, beforeUpgrade);
-            Check("real six-migration backup restores with its own contract",
+            Check("real seven-migration backup restores with its own contract",
                 previousQualification.Status.Ready && Verify(previous, ledger, DateTimeOffset.UtcNow, project, expectedSchema: PreviousSchema).Ready);
-            Check("six-migration manifest lists exactly the pre-migration tables",
+            Check("seven-migration manifest lists exactly the pre-migration tables",
                 Strings(previousQualification.Manifest.GetProperty("tables")).Order(StringComparer.Ordinal)
                     .SequenceEqual(PreviousSchema.Tables.Order(StringComparer.Ordinal)));
             Check("old renewal prerequisite returns drift for this qualified predecessor",
@@ -128,13 +135,13 @@ internal static partial class Program
             await Apply(expectedMigrations[^1]);
             await native.Sql(source, $$"""
                 SET request.jwt.claim.sub = '{{RecoveryId}}';
-                INSERT INTO public.parcours_preferences(user_id, preferences, operation_id, base_revision)
-                VALUES ('{{RecoveryId}}', '{"version":1,"uc1":"exempt","units":["uc2"],"ucare":[],"exams":[],"assignments":{} }',
-                  '6b8e33aa-d0f0-4939-9fdf-52092888ee03', 0);
+                INSERT INTO public.calendar_preferences(user_id, preferences, operation_id, base_revision)
+                VALUES ('{{RecoveryId}}', '{"version":1,"events":[],"imports":[],"overrides":[]}',
+                  'a390d975-7ee2-4dd4-9afc-c93999fe1db3', 0);
                 """);
             var measurements = await PostgresSnapshot.Measure(native, source, data: true);
             string[] expectedTables = [
-                "appearance_preferences", "botanical_answers", "botanical_sessions", "course_states",
+                "appearance_preferences", "botanical_answers", "botanical_sessions", "calendar_preferences", "course_states",
                 "drill_answers", "drill_series", "drill_training_attempts", "itk_settings",
                 "parcours_preferences", "profiles", "quiz_attempts"
             ];
@@ -142,6 +149,8 @@ internal static partial class Program
                 measurements.Rows.EnumerateObject().Select(x => x.Name).Order(StringComparer.Ordinal).SequenceEqual(expectedTables));
             Check("restoration will compare nonempty Parcours preferences",
                 measurements.Rows.GetProperty("parcours_preferences").GetProperty("count").GetInt32() == 1);
+            Check("restoration compares the calendar snapshot",
+                measurements.Rows.GetProperty("calendar_preferences").GetProperty("count").GetInt32() == 1);
             var catalogueTables = measurements.Catalogue.GetProperty("tables");
             Check("catalogue comparison is independent of the object array order",
                 PostgresSnapshot.Same(catalogueTables, JsonSerializer.SerializeToElement(catalogueTables.EnumerateArray().Reverse())));
@@ -158,7 +167,7 @@ internal static partial class Program
             Check("new archive restored and compared", status.Ready && File.Exists(Path.Combine(good, BackupFiles.Evidence)));
             Check("new manifest lists the exact release table set",
                 Strings(manifest.GetProperty("tables")).Order(StringComparer.Ordinal).SequenceEqual(expectedTables));
-            Check("six-migration proof preserved through activation of the new generation",
+            Check("seven-migration proof preserved through activation of the new generation",
                 Read(Path.Combine(previous, BackupFiles.Evidence)) == preservedEvidence);
             Check("expired backup cannot serve as the pre-migration recovery point",
                 Verify(previous, ledger, previousQualification.Point.AddHours(168), project) is { PreviousPointQualified: false });
@@ -280,8 +289,8 @@ internal static partial class Program
             """);
         (string Name, string Change, string Restore)[] cases = [
             ("missing-migration",
-                "DELETE FROM supabase_migrations.schema_migrations WHERE version = '20261121171000';",
-                "INSERT INTO supabase_migrations.schema_migrations VALUES ('20261121171000', 'create_parcours_preferences');"),
+                "DELETE FROM supabase_migrations.schema_migrations WHERE version = '20261130065705';",
+                "INSERT INTO supabase_migrations.schema_migrations VALUES ('20261130065705', 'create_calendar_preferences');"),
             ("unknown-migration",
                 "INSERT INTO supabase_migrations.schema_migrations VALUES ('20261123000000', 'unknown');",
                 "DELETE FROM supabase_migrations.schema_migrations WHERE version = '20261123000000';"),

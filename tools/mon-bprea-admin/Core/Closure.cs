@@ -80,7 +80,7 @@ public static class ClosureContract
 {
     public static IReadOnlyList<string> Tables { get; } = Array.AsReadOnly(new[] {
         "profiles", "drill_series", "drill_answers", "drill_training_attempts", "course_states", "quiz_attempts",
-        "botanical_sessions", "botanical_answers", "itk_settings", "appearance_preferences", "parcours_preferences" });
+        "botanical_sessions", "botanical_answers", "itk_settings", "appearance_preferences", "parcours_preferences", "calendar_preferences" });
     // Canonical signatures include both sides, column order, validation and
     // cascade. Counting eleven alone cannot satisfy this contract.
     internal static readonly string[] ForeignKeys = [
@@ -95,7 +95,8 @@ public static class ClosureContract
         "botanical_answers(user_id,session_id)->public.botanical_sessions(user_id,session_id):cascade:valid",
         "itk_settings(user_id)->auth.users(id):cascade:valid",
         "appearance_preferences(user_id)->auth.users(id):cascade:valid",
-        "parcours_preferences(user_id)->auth.users(id):cascade:valid"
+        "parcours_preferences(user_id)->auth.users(id):cascade:valid",
+        "calendar_preferences(user_id)->auth.users(id):cascade:valid"
     ];
     public static string TargetHash(string email) => Hash(AdminContract.Project + "\0" + AdminContract.NormalizeEmail(email));
     public static string Hash(string text) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
@@ -160,7 +161,7 @@ public sealed partial class AdminSession
         if (e is null)
         {
             blockers.Add("Identité Auth immuable de l’exploitant et habilitation participant non vérifiables par le canal disponible.");
-            blockers.Add("Canal PostgreSQL de confiance absent : dix comptages, onze FK réelles, dépendances supplémentaires, Storage, RLS et permissions non vérifiés.");
+            blockers.Add("Canal PostgreSQL de confiance absent : comptages applicatifs, FK réelles, dépendances supplémentaires, Storage, RLS et permissions non vérifiés.");
             blockers.Add("Sauvegarde, manifeste, restauration isolée et empreinte du journal : liaison technique non vérifiée. Le préflight hors ligne ne suffit pas.");
         }
         else ClosureContract.ValidateEvidence(e, selected, current, ledgerHash, _clock.GetUtcNow());

@@ -1,5 +1,6 @@
 import { units, lessons } from './content.js';
-import { loadCalendar, parseDate, todayKey, daysBetween, selectUpcomingExams } from './calendar-data.js';
+import { parseDate, todayKey, daysBetween, selectUpcomingExams } from './calendar-data.js';
+import { watchCalendar } from './calendar-service.js';
 import { getUnitExamStats } from './exam-stats.js';
 import { getDrillSyncService } from './drill-sync-service.js';
 import { readDashboardData } from './dashboard-data.js';
@@ -44,9 +45,11 @@ function drillMetrics(unit, snapshot, courseSnapshot) {
   return `<div class="exam-drill"><div><h3>Exercices hebdomadaires · ${week.id}</h3><p>${text}</p>${total.completed ? `<p class="exam-drill-total">Historique des exercices hebdomadaires : ${total.completed} réponses comptabilisées, ${total.trainingAttempts} entraînement${total.trainingAttempts > 1 ? 's' : ''} supplémentaire${total.trainingAttempts > 1 ? 's' : ''}.</p>` : ''}${state.warnings.length ? '<p class="exam-method">Certaines données des exercices hebdomadaires sont inexploitables ; elles sont conservées et exclues du bilan. La page des exercices hebdomadaires détaille ces informations.</p>' : ''}<p class="exam-method">Les exercices hebdomadaires sont suivis séparément des QCM de cours et de l’indice ci-dessus, pour éviter de compter deux fois les mêmes questions.</p></div><a class="text-link" href="drill.html?unit=${encodeURIComponent(unit.id)}">${series ? 'Reprendre les exercices hebdomadaires' : 'Ouvrir les exercices hebdomadaires'} →</a></div>`;
 }
 
-export async function initExamPreparation(root, courseService) {
+export async function initExamPreparation(root, courseService, observe = watchCalendar) {
   root.innerHTML = '<p class="exam-loading" role="status">Chargement de la prochaine période d’examen…</p>';
   let data;
+  const calendarController = new AbortController();
+  let calendar;
   let displayedDay;
   let drillService;
   let drillSnapshot;
@@ -66,16 +69,17 @@ export async function initExamPreparation(root, courseService) {
     displayedDay = todayKey();
     if (data.error) {
       replaceMarkup(`<div class="exam-empty"><div><span class="eyebrow">PRÉPARATION AUX EXAMENS</span><h2 id="exam-heading">Calendrier indisponible</h2><p>Impossible de consulter les dates d’examen pour le moment. Tes résultats restent conservés sur cet appareil.</p></div><button class="btn btn-surface" type="button" id="retry-exam-calendar">Réessayer</button></div>`);
-      root.querySelector('#retry-exam-calendar').onclick = async () => {
+      root.querySelector('#retry-exam-calendar').onclick = () => {
         root.innerHTML = '<p class="exam-loading" role="status">Chargement des dates…</p>';
         lastMarkup = '';
-        data = await loadCalendar();
-        render();
+        void calendar.reload();
       };
       return;
     }
     const exams = selectUpcomingExams(data.events, displayedDay);
     const exam = exams[0];
+    const compatibleMetrics = data.accountScope ? courseSnapshot?.scope === data.accountScope
+      : courseSnapshot?.mode === 'visitor';
     const warning = data.warnings.length ? '<p class="exam-data-note">Certaines entrées du calendrier sont incomplètes ou invalides. Les informations affichées peuvent être partielles.</p>' : '';
     if (!exam) {
       replaceMarkup(`<div class="exam-empty"><div><span class="eyebrow">PRÉPARATION AUX EXAMENS</span><h2 id="exam-heading">Chaque étape se prépare à ton rythme.</h2><p>Aucune période d’examen en cours ou à venir n’est enregistrée. Le suivi de préparation apparaîtra lorsqu’une date sera renseignée.</p></div><a class="btn btn-surface" href="calendrier.html">Consulter le calendrier <span aria-hidden="true">→</span></a></div>${warning}`);
@@ -86,18 +90,21 @@ export async function initExamPreparation(root, courseService) {
     const countdown = remaining < 0 ? 'En cours' : remaining === 0 ? 'Début aujourd’hui' : `J − ${remaining}`;
     const period = exam.start === exam.end ? `Le ${formatDate(exam.start)}` : `Du ${formatDate(exam.start)} au ${formatDate(exam.end)}`;
     const concurrent = exams.filter(item => item.id !== exam.id && (remaining <= 0 ? item.start <= displayedDay : item.start === exam.start)).length;
-    replaceMarkup(`<div class="exam-banner-top"><div class="exam-intro"><span class="eyebrow">${remaining < 0 ? 'PÉRIODE D’EXAMEN EN COURS' : 'PROCHAINE PÉRIODE D’EXAMEN'}</span><h2 id="exam-heading">${clean(exam.title)}</h2><p>${unit ? `<a class="text-link" href="uc.html?id=${encodeURIComponent(unit.id)}">${clean(unit.code)}</a> · ` : 'UC non renseignée · '}${period}</p></div><div class="exam-countdown"><strong>${countdown}</strong><span>${remaining > 0 ? `jour${remaining > 1 ? 's' : ''} avant le début` : 'Période enregistrée au calendrier'}</span></div><a class="text-link exam-calendar-link" href="calendrier.html?month=${exam.start.slice(0, 7)}">Voir le calendrier <span aria-hidden="true">→</span></a></div>
-      ${metrics(unit, courseSnapshot, drillSnapshot)}${concurrent ? `<p class="exam-data-note">${concurrent} autre${concurrent > 1 ? 's' : ''} période${concurrent > 1 ? 's' : ''} d’examen ${remaining <= 0 ? 'en cours' : 'prévue' + (concurrent > 1 ? 's' : '') + ' à la même date'} : consulte le calendrier pour toutes les UC.</p>` : ''}${warning}`);
+    replaceMarkup(`<div class="exam-banner-top"><div class="exam-intro"><span class="eyebrow">${remaining < 0 ? 'PÉRIODE D’EXAMEN EN COURS' : 'PROCHAINE PÉRIODE D’EXAMEN'}</span><h2 id="exam-heading">${clean(exam.title)}</h2><p>${unit ? `<a class="text-link" href="uc.html?id=${encodeURIComponent(unit.id)}">${clean(unit.code)}</a> · ` : 'UC non renseignée · '}${period}${exam.status ? ` · ${clean(exam.status)}` : ''}</p></div><div class="exam-countdown"><strong>${countdown}</strong><span>${remaining > 0 ? `jour${remaining > 1 ? 's' : ''} avant le début` : 'Période enregistrée au calendrier'}</span></div><a class="text-link exam-calendar-link" href="calendrier.html?month=${exam.start.slice(0, 7)}">Voir le calendrier <span aria-hidden="true">→</span></a></div>
+      ${metrics(unit, compatibleMetrics ? courseSnapshot : null, compatibleMetrics ? drillSnapshot : null)}${concurrent ? `<p class="exam-data-note">${concurrent} autre${concurrent > 1 ? 's' : ''} période${concurrent > 1 ? 's' : ''} d’examen ${remaining <= 0 ? 'en cours' : 'prévue' + (concurrent > 1 ? 's' : '') + ' à la même date'} : consulte le calendrier pour toutes les UC.</p>` : ''}${warning}`);
   }
+  calendar = observe(value => { data = value; render(); }, calendarController.signal);
   if (courseService) disposals.push(courseService.subscribe(snapshot => { courseSnapshot = snapshot; render(); }));
   getDrillSyncService().then(service => {
     if (!root.isConnected) { service.stop(); return; }
     drillService = service;
     disposals.push(service.subscribe(snapshot => { drillSnapshot = snapshot; render(); }));
   }).catch(() => { drillSnapshot = null; render(); });
-  window.addEventListener('pagehide', () => { disposals.forEach(dispose => dispose()); drillService?.stop(); }, { once: true });
-  data = await loadCalendar();
-  render();
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    calendarController.abort();
+    disposals.forEach(dispose => dispose()); drillService?.stop();
+  });
   // Relire les résultats au retour sur l’accueil, y compris depuis un autre onglet.
   window.addEventListener('storage', event => {
     if (event.key === 'bprea-demo-progress-v1' || event.key === 'bprea-demo-drill-v1' || event.key === null) render();

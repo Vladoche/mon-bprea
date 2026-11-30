@@ -38,7 +38,7 @@ test('Recette C — Clôture réelle après copie : cascades applicatives, B int
   page.on('response', response => { if (response.url().endsWith('/functions/v1/close-account')) closureHttp = response.status(); });
   try {
     const a = await createDrillStudent(); students.push(a); const b = await createDrillStudent(); students.push(b);
-    stage = 'onze tables sous JWT étudiants'; await seedPersonalTables(a, 3); await seedPersonalTables(b, 2);
+    stage = 'douze tables sous JWT étudiants'; await seedPersonalTables(a, 3); await seedPersonalTables(b, 2);
     const beforeA = await readPersonalTables(a), beforeB = await readPersonalTables(b);
     expect(Object.values(beforeA).every(rows => rows.length > 0)).toBe(true);
     const session = (await a.client.auth.getSession()).data.session;
@@ -71,7 +71,9 @@ test('Recette C — Clôture réelle après copie : cascades applicatives, B int
     await page.locator('[data-export-prepare]').click(); await expect(page.locator('[data-export-status]')).toContainText('Copie prête');
     const downloading = page.waitForEvent('download'); await page.locator('[data-export-download]').click();
     const copyPath = await (await downloading).path(), copyText = await readFile(copyPath, 'utf8'), copy = JSON.parse(copyText);
-    expect(copy.sourceScope.userId === a.userId && Object.keys(copy.data.server).length === 11).toBe(true);
+    expect(copy.sourceScope.userId === a.userId).toBe(true);
+    expect(Object.keys(copy.data.server).sort()).toEqual(Object.keys(TABLES).sort());
+    expect(copy.data.server.calendar_preferences[0].preferences.events[0].title).toBe('Activité de test');
     // SQL snapshot orders by identity; export uses creation time + identity for
     // some histories. Compare the same rows, retaining every field and value.
     for (const [name, spec] of Object.entries(TABLES)) {
@@ -102,7 +104,7 @@ test('Recette C — Clôture réelle après copie : cascades applicatives, B int
     await expect(page.locator('[data-closure-status]')).toContainText('n’est pas confirmée');
     await page.locator('[data-closure-retry]').click(); await expect(page.locator('[data-closure-status]')).toContainText('Suppression serveur confirmée');
     await expect(page.locator('[data-closure-status]')).toContainText('Nettoyage local non effectué');
-    stage = 'absence Auth et des onze tables vérifiée avec ancien JWT';
+    stage = 'absence Auth et des douze tables vérifiée avec ancien JWT';
     const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url'));
     expect(claims.exp * 1000 > Date.now()).toBe(true);
     const old = createClient(a.environment.url, a.environment.publishableKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
@@ -145,7 +147,7 @@ test('Recette C — Clôture réelle après copie : cascades applicatives, B int
     expect((await cachedCourse(second, 'state')).mode).toBe('visitor');
     await expect(second.locator('#course-quiz-sync-status')).toContainText('visiteur');
     await expect(second.locator('#mark-done')).not.toBeChecked();
-    stage = 'onze tables toujours absentes et B inchangé après retour réseau';
+    stage = 'douze tables toujours absentes et B inchangé après retour réseau';
     for (const [name, spec] of Object.entries(TABLES)) {
       const result = await old.from(name).select(spec.owner).eq(spec.owner, a.userId); expect(result.error === null && result.data.length === 0).toBe(true);
     }
@@ -196,7 +198,7 @@ test('Clôture assistée native — préflight unitaire, cascades applicatives, 
       inventory: { projectRef: 'mon-bprea-lot6-1-local', observedAt: now, complete: true, publicSignup: false, anonymousSignIn: false,
         // Participants synthétiques représentant la procédure future ; distincts des fictifs DEV réservés à D.
         accounts,
-        dependenciesChecked: true, cascadeCount: 12, storageObjectsForTarget: 0,
+        dependenciesChecked: true, cascadeCount: POLICY.tables.length + 1, storageObjectsForTarget: 0,
         targetRows: Object.fromEntries(POLICY.tables.map(name => [name, beforeA[name].length])) },
       userId: a.userId, confirmUserId: a.userId, identityChecked: true, requestConfirmed: true, exportOffered: true, previousResult: 'none',
       sessionsPlan: 'native-delete-refresh-expiry-check', cachesPlan: 'assisted-per-device', backupsPlan: 'reconcile-before-restore', failurePlan: 'stop-read-state-no-blind-retry',
@@ -223,7 +225,7 @@ test('Clôture assistée native — préflight unitaire, cascades applicatives, 
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
       global: { headers: { Authorization: `Bearer ${session.access_token}` } },
     });
-    stage = 'onze tables et autre participant';
+    stage = 'douze tables et autre participant';
     for (const [name, spec] of Object.entries(TABLES)) {
       const result = await old.from(name).select(spec.owner).eq(spec.owner, a.userId);
       expect(result.error === null && result.data.length === 0).toBe(true);

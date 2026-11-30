@@ -298,6 +298,9 @@ export function initParcours(root, auth, signal) {
 
   open.disabled = false;
   open.addEventListener('click', () => reveal(panel.hidden), { signal });
+  const revealFromLink = () => { if (location.hash === '#mon-parcours') reveal(true); };
+  window.addEventListener('hashchange', revealFromLink, { signal });
+  revealFromLink();
   find('close').addEventListener('click', () => reveal(false), { signal });
   fields.addEventListener('change', event => {
     if (!job || !doc || busy) return;

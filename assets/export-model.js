@@ -1,4 +1,5 @@
-import { TABLES, MAX_BYTES, appearanceColorColumns, PARCOURS_TABLE, fail } from './export-sources.js';
+import { TABLES, MAX_BYTES, appearanceColorColumns, PARCOURS_TABLE, CALENDAR_TABLE, fail } from './export-sources.js';
+import { calendarRow, validateCalendarDocument } from './calendar-service.js';
 import { parcoursRow, validateParcoursDocument } from './parcours-service.js';
 import { validSettingsReceipt } from './settings-model.js';
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -55,6 +56,7 @@ export function project(value, schema, context = { omitted: 0 }, depth = 0) {
 export function projectRow(name, row, userId) {
   const spec = TABLES[name];
   if (!object(row) || row[spec.owner] !== userId) fail('ownership');
+  if (name === CALENDAR_TABLE) return calendarRow(row, userId);
   if (name === PARCOURS_TABLE) return parcoursRow(row, userId);
   if (!spec.fields.every(key => Object.hasOwn(row, key))) fail('invalid');
   if (name === 'appearance_preferences' && appearanceColorColumns.some(key => Object.hasOwn(row, key)) &&
@@ -66,8 +68,9 @@ export function projectRow(name, row, userId) {
 export function projectLocal(domain, document, scope, { allowMapKeys = false } = {}) {
   if (!object(document) || document.scope !== scope) fail('ownership');
   if (document.version !== 1) fail('future');
-  if (domain === 'parcours') {
-    const data = validateParcoursDocument(document, scope);
+  if (domain === 'parcours' || domain === 'calendar') {
+    const validate = domain === 'calendar' ? validateCalendarDocument : validateParcoursDocument;
+    const data = validate(document, scope);
     const extra = (value, projected) => value && projected ? Object.keys(value).filter(key => !Object.hasOwn(projected, key)).length : 0;
     return { data, omitted: extra(document, data) + extra(document.remote, data.remote) + extra(document.draft, data.draft) };
   }

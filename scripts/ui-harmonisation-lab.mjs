@@ -33,7 +33,7 @@ const pages = [
   ['exercices?id=matiere-organique', 'QCM de cours', '#check-quiz'],
   ['drill?unit=uc3&week=2026-W47', 'Drill hebdomadaire', '.drill-intro h1'],
   ['tableau-de-bord?period=all', 'Tableau de bord', '.dashboard-hero h1'],
-  ['calendrier?month=2027-06', 'Calendrier', '.calendar-month-empty'],
+  ['calendrier?month=2027-06', 'Calendrier', '#calendar-agenda-content > :is(.calendar-month-empty, .calendar-agenda-list)'],
   ['itk', 'Générateur ITK', '#itk-form'],
   ['ressources', 'Bibliothèque', '.library-card'],
   ['reconnaissance-plantes', 'Reconnaissance botanique', '[data-start]:enabled'],

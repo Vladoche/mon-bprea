@@ -1,6 +1,10 @@
 {
   "version": 1,
   "ucareMinimum": null,
-  "ucare": [],
+  "ucare": [
+    {"id":"petits-fruits","label":"Petits fruits","active":false,"description":"Intitulé relevé dans ADM-01. Disponibilité et fenêtre à confirmer."},
+    {"id":"semences-plants","label":"Semences et plants","active":false,"description":"Intitulé relevé dans ADM-01. Disponibilité et fenêtre à confirmer."},
+    {"id":"apiculture","label":"Apiculture","active":false,"description":"Intitulé relevé dans ADM-01. Disponibilité et fenêtre à confirmer."}
+  ],
   "sessions": []
 }
