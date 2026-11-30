@@ -154,8 +154,9 @@ export function personaliseCalendar(reference, parcours = emptyParcours(), catal
     const imported = imports.get(source.id);
     imports.delete(source.id);
     const uc1 = source.id === 'bprea-2026-s49';
-    const base = { ...source, ...(imported ? eventDetails(imported) : {}),
-      provenance: imported ? 'Planning individuel importé' : 'Planning de référence' };
+    const provenance = imported ? 'Planning individuel importé' :
+      source.week || source.id.startsWith('interruption-') ? 'Planning de référence' : source.provenance;
+    const base = { ...source, ...(imported ? eventDetails(imported) : {}), provenance };
     if (uc1) {
       [base.title, base.type] = uc1Variants[parcours.uc1];
       if (parcours.uc1 === 'exempt') base.description = 'Cette période est dispensée de formation. Tu peux la remplacer par une activité de ton choix.';
