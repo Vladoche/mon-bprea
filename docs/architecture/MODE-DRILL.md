@@ -109,7 +109,7 @@ La sélection est reproductible pour une même UC, une même semaine et le même
 2. Le départ dans ce paquet avance de dix positions par semaine, avec retour au début si nécessaire.
 3. Les dix questions sélectionnées sont remélangées selon l’UC et la semaine.
 
-Une série ne contient jamais deux fois le même identifiant. Le chevauchement entre deux semaines consécutives est minimal pour la banque disponible : `max(0, 20 − nombre de questions)`. Avec les **12 questions actuelles**, huit questions réapparaissent nécessairement entre deux semaines voisines ; la composition se répète après six semaines, avec un ordre propre à la semaine. Une banque plus large réduit ce chevauchement. Avec exactement dix questions, la composition reste la même et l’ordre varie selon la semaine.
+Une série contient dix identifiants distincts. Le chevauchement entre deux semaines consécutives est `max(0, 20 − nombre de questions)`. Les 12 questions de l’UC3 en font réapparaître huit d’une semaine à l’autre et la composition se répète après six semaines. Les 40 questions de l’UC4 se répartissent en quatre semaines successives disjointes, avant reprise du cycle. Avec exactement dix questions, la composition reste la même et l’ordre varie selon la semaine.
 
 Changer l’ordre du JSON ou la version d’une question ne change pas les identifiants sélectionnés. Ajouter ou retirer des identifiants peut modifier les séries qui n’ont pas encore été commencées. Les séries commencées gardent leur composition et leur contenu sauvegardés.
 

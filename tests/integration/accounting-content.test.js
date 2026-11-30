@@ -60,6 +60,9 @@ it('valide les 40 questions UC4 et les références vers les leçons, avec une s
   const selected = selectWeeklyQuestions(bank.questions, 'uc4', '2026-W49');
   expect(selected).toHaveLength(10);
   expect(new Set(selected.map(question => question.id)).size).toBe(10);
+  const fourWeeks = ['2026-W49', '2026-W50', '2026-W51', '2026-W52'];
+  const rotation = fourWeeks.flatMap(week => selectWeeklyQuestions(bank.questions, 'uc4', week).map(question => question.id));
+  expect(new Set(rotation).size).toBe(40);
 });
 
 it('retrouve la progression et les scores UC4 sans charger les questions', () => {
