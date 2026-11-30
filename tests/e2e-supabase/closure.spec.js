@@ -71,7 +71,9 @@ test('Recette C — Clôture réelle après copie : cascades applicatives, B int
     await page.locator('[data-export-prepare]').click(); await expect(page.locator('[data-export-status]')).toContainText('Copie prête');
     const downloading = page.waitForEvent('download'); await page.locator('[data-export-download]').click();
     const copyPath = await (await downloading).path(), copyText = await readFile(copyPath, 'utf8'), copy = JSON.parse(copyText);
-    expect(copy.sourceScope.userId === a.userId && Object.keys(copy.data.server).length === 11).toBe(true);
+    expect(copy.sourceScope.userId === a.userId).toBe(true);
+    expect(Object.keys(copy.data.server).sort()).toEqual(Object.keys(TABLES).sort());
+    expect(copy.data.server.calendar_preferences[0].preferences.events[0].title).toBe('Activité de test');
     // SQL snapshot orders by identity; export uses creation time + identity for
     // some histories. Compare the same rows, retaining every field and value.
     for (const [name, spec] of Object.entries(TABLES)) {
