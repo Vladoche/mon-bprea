@@ -7,7 +7,7 @@ Il associe un frontend statique sans Node.js à l’exécution, Supabase Auth et
 PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/WinForms.
 
 - [Dépôt GitHub](https://github.com/Vladoche/mon-bprea) et [site Pages](https://vladoche.github.io/mon-bprea/).
-- Git, PR, CI du calendrier et artefact public vérifiés le **30 novembre 2026**.
+- Git, Supabase PROD, Admin Windows et recette Pages vérifiés le **30 novembre 2026**.
 - Le [changelog](../../CHANGELOG.md) conserve les changements et le
   [registre Pages](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages)
   les déploiements. Les validations conservent leurs dates, périmètres et limites.
@@ -16,8 +16,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 | Repère | État vérifié |
 | --- | --- |
-| Dernière fusion vérifiée | [PR #94, calendrier personnel](https://github.com/Vladoche/mon-bprea/pull/94), le 30/11/2026 à 17:07:46 CET. `main` à `dda83d910ff91954e77c2ae9799c00a4e497fd62`. |
-| SHA publié sur Pages le 22/11 | `3a2e8000f5e9efe005fd0c8511ba6f8572f384a9`, issu de la fusion documentaire de la [PR #90](https://github.com/Vladoche/mon-bprea/pull/90) |
+| Référence du déploiement | `main` à `b97cc269636909ed9f31d8beaa41b99d990d6a1a` après la [PR documentaire #95](https://github.com/Vladoche/mon-bprea/pull/95). Le calendrier a été fusionné par la [PR #94](https://github.com/Vladoche/mon-bprea/pull/94) à `dda83d910ff91954e77c2ae9799c00a4e497fd62`. |
 | Fusion du correctif Admin | [#89, requalification des sauvegardes](https://github.com/Vladoche/mon-bprea/pull/89), 22/11/2026 à 16:36:31 UTC |
 | Fusions antérieures depuis Pages #67 | [#83, hygiène Git](https://github.com/Vladoche/mon-bprea/pull/83), [#84, Admin 2.3](https://github.com/Vladoche/mon-bprea/pull/84), [#85, audit technique du lot B](https://github.com/Vladoche/mon-bprea/pull/85), [#86, Mon parcours BPREA](https://github.com/Vladoche/mon-bprea/pull/86), [#87, assainissement documentaire](https://github.com/Vladoche/mon-bprea/pull/87) et [#88, contrôles documentaires automatiques](https://github.com/Vladoche/mon-bprea/pull/88). |
 
@@ -25,9 +24,8 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 | État | Périmètre vérifié le 30 novembre 2026 |
 | --- | --- |
-| **Déployé** | [Pages #68](https://github.com/Vladoche/mon-bprea/actions/runs/45072795727), succès du 22/11 à 21:34:12 UTC. Mon parcours BPREA dans le Profil, améliorations du lot B, notice V1.4 et configuration publique Auth PROD. |
-| **Distribution séparée** | Admin Windows 2.3, contrôle du quota et requalification des sauvegardes. [Guide Admin](../../tools/mon-bprea-admin/README.md). |
-| **Fusionné sur main** | [PR #94, calendrier personnel](https://github.com/Vladoche/mon-bprea/pull/94), migration dédiée et notice V1.5. Leur mise en service reste à programmer. [Contrat et sources](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel). |
+| **Déployé** | [Pages #69](https://github.com/Vladoche/mon-bprea/actions/runs/46467693710), job terminé à 16:57:21 UTC. Planning de 40 semaines, calendrier personnel, notice V1.5 et configuration publique Auth PROD. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
 | **En revue** | [PR #97, comptabilité agricole UC4-A](https://github.com/Vladoche/mon-bprea/pull/97). Quinze cours, quarante nouvelles questions Drill et quinze familles interactives. [Contrat](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) · [Sources et conventions](SOURCES-COMPTABILITE-UC4.md). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
@@ -37,9 +35,9 @@ Parcours et les fichiers de son module. Les inscriptions publiques et anonymes
 restent fermées. Le [registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages)
 conserve la portée du relevé.
 
-La lecture publique du 30/11 a retrouvé le SHA `3a2e8000` sur la page du
-calendrier, la notice V1.4 et un fichier de calendrier public vide. Les cinq
-checks de la [tête de #94](https://github.com/Vladoche/mon-bprea/pull/94/checks)
+Avant le déploiement du 30/11, le calendrier public de #68 servait encore un
+planning vide. Les cinq checks de la
+[tête de #94](https://github.com/Vladoche/mon-bprea/pull/94/checks)
 `9d76bff4d88f3bca00b8bbfc4d70946bf631eab5` ont réussi. La
 [suite Supabase éphémère](https://github.com/Vladoche/mon-bprea/actions/runs/46376724958)
 a exécuté 468 assertions PostgreSQL et 37 parcours Chromium. La
@@ -51,7 +49,7 @@ Les cinq checks de la [tête de #86](https://github.com/Vladoche/mon-bprea/pull/
 `fbd6f23230699dc11ce432ee94671e676b6bbf17` ont réussi. Ils couvrent Qualité,
 Sécurité Auth/RLS sur stack éphémère et Admin Windows. La
 [recette connectée du 08/11](../deploiement/PLAN-PREOUVERTURE-PRIVEE.md#recette-du-seul-compte-exploitant--8-novembre-2026)
-sur Pages #64 reste la dernière preuve détaillée avec le compte exploitant.
+sur Pages #64 conserve la preuve des écritures pédagogiques de cette campagne.
 Le [lot B](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md) couvre le Profil #67
 avec des fixtures Auth en boucle locale et des lectures publiques du site.
 
@@ -62,7 +60,7 @@ fixe les vérifications avant lancement et la recette hébergée.
 
 ## D — Modules
 
-Pages #68 sert les rubriques pédagogiques. Le tableau indique aussi les évolutions fusionnées depuis cette publication.
+Pages #69 sert les rubriques pédagogiques et le calendrier de formation.
 
 | Module | État / dernier jalon majeur | Limites importantes | Référence |
 | --- | --- | --- | --- |
@@ -74,14 +72,14 @@ Pages #68 sert les rubriques pédagogiques. Le tableau indique aussi les évolut
 | Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | Banque UC3 sur Pages, quarante questions UC4 en revue | [Mode Drill](../architecture/MODE-DRILL.md) |
 | Entraînement comptable | Bilans, amortissements et écritures à compléter, en revue | Réponses conservées dans la page ouverte | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | Tableau de bord | Présentation 2027 fusionnée en PR3 lot 4 (#69), statistiques Drill et synthèse partagée | Les indicateurs portent sur les premières réponses validées. [Validation du lot 4](../validations/VALIDATION-UI-2027-PR3-LOT4.md) | [Dashboard](../architecture/DASHBOARD.md) |
-| Calendrier | Quarante semaines transcrites, édition et synchronisation fusionnées dans #94 | Pages #68 sert la grille publique avec une banque d’événements vide. Les disponibilités UCARE et les sessions officielles restent à confirmer. | [Architecture du calendrier](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel) |
+| Calendrier | Quarante semaines publiées et personnalisation synchronisée depuis #69 | Les disponibilités UCARE et les sessions officielles restent à confirmer. Les écritures calendaires et les conflits sont qualifiés sur comptes fictifs. | [Architecture du calendrier](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel) |
 | Générateur ITK | Interface 2027 fusionnée dans #72, génération, CSV, impression et réglages personnels | Repère pédagogique sans prescription | [Validation du générateur](../validations/VALIDATION-UI-2027-PR4-LOT2.md) |
 | Ressources | Bibliothèque, filtres et aperçus (#73). Focus et recherche au tri corrigés sur main (#85) | Références éditoriales à entretenir | [Validation de la bibliothèque](../validations/VALIDATION-UI-2027-PR4-LOT3.md) |
 | Reconnaissance botanique | Refonte 2027 fusionnée dans #74. Photothèque enrichie intégrée dans #76 | 24 plantes et série Légumineuses | [Botanique](../architecture/RECONNAISSANCE-PLANTES.md) |
 | Mon profil | Compte, pseudo et paramètres d’apparence depuis #77 et #81 | Copie, effacement et clôture via le contact officiel | [Auth](../architecture/AUTHENTIFICATION.md) |
 | Mon parcours BPREA | Paramètres du Profil publiés sur Pages #68, migration PROD appliquée le 22/11 | UCARE signalées à confirmer pour le calendrier. Les sessions officielles restent à renseigner | [Architecture](../architecture/ARCHITECTURE.md#mon-parcours-bprea) |
 | Apparence | Luminosité, modes automatique et personnalisé, profils de couleur (#59, #81 et #82) | Mémorisation volontaire en visiteur ; préférences du compte synchronisables | [Thèmes](../architecture/THEMES.md) |
-| Synchronisation | Cours/QCM, Drill, botanique, ITK/apparence et Parcours. Le calendrier synchronisé est fusionné dans #94. | Import volontaire, conflits et opérations en attente conservés ; confirmation distante requise | [Architecture](../architecture/ARCHITECTURE.md#stockage-et-conservation-des-données) |
+| Synchronisation | Cours/QCM, Drill, botanique, ITK/apparence, Parcours et calendrier personnel | Import volontaire, conflits et opérations en attente conservés ; confirmation distante requise | [Architecture](../architecture/ARCHITECTURE.md#stockage-et-conservation-des-données) |
 | Authentification | Activation sur invitation, connexion et récupération assistée ; #49–#51 | Inscription publique/anonyme fermées ; pas de récupération réelle ni isolation A/B PROD recettées | [Auth](../architecture/AUTHENTIFICATION.md) |
 | Admin Windows | 2.3 fusionnée (#84), inventaire complet et contrôle du quota. Renouvellement des invitations expirées depuis 2.2 (#70) | Exécutable non signé. Suppression PROD bloquée | [Guide Admin](../../tools/mon-bprea-admin/README.md) |
 
@@ -96,13 +94,12 @@ Pages #68 sert les rubriques pédagogiques. Le tableau indique aussi les évolut
   [runbook PROD](../architecture/RUNBOOK-SUPABASE-PROD-6-6-0.md).
   La migration de l’apparence a été appliquée le 20 novembre selon la
   [validation #81](../validations/VALIDATION-PROFIL-COULEURS-THEME.md).
-  Le 22 novembre, la migration Parcours a porté PROD à sept migrations et
-  onze tables sous RLS. Le catalogue et les droits concordent avec le contrat
-  indépendant reconstruit. [Relevé de mise en service](../architecture/RUNBOOK-SUPABASE-PROD-6-6-0.md#exécution-du-22-novembre-2026).
-- **Sauvegarde et invitations.** Le 22 novembre, l’Admin a reconnu le point
-  restauré du schéma Parcours sans `backup_drift`. L’inventaire Auth du relevé
-  compte cinq comptes. Les préconditions propres aux invitations continuent
-  de s’appliquer. [Registre de sauvegarde](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-22-novembre-2026).
+  Le 30 novembre, la migration calendrier a porté PROD à huit migrations et
+  douze tables. Le catalogue et les droits concordent avec le contrat
+  reconstruit. [Relevé de mise en service](../architecture/RUNBOOK-SUPABASE-PROD-6-6-0.md#exécution-du-30-novembre-2026).
+- **Sauvegarde et invitations.** L’Admin reconnaît le point restauré du
+  calendrier. Le contrôle de durée des liens d’invitation reste en attente.
+  [Registre de sauvegarde](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026).
 - **Admin Windows.** Le [guide courant](../../tools/mon-bprea-admin/README.md)
   décrit la version 2.3, l’inventaire complet et le renouvellement.
   La durée de 24 h et le renouvellement réel demandent encore leur
@@ -116,8 +113,10 @@ Pages #68 sert les rubriques pédagogiques. Le tableau indique aussi les évolut
 
 ## F — Prochaines actions
 
-1. Qualifier la mise en service du calendrier selon le runbook dédié au schéma et à la sauvegarde. Compléter les référentiels dès disponibilité de sources confirmées. [Procédure](../architecture/RUNBOOK-SUPABASE-PROD-6-6-0.md#mise-en-service-du-calendrier-personnel).
-2. Suivre l’échéance du point de reprise Parcours et consigner la prochaine
-   recette connectée opérateur autorisée. [Plan de publication](../deploiement/PLAN-PUBLICATION-2027.md#phase-b--exécution-future-sous-autorisation).
+1. Poursuivre les contenus pédagogiques UC4. Compléter les référentiels
+   UCARE et sessions dès disponibilité de sources confirmées.
+2. Préparer le renouvellement de la sauvegarde dès le 6 décembre et obtenir
+   un point restauré avant le 7 décembre à 16:54:47 UTC.
+   [Échéances de sauvegarde](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026).
 3. Obtenir les décisions d’ouverture et les autorisations individuelles de
    collecte et d’invitation. [Actions d’exploitation](../deploiement/ARBITRAGES-FINAUX-PREOUVERTURE.md).
