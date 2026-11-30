@@ -1,0 +1,61 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { chapters, families } from '../../assets/accounting-catalog.js';
+import { lessons, quizQuestionCount } from '../../assets/content.js';
+import { accountingQuizzes } from '../../assets/content-uc4-quiz.js';
+import { accountingReadings } from '../../assets/content-uc4-reading.js';
+import { validateDrillQuestion } from '../../assets/drill-bank.js';
+import { selectWeeklyQuestions } from '../../assets/drill-engine.js';
+
+const bank = JSON.parse(readFileSync(new URL('../../assets/drill-bank.json', import.meta.url), 'utf8'));
+const courses = lessons.filter(lesson => lesson.unit === 'uc4');
+
+it('relie les 15 leçons, 45 questions et 15 familles dans le catalogue en service', () => {
+  expect(new Set(lessons.map(lesson => lesson.id)).size).toBe(lessons.length);
+  expect(lessons.filter(lesson => lesson.unit === 'uc3').map(lesson => lesson.id))
+    .toEqual(['matiere-organique', 'rapport-cn', 'pedofaune', 'pedoflore']);
+  expect(courses).toHaveLength(15);
+  expect(chapters.map(chapter => courses.filter(lesson => lesson.chapter === chapter).length)).toEqual([4, 3, 4, 4]);
+  expect(Object.keys(accountingReadings).sort()).toEqual(courses.map(lesson => lesson.id).sort());
+  const practices = new Set();
+  const prompts = new Set();
+  for (const lesson of courses) {
+    const body = accountingReadings[lesson.id];
+    expect(body).toMatch(/Objectif[\s\S]*Comprendre la notion[\s\S]*Appliquer la méthode[\s\S]*Exemple agricole résolu[\s\S]*Erreurs fréquentes/);
+    expect(body + JSON.stringify(lesson)).not.toMatch(/drive\.google\.com|docs\.google\.com|chatgpt\.com\/library|libfile_/);
+    expect(lesson.essentials.length).toBeGreaterThanOrEqual(2);
+    expect(lesson.practice.length).toBeGreaterThan(0);
+    for (const id of lesson.practice) {
+      expect(families.find(family => family.id === id)?.chapter).toBe(chapters.indexOf(lesson.chapter));
+      practices.add(id);
+    }
+    const quiz = accountingQuizzes[lesson.id];
+    expect(quiz).toHaveLength(quizQuestionCount(lesson));
+    expect(quiz).toHaveLength(3);
+    for (const question of quiz) {
+      expect(question.q && question.why && Number.isInteger(question.answer) && question.options[question.answer]).toBeTruthy();
+      expect(new Set(question.options.map(item => item.trim())).size).toBe(question.options.length);
+      prompts.add(question.q);
+    }
+  }
+  expect(prompts.size).toBe(45);
+  expect([...practices].sort()).toEqual(families.map(family => family.id).sort());
+  for (const family of families) expect(courses.find(lesson => lesson.id === family.lesson)?.practice).toContain(family.id);
+});
+
+it('valide les 40 questions UC4 et les références vers les leçons, avec une série de dix', () => {
+  expect(bank.version).toBe(1);
+  expect(bank.questions.every(validateDrillQuestion)).toBe(true);
+  expect(new Set(bank.questions.map(question => question.id)).size).toBe(bank.questions.length);
+  expect(bank.questions.filter(question => question.unit === 'uc3')).toHaveLength(12);
+  const questions = bank.questions.filter(question => question.unit === 'uc4');
+  expect(chapters.map(chapter => questions.filter(question => question.chapter === chapter).length)).toEqual([10, 10, 10, 10]);
+  expect(new Set(questions.map(question => question.prompt)).size).toBe(40);
+  for (const { reference, chapter } of questions) {
+    const course = courses.find(lesson => reference.url === `cours.html?id=${lesson.id}`);
+    expect(course).toMatchObject({ chapter, title: reference.title });
+  }
+  const selected = selectWeeklyQuestions(bank.questions, 'uc4', '2026-W49');
+  expect(selected).toHaveLength(10);
+  expect(new Set(selected.map(question => question.id)).size).toBe(10);
+});

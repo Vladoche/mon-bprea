@@ -14,6 +14,7 @@ Mes cours — mes-cours.html
     Leçons — cours.html?id=…
   S’exercer — s-exercer.html
     Exercices hebdomadaires — drill.html
+    Entraînement comptable — comptabilite.html
     Tableau de bord — tableau-de-bord.html
     Calendrier — calendrier.html
 Outils — outils.html
@@ -61,11 +62,11 @@ Le document porte `version: 1` et une liste `items` contenant les trois entrées
 | `children` | Destinations du groupe S’exercer ou du menu Outils. |
 | `source: "units"` | Groupe Cours par UC rempli depuis `assets/content.js`, sans recopier les intitulés des sept unités dans le JSON. |
 
-L’entrée `courses` contient `groups` : `course-units`, avec `source: "units"`, et `practice`, avec ses trois `children`. L’entrée `tools` possède ses trois `children`. Le lien `href` d’un groupe reste distinct du bouton qui le déplie.
+L’entrée `courses` contient `groups` : `course-units`, avec `source: "units"`, et `practice`, avec ses quatre `children`. L’entrée `tools` possède ses trois `children`. Le lien `href` d’un groupe reste distinct du bouton qui le déplie.
 
 `initNavigation(root, page)`, exporté par `assets/navigation.js`, charge cette configuration et utilise par défaut `document.body.dataset.page`. Si le JSON est inaccessible ou invalide, les liens Accueil, Mes cours et Outils restent proposés par la configuration de repli ; le compte est ensuite rendu par Auth. Le menu ne lit ni n’écrit la progression locale.
 
-Dans Mes cours, le groupe Cours par UC donne accès aux unités. Le groupe S’exercer comporte son propre lien de rubrique et les trois destinations de révision. Le groupe Outils est une autre entrée principale, avec son lien vers `outils.html`, le générateur ITK et la bibliothèque documentaire. Ajouter une destination ne doit pas transformer S’exercer en entrée principale ou placer Outils dans Mes cours.
+Dans Mes cours, le groupe Cours par UC donne accès aux unités. Le groupe S’exercer comporte son propre lien de rubrique et les destinations de révision. Le groupe Outils est une autre entrée principale, avec son lien vers `outils.html`, le générateur ITK et la bibliothèque documentaire. Ajouter une destination ne doit pas transformer S’exercer en entrée principale ou placer Outils dans Mes cours.
 
 Les cours et UC restent définis dans `assets/content.js`, les ressources dans `assets/resources.json`. Changer la navigation ne demande pas de renommer ces objets, leurs pages ou leurs identifiants. Les nouveaux libellés pédagogiques sont indépendants des noms internes des modules et des clés de stockage.
 
@@ -94,7 +95,7 @@ concernée ; le dernier cours revient à son unité. Voir la
 
 **Mes cours** présente les sept UC issues de `units`, avec le nombre réel de cours de `lessons` et un accès à `uc.html?id=…`. Une unité sans cours affiche « À venir ». La progression des cours disponibles est issue de la source vérifiée ; inconnue, elle reste indisponible. L’anecdote est placée après les UC et la page offre un accès à S’exercer sans y imbriquer les outils techniques.
 
-**S’exercer** porte la description « Retrouve tes exercices, tes résultats et ton calendrier de révision. ». La carte principale ouvre les exercices hebdomadaires. Deux cartes secondaires ouvrent le Tableau de bord et le Calendrier. Le fonctionnement interne de ces trois activités reste celui des lots précédents.
+**S’exercer** ouvre en priorité les exercices hebdomadaires. Les autres cartes ouvrent l’entraînement comptable, le Tableau de bord et le Calendrier. L’UC4 mène aussi à l’entraînement et les leçons ouvrent directement la famille correspondant à la notion étudiée.
 
 **Outils** porte la description « Des ressources pour approfondir tes connaissances et préparer tes cultures. ». Ses cartes ouvrent le Générateur ITK, les Ressources documentaires et la Reconnaissance des plantes (`reconnaissance-plantes.html`, page `botanical`). Le jeu possède aussi son entrée dans le sous-menu Outils et le fil **Accueil → Outils → Reconnaissance des plantes**. La grille peut accueillir de futurs outils sans modifier la hiérarchie principale.
 

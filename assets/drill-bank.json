@@ -384,6 +384,1206 @@
       },
       "sourceLesson": "pedoflore",
       "sourceQuestionIndex": 2
+    },
+    {
+      "id": "uc4-drill-analytique-froid",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Affectation analytique",
+      "type": "single-choice",
+      "prompt": "Un local de froid coûte 900 €. L’atelier légumes utilise deux tiers du temps. Quelle part lui affecter selon cette clé ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "300 €"
+        },
+        {
+          "id": "b",
+          "text": "600 €"
+        },
+        {
+          "id": "c",
+          "text": "900 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "900 × 2/3 = 600 €. La clé retenue doit refléter l’usage.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Pourquoi tenir une comptabilité ?",
+        "url": "cours.html?id=uc4-pourquoi-comptabilite"
+      }
+    },
+    {
+      "id": "uc4-drill-budget-echeance",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Décalage de trésorerie",
+      "type": "single-choice",
+      "prompt": "Quel outil permet de vérifier si une dépense de mars peut être payée avant les ventes de mai ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Balance des comptes"
+        },
+        {
+          "id": "b",
+          "text": "Compte de résultat de mars"
+        },
+        {
+          "id": "c",
+          "text": "Budget de trésorerie prévisionnel"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le budget situe à leurs dates les entrées et sorties attendues.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Pourquoi tenir une comptabilité ?",
+        "url": "cours.html?id=uc4-pourquoi-comptabilite"
+      }
+    },
+    {
+      "id": "uc4-drill-facture-releve",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Justificatifs",
+      "type": "single-choice",
+      "prompt": "Quelle pièce fournit le détail HT et TVA d’un achat d’électricité dans ce cas ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La facture d’électricité"
+        },
+        {
+          "id": "b",
+          "text": "Le relevé de banque"
+        },
+        {
+          "id": "c",
+          "text": "L’inventaire des compteurs"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le fournisseur détaille les montants sur la facture. Le relevé renseigne le paiement.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les documents et la chaîne comptable",
+        "url": "cours.html?id=uc4-chaine-comptable"
+      }
+    },
+    {
+      "id": "uc4-drill-chronologie-journal",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Journal",
+      "type": "single-choice",
+      "prompt": "Quel support consulter pour l’ensemble des écritures passées le même jour ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un extrait du compte 512"
+        },
+        {
+          "id": "b",
+          "text": "Le journal"
+        },
+        {
+          "id": "c",
+          "text": "Le bilan"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le journal classe les écritures par date, quel que soit le compte.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les documents et la chaîne comptable",
+        "url": "cours.html?id=uc4-chaine-comptable"
+      }
+    },
+    {
+      "id": "uc4-drill-controle-balance",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Balance",
+      "type": "single-choice",
+      "prompt": "Quel contrôle peut-on faire à partir de la balance ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vérifier le nombre de sacs en stock"
+        },
+        {
+          "id": "b",
+          "text": "Déterminer la date exacte d’un virement"
+        },
+        {
+          "id": "c",
+          "text": "Comparer les totaux débit et crédit des comptes"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La balance récapitule les écritures par compte. Le relevé et le comptage répondent aux autres questions.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les documents et la chaîne comptable",
+        "url": "cours.html?id=uc4-chaine-comptable"
+      }
+    },
+    {
+      "id": "uc4-drill-compte-stocks",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Classe 3",
+      "type": "single-choice",
+      "prompt": "Quel premier chiffre identifie la classe d’un compte de stock ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les stocks et en-cours relèvent de la classe 3.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les classes de comptes",
+        "url": "cours.html?id=uc4-classes-comptes"
+      }
+    },
+    {
+      "id": "uc4-drill-classe-fournisseur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Classe 4",
+      "type": "single-choice",
+      "prompt": "Pourquoi les comptes 401 et 411 appartiennent-ils à la même classe ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ils désignent des comptes financiers"
+        },
+        {
+          "id": "b",
+          "text": "Ils concernent des relations avec des tiers"
+        },
+        {
+          "id": "c",
+          "text": "Ils représentent tous deux une dette"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Fournisseurs et clients sont des tiers. Une dette et une créance ont des sens différents.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les classes de comptes",
+        "url": "cours.html?id=uc4-classes-comptes"
+      }
+    },
+    {
+      "id": "uc4-drill-charge-entretien",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Classe 6",
+      "type": "single-choice",
+      "prompt": "Quelle classe correspond à l’entretien courant d’un broyeur facturé à la ferme ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Classe 2"
+        },
+        {
+          "id": "b",
+          "text": "Classe 5"
+        },
+        {
+          "id": "c",
+          "text": "Classe 6"
+        }
+      ],
+      "answer": "c",
+      "explanation": "L’entretien courant constitue ici une charge, même s’il porte sur un bien immobilisé.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les classes de comptes",
+        "url": "cours.html?id=uc4-classes-comptes"
+      }
+    },
+    {
+      "id": "uc4-drill-periode-charge",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Rattachement",
+      "type": "single-choice",
+      "prompt": "Une réparation effectuée et facturée en décembre est payée en février. Quel exercice supporte la charge ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Celui qui se clôture en décembre"
+        },
+        {
+          "id": "b",
+          "text": "Celui ouvert en janvier"
+        },
+        {
+          "id": "c",
+          "text": "Les deux à parts égales"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La réparation est réalisée en décembre. Son paiement ultérieur solde la dette.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "L’exercice comptable et la notion de patrimoine",
+        "url": "cours.html?id=uc4-exercice-patrimoine"
+      }
+    },
+    {
+      "id": "uc4-drill-photo-banque",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les fondamentaux de la comptabilité",
+      "concept": "Patrimoine à une date",
+      "type": "single-choice",
+      "prompt": "Une banque présente un solde positif de 3 100 € au 31 décembre. Quelle information décrit ce montant ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le total annuel des encaissements"
+        },
+        {
+          "id": "b",
+          "text": "La disponibilité bancaire à cette date"
+        },
+        {
+          "id": "c",
+          "text": "Le résultat annuel"
+        }
+      ],
+      "answer": "b",
+      "explanation": "C’est un poste du patrimoine au 31 décembre, distinct des flux de la période.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "L’exercice comptable et la notion de patrimoine",
+        "url": "cours.html?id=uc4-exercice-patrimoine"
+      }
+    },
+    {
+      "id": "uc4-drill-inventaire-quantite",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Valorisation",
+      "type": "single-choice",
+      "prompt": "L’inventaire compte 75 caisses à 1,60 € l’unité. Quelle valeur reprendre dans cet exercice ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "120 €"
+        },
+        {
+          "id": "b",
+          "text": "76,60 €"
+        },
+        {
+          "id": "c",
+          "text": "46,88 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La valeur totale est 75 × 1,60 €, soit 120 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "L’inventaire de l’exploitation",
+        "url": "cours.html?id=uc4-inventaire"
+      }
+    },
+    {
+      "id": "uc4-drill-inventaire-piece",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Pièce de tiers",
+      "type": "single-choice",
+      "prompt": "Quel document permet de retrouver une somme restant à recevoir d’un client pour un lot livré ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le bon de commande fournisseur"
+        },
+        {
+          "id": "b",
+          "text": "Le tableau d’amortissement"
+        },
+        {
+          "id": "c",
+          "text": "La facture client et son suivi de règlement"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La facture établit la créance. Le suivi indique ce qui a déjà été encaissé.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "L’inventaire de l’exploitation",
+        "url": "cours.html?id=uc4-inventaire"
+      }
+    },
+    {
+      "id": "uc4-drill-inventaire-emprunt",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Capital restant dû",
+      "type": "single-choice",
+      "prompt": "Emprunt initial de 18 000 €, capital remboursé de 4 500 €. Quelle dette principale reste à l’inventaire ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "18 000 €"
+        },
+        {
+          "id": "b",
+          "text": "13 500 €"
+        },
+        {
+          "id": "c",
+          "text": "4 500 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "On déduit le capital déjà remboursé du capital initial.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "L’inventaire de l’exploitation",
+        "url": "cours.html?id=uc4-inventaire"
+      }
+    },
+    {
+      "id": "uc4-drill-immobilise-terre",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Actif immobilisé",
+      "type": "single-choice",
+      "prompt": "Quel poste reçoit une parcelle détenue destinée à la production pendant plusieurs années ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Actif immobilisé"
+        },
+        {
+          "id": "b",
+          "text": "Actif circulant"
+        },
+        {
+          "id": "c",
+          "text": "Capitaux propres"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La parcelle est un emploi durable de l’exploitation.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comprendre les postes de l’actif et du passif",
+        "url": "cours.html?id=uc4-actif-passif"
+      }
+    },
+    {
+      "id": "uc4-drill-capital-augmentation",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Capital d’équilibrage",
+      "type": "single-choice",
+      "prompt": "Actif de 29 400 €, dettes de 8 200 €, aucun autre poste de capitaux propres. Quel capital ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "37 600 €"
+        },
+        {
+          "id": "b",
+          "text": "29 400 €"
+        },
+        {
+          "id": "c",
+          "text": "21 200 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "29 400 − 8 200 = 21 200 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comprendre les postes de l’actif et du passif",
+        "url": "cours.html?id=uc4-actif-passif"
+      }
+    },
+    {
+      "id": "uc4-drill-liquidite-client",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Liquidité",
+      "type": "single-choice",
+      "prompt": "Quel poste est déjà disponible sous forme de moyens de paiement ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une créance réglable dans un mois"
+        },
+        {
+          "id": "b",
+          "text": "Un avoir en banque immédiatement utilisable"
+        },
+        {
+          "id": "c",
+          "text": "Un tracteur qui pourrait être revendu"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’avoir immédiatement disponible est déjà en trésorerie.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comprendre les postes de l’actif et du passif",
+        "url": "cours.html?id=uc4-actif-passif"
+      }
+    },
+    {
+      "id": "uc4-drill-exigibilite-fournisseur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Exigibilité",
+      "type": "single-choice",
+      "prompt": "Que comparer pour identifier la dette à régler en premier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Les dates d’échéance"
+        },
+        {
+          "id": "b",
+          "text": "Les montants HT"
+        },
+        {
+          "id": "c",
+          "text": "Les classes des immobilisations"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’échéance indique quand la dette devient payable selon les conditions retenues.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comprendre les postes de l’actif et du passif",
+        "url": "cours.html?id=uc4-actif-passif"
+      }
+    },
+    {
+      "id": "uc4-drill-bilan-circulant",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Sous-total de l’actif",
+      "type": "single-choice",
+      "prompt": "Stocks 540 €, clients 880 €, banque 1 200 €, matériel 6 000 €. Quel actif circulant ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 420 €"
+        },
+        {
+          "id": "b",
+          "text": "8 620 €"
+        },
+        {
+          "id": "c",
+          "text": "2 620 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le circulant réunit les stocks, créances et banque, soit 540 + 880 + 1 200.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire et vérifier un bilan d’ouverture",
+        "url": "cours.html?id=uc4-construire-bilan"
+      }
+    },
+    {
+      "id": "uc4-drill-bilan-double-compte",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Contrôle de l’inventaire",
+      "type": "single-choice",
+      "prompt": "Le même matériel de 2 400 € a été repris deux fois. Quel contrôle repère directement l’erreur ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Comparer les dates de deux relevés bancaires"
+        },
+        {
+          "id": "b",
+          "text": "Rapprocher chaque ligne avec l’inventaire"
+        },
+        {
+          "id": "c",
+          "text": "Contrôler seulement l’égalité actif et passif"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La comparaison poste par poste expose le doublon, même si le capital compense l’écart.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire et vérifier un bilan d’ouverture",
+        "url": "cours.html?id=uc4-construire-bilan"
+      }
+    },
+    {
+      "id": "uc4-drill-bilan-financements",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "L’inventaire et le bilan d’ouverture",
+      "concept": "Total du passif",
+      "type": "single-choice",
+      "prompt": "Capital de 26 000 €, emprunt de 11 000 €, fournisseur à payer de 800 €. Quel total au passif ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "37 800 €"
+        },
+        {
+          "id": "b",
+          "text": "14 200 €"
+        },
+        {
+          "id": "c",
+          "text": "37 000 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le passif additionne le capital et les deux dettes.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire et vérifier un bilan d’ouverture",
+        "url": "cours.html?id=uc4-construire-bilan"
+      }
+    },
+    {
+      "id": "uc4-drill-acquisition-durable",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Immobilisation",
+      "type": "single-choice",
+      "prompt": "Quel achat correspond à un bien amortissable dans le cas indiqué ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une recharge utilisée intégralement cette semaine"
+        },
+        {
+          "id": "b",
+          "text": "Un terrain nu utilisé sans limite prévisible"
+        },
+        {
+          "id": "c",
+          "text": "Une doseuse utilisée pendant quatre ans"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La doseuse constitue un actif durable à utilisation limitée.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Immobilisations et principe de l’amortissement",
+        "url": "cours.html?id=uc4-immobilisations"
+      }
+    },
+    {
+      "id": "uc4-drill-charge-reparation",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Charge courante",
+      "type": "single-choice",
+      "prompt": "Une visite d’entretien conserve une pompe en état sans prolonger son usage prévu. Quel traitement retenir dans ce cas ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une charge d’entretien"
+        },
+        {
+          "id": "b",
+          "text": "Une immobilisation nouvelle"
+        },
+        {
+          "id": "c",
+          "text": "Une diminution du coût brut de la pompe"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La visite correspond à l’entretien courant de la période.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Immobilisations et principe de l’amortissement",
+        "url": "cours.html?id=uc4-immobilisations"
+      }
+    },
+    {
+      "id": "uc4-drill-dotation-bilan",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Effet de l’amortissement",
+      "type": "single-choice",
+      "prompt": "Quelle combinaison décrit la dotation de l’année dans le cas simple ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elle augmente le résultat et la VNC"
+        },
+        {
+          "id": "b",
+          "text": "Elle réduit le résultat et la VNC"
+        },
+        {
+          "id": "c",
+          "text": "Elle réduit seulement le solde bancaire"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La dotation est une charge. Le cumul accru réduit la VNC.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Immobilisations et principe de l’amortissement",
+        "url": "cours.html?id=uc4-immobilisations"
+      }
+    },
+    {
+      "id": "uc4-drill-taux-quatre",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Taux linéaire",
+      "type": "single-choice",
+      "prompt": "Quelle durée correspond à un taux linéaire de 25 % par an ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 ans"
+        },
+        {
+          "id": "b",
+          "text": "5 ans"
+        },
+        {
+          "id": "c",
+          "text": "4 ans"
+        }
+      ],
+      "answer": "c",
+      "explanation": "100 ÷ 25 = 4 années.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "L’amortissement linéaire et la VNC",
+        "url": "cours.html?id=uc4-lineaire-vnc"
+      }
+    },
+    {
+      "id": "uc4-drill-annuite-residuelle",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Annuité pleine",
+      "type": "single-choice",
+      "prompt": "Brut 7 700 €, résiduel 700 €, durée 7 ans. Quelle annuité théorique pleine ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 000 €"
+        },
+        {
+          "id": "b",
+          "text": "1 100 €"
+        },
+        {
+          "id": "c",
+          "text": "700 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La base est 7 000 €, répartie sur sept années.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "L’amortissement linéaire et la VNC",
+        "url": "cours.html?id=uc4-lineaire-vnc"
+      }
+    },
+    {
+      "id": "uc4-drill-vnc-trois-ans",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Cumul linéaire",
+      "type": "single-choice",
+      "prompt": "Une laveuse de 4 800 € sur six ans, résiduel nul, a servi trois années entières. Quel cumul ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "800 €"
+        },
+        {
+          "id": "b",
+          "text": "2 400 €"
+        },
+        {
+          "id": "c",
+          "text": "4 000 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "800 € par année entière donnent 2 400 € de cumul.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "L’amortissement linéaire et la VNC",
+        "url": "cours.html?id=uc4-lineaire-vnc"
+      }
+    },
+    {
+      "id": "uc4-drill-prorata-debut-mois",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Décompte 30/360",
+      "type": "single-choice",
+      "prompt": "Mise en service le 1er octobre. Combien de jours jusqu’à la clôture en convention inclusive 30/360 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60"
+        },
+        {
+          "id": "b",
+          "text": "91"
+        },
+        {
+          "id": "c",
+          "text": "90"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Octobre, novembre et décembre contribuent chacun 30 jours.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Le prorata temporis",
+        "url": "cours.html?id=uc4-prorata"
+      }
+    },
+    {
+      "id": "uc4-drill-prorata-fin-fevrier",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Fin de février",
+      "type": "single-choice",
+      "prompt": "Le 29/02/2028 est le dernier jour du mois. Combien de jours reste-t-il ce mois selon la convention du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 jour"
+        },
+        {
+          "id": "b",
+          "text": "2 jours"
+        },
+        {
+          "id": "c",
+          "text": "0 jour"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le dernier jour de février devient le jour 30. Le jour de mise en service est inclus.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Le prorata temporis",
+        "url": "cours.html?id=uc4-prorata"
+      }
+    },
+    {
+      "id": "uc4-drill-annuite-centimes",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Arrondi du cumul",
+      "type": "single-choice",
+      "prompt": "Base de 100 € sur trois années pleines. Avec arrondi des cumuls, quelle annuité en année 2 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "33,33 €"
+        },
+        {
+          "id": "b",
+          "text": "33,34 €"
+        },
+        {
+          "id": "c",
+          "text": "66,67 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "66,67 € de cumul voulu moins 33,33 € déjà comptés donnent 33,34 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire un tableau d’amortissement",
+        "url": "cours.html?id=uc4-tableau-amortissement"
+      }
+    },
+    {
+      "id": "uc4-drill-somme-parc",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Dotations du parc",
+      "type": "single-choice",
+      "prompt": "Un outil a une dotation de 660 €, un second de 451,30 €. Quel total de dotations ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 101,30 €"
+        },
+        {
+          "id": "b",
+          "text": "208,70 €"
+        },
+        {
+          "id": "c",
+          "text": "1 111,30 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Additionner les dotations de la même période donne 1 111,30 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire un tableau d’amortissement",
+        "url": "cours.html?id=uc4-tableau-amortissement"
+      }
+    },
+    {
+      "id": "uc4-drill-tiers-credit",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Sens du règlement",
+      "type": "single-choice",
+      "prompt": "Quel mouvement éteint une créance client dans le compte 411 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un crédit"
+        },
+        {
+          "id": "b",
+          "text": "Un débit"
+        },
+        {
+          "id": "c",
+          "text": "Une augmentation du compte de vente"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La créance est un actif. Le crédit du compte client la fait diminuer.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comprendre le débit et le crédit",
+        "url": "cours.html?id=uc4-debit-credit"
+      }
+    },
+    {
+      "id": "uc4-drill-banque-debit",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Mouvement de banque",
+      "type": "single-choice",
+      "prompt": "Quel sens prend 512 à l’encaissement d’un virement client ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le crédit"
+        },
+        {
+          "id": "b",
+          "text": "Le débit"
+        },
+        {
+          "id": "c",
+          "text": "Aucun, seul 411 bouge"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’encaissement augmente la banque. Le compte 512 est débité.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comprendre le débit et le crédit",
+        "url": "cours.html?id=uc4-debit-credit"
+      }
+    },
+    {
+      "id": "uc4-drill-fournisseur-materiel",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Fournisseur d’immobilisation",
+      "type": "single-choice",
+      "prompt": "Quel compte créditer à l’achat à terme d’un équipement durable dans le cas du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "401"
+        },
+        {
+          "id": "b",
+          "text": "512"
+        },
+        {
+          "id": "c",
+          "text": "404"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le compte 404 suit les dettes dues aux fournisseurs d’immobilisations.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Enregistrer un achat ou une vente",
+        "url": "cours.html?id=uc4-achats-ventes"
+      }
+    },
+    {
+      "id": "uc4-drill-vente-comptant",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Vente sans TVA",
+      "type": "single-choice",
+      "prompt": "Vente de produits finis payée immédiatement en banque, sans TVA et en saisie directe. Quelle écriture ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Débit 512 et crédit 701"
+        },
+        {
+          "id": "b",
+          "text": "Débit 701 et crédit 512"
+        },
+        {
+          "id": "c",
+          "text": "Débit 411 et crédit 512"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le produit augmente au crédit et la banque augmente au débit.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Enregistrer un achat ou une vente",
+        "url": "cours.html?id=uc4-achats-ventes"
+      }
+    },
+    {
+      "id": "uc4-drill-achat-a-terme",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Achat sans TVA",
+      "type": "single-choice",
+      "prompt": "L’achat à terme de 138 € d’électricité, sans TVA dans ce cas, comporte quelle ligne au crédit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "512 pour 138 €"
+        },
+        {
+          "id": "b",
+          "text": "401 pour 138 €"
+        },
+        {
+          "id": "c",
+          "text": "606 pour 138 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le fournisseur est crédité car la facture reste à payer.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Enregistrer un achat ou une vente",
+        "url": "cours.html?id=uc4-achats-ventes"
+      }
+    },
+    {
+      "id": "uc4-drill-tva-cinquante-cinq",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Calcul de TVA",
+      "type": "single-choice",
+      "prompt": "Pour un cas dont le taux fourni est 5,5 %, quelle TVA sur 160 € HT ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5,50 €"
+        },
+        {
+          "id": "b",
+          "text": "16,00 €"
+        },
+        {
+          "id": "c",
+          "text": "8,80 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "160 × 0,055 = 8,80 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "La TVA dans une écriture comptable",
+        "url": "cours.html?id=uc4-tva"
+      }
+    },
+    {
+      "id": "uc4-drill-tva-ht",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Retrouver le HT",
+      "type": "single-choice",
+      "prompt": "TTC 198 €, taux fourni 10 %. Quel est le HT ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "180 €"
+        },
+        {
+          "id": "b",
+          "text": "178,20 €"
+        },
+        {
+          "id": "c",
+          "text": "188 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "198 ÷ 1,10 = 180 €. Le taux s’applique au HT.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "La TVA dans une écriture comptable",
+        "url": "cours.html?id=uc4-tva"
+      }
+    },
+    {
+      "id": "uc4-drill-tva-fournitures",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "TVA déductible",
+      "type": "single-choice",
+      "prompt": "Quel compte de TVA débiter sur une facture de fournitures avec TVA intégralement déductible ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "44562"
+        },
+        {
+          "id": "b",
+          "text": "44566"
+        },
+        {
+          "id": "c",
+          "text": "44571"
+        }
+      ],
+      "answer": "b",
+      "explanation": "44566 concerne la TVA déductible sur les autres biens et services.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "La TVA dans une écriture comptable",
+        "url": "cours.html?id=uc4-tva"
+      }
+    },
+    {
+      "id": "uc4-drill-report-tiers",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Report au grand livre",
+      "type": "single-choice",
+      "prompt": "Le journal crédite 401 de 368 €. Comment reporter cette ligne dans le grand livre de 401 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Débit de 368 €"
+        },
+        {
+          "id": "b",
+          "text": "Crédit net HT sans la taxe"
+        },
+        {
+          "id": "c",
+          "text": "Crédit de 368 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le report conserve le montant et le côté figurant au journal.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Du journal au grand livre",
+        "url": "cours.html?id=uc4-grand-livre"
+      }
+    },
+    {
+      "id": "uc4-drill-solde-fournisseur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Initiation à la partie double",
+      "concept": "Solde créditeur",
+      "type": "single-choice",
+      "prompt": "Au compte 401, débit total 260 € et crédit total 650 €. Quel solde ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "390 € créditeur"
+        },
+        {
+          "id": "b",
+          "text": "390 € débiteur"
+        },
+        {
+          "id": "c",
+          "text": "910 € créditeur"
+        }
+      ],
+      "answer": "a",
+      "explanation": "650 − 260 = 390 € de solde créditeur, puisque le crédit l’emporte.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Du journal au grand livre",
+        "url": "cours.html?id=uc4-grand-livre"
+      }
     }
   ]
 }

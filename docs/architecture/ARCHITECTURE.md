@@ -17,6 +17,7 @@ Les sources éditables de navigation, événements, ressources, questions Drill,
 | Auth et profils | `supabase-client.js`, `auth-service.js`, privilèges SQL/RLS | `auth-header.js`, `auth-pages.js` · [Auth](AUTHENTIFICATION.md) |
 | Cours et QCM | `course-quiz-service.js`, cache personnel et historique visiteur ; `exam-stats.js` | `app.js`, présentation UC/lecture dans `learning-pages.js`, QCM dans `course-quiz-page.js` et styles dédiés · [Synchronisation cours/QCM](COURSE-QUIZ-SYNCHRONISATION-CLIENT.md) |
 | Drill | `drill-bank.js`, `drill-engine.js`, stockage visiteur et service personnel | `drill.js` · [Moteur](MODE-DRILL.md), [client](DRILL-SYNCHRONISATION-CLIENT.md), [backend](DRILL-SYNCHRONISATION-BACKEND.md) |
+| Comptabilité UC4 | Catalogue commun, `accounting-model.js`, `accounting-exercises.js`, `accounting-evaluation.js` | `accounting-ui.js` · [Contrat](#entraînement-comptable-uc4), [sources](../developpement/SOURCES-COMPTABILITE-UC4.md) |
 | Tableau de bord | `dashboard-data.js`, `dashboard-stats.js` ; vue validée du visiteur ou du compte | `dashboard.js`, synthèse de `section-hubs.js` · [Dashboard](DASHBOARD.md) |
 | Botanique | Banque, moteur et store visiteur ; synchronisation personnelle | `botanical.js` · [Reconnaissance](RECONNAISSANCE-PLANTES.md), [client](BOTANICAL-SYNCHRONISATION-CLIENT.md) |
 | ITK et apparence | `content.js`, `settings-service.js`, `theme-init.js` | `app.js`, `appearance.js` · [Synchronisation](ITK-APPEARANCE-SYNCHRONISATION-CLIENT.md), [thèmes](THEMES.md) |
@@ -60,6 +61,32 @@ Le [workflow Pages](../../.github/workflows/deploy.yml) est déclenché uniqueme
 Les configurations des outils sont dans `tests/`, les scripts locaux dans `scripts/`, et la structure attendue par Supabase CLI reste dans `supabase/`. Les migrations historiques ne sont ni renommées ni réécrites. Consulter les [commandes de test](../TESTS.md), la [politique de maintenance](../developpement/MAINTENANCE-DOSSIER-TMP.md) et le [guide des PDF](../../documents/README.md).
 
 Les contrats de domaine sont dans ce dossier ; les preuves 6.6 restent dans [les validations en cours](../validations/), les rapports antérieurs dans [les archives](../archives/validations/). Chaque preuve garde la portée de son exécution et ne certifie pas les commits suivants.
+
+## Entraînement comptable UC4
+
+L’UC4 utilise le catalogue commun `lessons` de `content.js`. Les fiches
+incluent l’identifiant stable, les liens d’exercice et le nombre de questions.
+Le corps et les questions sont chargés à la demande, respectivement sur la
+lecture du cours UC4 et son QCM. La progression des cours et les QCM conservent
+leurs [contrats client](COURSE-QUIZ-SYNCHRONISATION-CLIENT.md). Les questions
+hebdomadaires suivent le [contrat Drill](MODE-DRILL.md).
+
+`comptabilite.html` charge le moteur d’entraînement dans le navigateur.
+`generateExercise(id, seed, niveau, version)` renvoie une situation, ses
+paramètres, ses champs attendus et ses corrections. Le niveau fait partie de
+l’identité de la variante. Un changement des données générées à paramètres
+identiques appelle une nouvelle version avant publication.
+`accounting-model.js` calcule les montants en centimes entiers et arrondit les
+rapports au plus proche, à la hausse en cas de demi-centime. La qualification
+des conventions et des comptes figure dans le
+[registre des sources](../developpement/SOURCES-COMPTABILITE-UC4.md).
+
+Les réponses saisies existent pendant la session de la page. Les actions
+qui effacent une saisie demandent confirmation. Le journal corrige les lignes
+indépendamment de leur ordre et contrôle les comptes, les montants, l’équilibre,
+la date et la référence. Le libellé libre est contrôlé pour sa présence.
+L’entraînement ne crée ni tentative QCM, ni première réponse Drill,
+ni stockage permanent. Il fonctionne avec la configuration publique statique.
 
 ## Modifier les événements et les examens
 

@@ -2,6 +2,12 @@
 
 Le client consomme exclusivement `course_states`, `quiz_attempts`, `personal_save_course` et `personal_record_quiz` du [contrat backend 6.3.1](PERSONAL-DATA-BACKEND.md). Il reste statique et conserve les calculs de `getUnitExamStats()`. Les [preuves exécutées](../archives/validations/VALIDATION-LOT6-3-2.md) distinguent tests applicatifs et PostgreSQL/Auth réels.
 
+Les leçons et QCM de l’UC4 utilisent ces mêmes opérations. Le catalogue
+commun fournit le nombre de questions, tandis que les questions UC4 sont
+chargées sur la route QCM. Les feuilles de réponse de l’[entraînement
+comptable](ARCHITECTURE.md#entraînement-comptable-uc4) restent dans la page
+ouverte et ne relèvent pas de ces contrats de suivi.
+
 ## Modules et sources
 
 | Module | Responsabilité |

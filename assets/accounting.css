@@ -1,0 +1,111 @@
+.accounting-layout {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 1120px;
+  padding-bottom: var(--space-7);
+}
+
+.accounting-layout section:empty { display: none; }
+.accounting-layout :is(h2, h3) { margin: 0 0 var(--space-3); }
+.accounting-layout :is(p, legend) { overflow-wrap: anywhere; }
+.accounting-work, .accounting-panel {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 2.5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+.accounting-config { background: var(--color-surface-soft); }
+.accounting-work-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+}
+.accounting-work-heading :is(h2, p) { margin: 0; }
+.accounting-work-heading p, .accounting-storage { color: var(--muted); font-size: var(--font-size-label); }
+.accounting-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-2) var(--space-4);
+}
+.accounting-fields label, .accounting-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+  font-weight: 650;
+}
+.accounting-layout :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  font: inherit;
+}
+.accounting-layout :is(button, a, input, select, h2, [role="status"]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.accounting-panel legend { padding-inline: var(--space-2); font-weight: 750; }
+.accounting-work fieldset { margin-block: var(--space-5); }
+.accounting-table {
+  margin-block: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.accounting-table table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.accounting-table caption {
+  padding: var(--space-3);
+  color: var(--text);
+  font-weight: 750;
+  text-align: left;
+}
+.accounting-table :is(th, td) {
+  padding: var(--space-2);
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.accounting-table th { background: var(--color-surface-soft); font-size: var(--font-size-label); }
+.accounting-table td { font-size: var(--font-size-label); }
+.accounting-grid-panel td .accounting-field > span { display: none; }
+[data-journal] tr > :first-child { width: 4.5rem; }
+[data-journal] tr > :last-child { width: 8rem; }
+.accounting-feedback { font-weight: 500; }
+.accounting-field [aria-invalid="true"] { border-width: 2px; border-color: var(--color-terracotta-text); }
+.accounting-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
+.accounting-actions :is(button, a) { min-height: 44px; text-align: left; }
+.accounting-next { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+#accounting-status:not(:empty), #accounting-hint {
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 680px) {
+  .accounting-grid-panel .accounting-table :is(table, tbody, tr, td, th[scope="row"]) { display: block; }
+  .accounting-grid-panel .accounting-table caption { display: block; }
+  .accounting-grid-panel .accounting-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .accounting-grid-panel td .accounting-field > span { display: block; }
+  [data-journal] tr > :is(:first-child, :last-child) { width: auto; }
+  [data-journal] .accounting-table tr[data-line] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-journal] [data-line] :is(th, td:nth-child(2), td:nth-child(3), td:last-child) { grid-column: 1 / -1; }
+  .accounting-table :is(th, td, caption) { padding: var(--space-2); }
+}

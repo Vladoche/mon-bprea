@@ -7,6 +7,7 @@ import { accounts, createCourseQuizAPI } from './course-quiz-api.js';
 
 const prefix = '/mon-bprea/';
 const course = `${prefix}cours.html?id=matiere-organique`;
+const uc3Lessons = lessons.filter(lesson => lesson.unit === 'uc3');
 const appearanceKey = 'bprea-demo-appearance-device-v1';
 async function scene(page, url = course) {
   await page.goto(url);
@@ -32,7 +33,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et six états vides', async ({ page }) => {
+test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et cinq états vides', async ({ page }) => {
   for (const unit of units) {
     await scene(page, `${prefix}uc.html?id=${unit.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(unit.title);
@@ -48,9 +49,9 @@ test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et six états vide
       }
       await expect(page.locator('[data-course-card-state]')).toHaveText(list.map(() => 'À découvrir'));
       await page.getByRole('navigation', { name: 'Sommaire des chapitres' }).getByRole('link').first().press('Enter');
-      await expect(page.locator('.course-chapter')).toBeInViewport();
-      await expect(page.locator('.course-chapter')).toBeFocused();
-      await expect(page.locator('#unit-resources .library-card')).toHaveCount(3);
+      await expect(page.locator('.course-chapter').first()).toBeInViewport();
+      await expect(page.locator('.course-chapter').first()).toBeFocused();
+      if (unit.id === 'uc3') await expect(page.locator('#unit-resources .library-card')).toHaveCount(3);
     } else {
       await expect(page.getByRole('heading', { name: 'Contenus à venir', exact: true })).toBeVisible();
       await expect(page.locator('.unit-layout progress')).toHaveCount(0);
@@ -83,7 +84,7 @@ test('PR3 : progression indisponible explicite et contrôle désactivé avec rai
   await scene(page, `${prefix}uc.html?id=uc3`);
   await expect(page.locator('[data-unit-progress-label]')).toContainText('Progression indisponible');
   await expect(page.locator('[data-unit-progress]')).toBeHidden();
-  await expect(page.locator('[data-course-card-state]')).toHaveText(lessons.map(() => 'Progression indisponible'));
+  await expect(page.locator('[data-course-card-state]')).toHaveText(uc3Lessons.map(() => 'Progression indisponible'));
   await scene(page);
   await expect(page.locator('#mark-done')).toBeDisabled();
   await expect(page.locator('#mark-done')).toHaveAttribute('aria-describedby', 'done-state');
@@ -102,7 +103,7 @@ test('PR3 : un historique ambigu ne produit ni zéro certain ni fausse compléti
 });
 
 test('PR3 : quatre cours intacts, sommaires dérivés, ressources, QCM et ordre pédagogique', async ({ page }) => {
-  for (const [index, lesson] of lessons.entries()) {
+  for (const [index, lesson] of uc3Lessons.entries()) {
     await scene(page, `${prefix}cours.html?id=${lesson.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title);
     await expect(page.locator('.learning-cover')).toContainText(lesson.summary);
@@ -115,7 +116,7 @@ test('PR3 : quatre cours intacts, sommaires dérivés, ressources, QCM et ordre 
     await expect(page.locator('.essentials li')).toHaveText(lesson.essentials);
     await expect(page.getByRole('link', { name: 'Faire le QCM', exact: true })).toHaveAttribute('href', `exercices.html?id=${lesson.id}`);
     await expect(page.locator('.finish-box')).toContainText(`${lesson.quiz.length} questions corrigées`);
-    await expect(page.locator('.next-lesson')).toHaveAttribute('href', index < lessons.length - 1 ? `cours.html?id=${lessons[index + 1].id}` : 'uc.html?id=uc3');
+    await expect(page.locator('.next-lesson')).toHaveAttribute('href', uc3Lessons[index + 1] ? `cours.html?id=${uc3Lessons[index + 1].id}` : 'uc.html?id=uc3');
     await expect(page.locator('#course-resources .library-associated-links')).toBeVisible();
     await expect(page.locator('.reading-table')).toHaveCount(1);
   }
@@ -254,7 +255,7 @@ test('une sauvegarde tardive de A ne déverrouille pas la sauvegarde de B', asyn
 
 test('PR3 : cinq largeurs, texte 200 %, tableaux isolés et ordre mobile', async ({ page }) => {
   test.setTimeout(90000);
-  for (const url of [`${prefix}uc.html?id=uc3`, `${prefix}uc.html?id=uc1`, ...lessons.map(l => `${prefix}cours.html?id=${l.id}`)]) {
+  for (const url of [`${prefix}uc.html?id=uc3`, `${prefix}uc.html?id=uc1`, ...uc3Lessons.map(l => `${prefix}cours.html?id=${l.id}`)]) {
     await scene(page, url);
     for (const large of [false, true]) {
       if (large) await page.addStyleTag({ content: 'html{font-size:200%!important}' });

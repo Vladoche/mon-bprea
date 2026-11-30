@@ -1,4 +1,4 @@
-import { units, lessons } from './content.js';
+import { units, lessons, quizQuestionCount } from './content.js';
 import { validAttempt } from './course-quiz-model.js';
 
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -30,7 +30,7 @@ export function learningOverview(snapshot, now = Date.now()) {
     const attempts = progress[lesson.id]?.quizAttempts;
     if (!Array.isArray(attempts)) continue;
     for (const attempt of attempts) {
-      if (!validAttempt(attempt) || attempt.total !== lesson.quiz.length) continue;
+      if (!validAttempt(attempt) || attempt.total !== quizQuestionCount(lesson)) continue;
       const time = Date.parse(attempt.completedAt);
       if (time > now || resume && time <= resume.time) continue;
       resume = { lesson, time };

@@ -9,6 +9,12 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
+- **Comptabilité agricole UC4**. Quatre chapitres, quinze leçons et leurs
+  QCM, quarante questions Drill et quinze familles d’exercices interactifs
+  à trois niveaux. Les bilans, plans d’amortissement et journaux se
+  complètent dans le navigateur avec indices et corrections.
+  [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+
 - **Calendrier de formation personnel**. Le planning CFPPA 2026–2027 suit les
   choix du Parcours, dont les trois statuts UC1. Le calendrier permet de modifier
   ou masquer un bloc, d’ajouter une activité et d’importer un planning JSON.

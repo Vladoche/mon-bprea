@@ -27,14 +27,14 @@ Voir la [validation PR3 lot 3](../validations/VALIDATION-UI-2027-PR3-LOT3.md).
 
 ## Banque livrée et portée pédagogique
 
-[assets/drill-bank.json](../../assets/drill-bank.json) contient **12 QCM UC3**, repris sans changement d’énoncé, d’options, de bonne réponse ou d’explication des quatre cours existants :
+[assets/drill-bank.json](../../assets/drill-bank.json) contient **12 QCM UC3**, repris sans changement d’énoncé, d’options, de bonne réponse ou d’explication des quatre cours existants, et **40 questions UC4**, dix par chapitre comptable. Les références de chaque question UC4 ouvrent la leçon associée.
 
 - [Le cycle de la matière organique](../../cours.html?id=matiere-organique) ;
 - [Le rapport carbone / azote](../../cours.html?id=rapport-cn) ;
 - [La pédofaune et les vers de terre](../../cours.html?id=pedofaune) ;
 - [Pédoflore et indicateurs biologiques](../../cours.html?id=pedoflore).
 
-Ces contenus de démonstration ne constituent pas un référentiel officiel ni une couverture complète de l’UC3. Les autres UC n’ont pas encore de banque ; leur interface indique explicitement « Banque incomplète ». Aucune question n’est dupliquée pour atteindre dix exercices.
+Ces contenus sont des supports de révision indépendants à couverture partielle. L’interface indique « Banque incomplète » dans les unités sans dix questions distinctes. L’[entraînement comptable](ARCHITECTURE.md#entraînement-comptable-uc4) possède ses propres tableaux et corrections et ne contribue pas au Drill.
 
 ## Ajouter ou corriger des questions
 
