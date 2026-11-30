@@ -4,18 +4,18 @@ Site de révision BPREA en HTML, CSS et JavaScript, publié sur [GitHub Pages](h
 
 **État actuel, code fusionné et version publiée : [état du projet](docs/developpement/ETAT-DU-PROJET.md).** Consulter le [changelog](CHANGELOG.md) pour les jalons et la [fiche de reprise Codex](docs/developpement/REPRISE-CODEX.md) pour démarrer un chantier. Les preuves datées restent dans les validations et leurs archives.
 
-L’accès personnel du site publié est **sur invitation avec Auth PROD activée** selon le dernier déploiement vérifié. La configuration `assets/auth-config.json` **versionnée reste volontairement désactivée** : elle ne décrit pas la configuration injectée dans l’artefact de production. La refonte 2027 est publiée. Les préférences « Mon parcours BPREA » sont fusionnées et attendent leur mise en service. Les références vérifiées figurent dans l’état du projet.
+L’accès personnel du site publié est **sur invitation avec Auth PROD activée** selon le dernier déploiement vérifié. La configuration `assets/auth-config.json` **versionnée reste volontairement désactivée** : elle ne décrit pas la configuration injectée dans l’artefact de production. La refonte 2027 et les préférences « Mon parcours BPREA » sont publiées. Les références vérifiées figurent dans l’état du projet.
 
 ## Fonctionnalités publiées
 
 - **Accueil et navigation 2027** : accueil panoramique, accès Mes cours/Outils et Mon profil (Connexion pour les visiteurs), reprise depuis une activité datée et hubs harmonisés.
-- **Mes cours** : 5 UC nationales et 2 UCARE, quatre cours d’exemple UC 03, QCM et progression.
-- **S’exercer** : séries hebdomadaires de dix exercices par UC, brouillons, corrections, entraînements et historique ; Tableau de bord et calendrier.
+- **Mes cours** propose quatre cours UC3 et quinze cours de comptabilité agricole UC4, avec QCM et progression, parmi cinq UC nationales et deux UCARE.
+- **S’exercer** donne accès aux séries hebdomadaires de dix exercices, à l’entraînement comptable, au tableau de bord et au calendrier.
 - **Outils** : générateur ITK avec export CSV/impression, bibliothèque documentaire et reconnaissance des plantes.
 - **Apparence** : icône clair/sombre dans le header, saisons et ambiances horaires dans Profil → Paramètres ; mémorisation d’appareil volontaire et préférences personnelles synchronisées.
 - **Espace personnel configuré** : activation sur invitation, connexion, récupération assistée et synchronisation des cours, QCM, Drill, botanique, paramètres ITK et apparence. Les demandes de copie, d’effacement et de clôture passent par le [contact officiel](contact.html).
 
-La banque Drill publiée couvre l’UC 03. Le quiz botanique propose 24 plantes réparties entre quatre catégories. Le calendrier affiche les dates de formation renseignées. La banque distribuée est actuellement vide. Les statistiques portent sur les exercices réalisés, sans badge ni récompense. L’ITK et les indices de préparation sont des repères pédagogiques, sans valeur de prescription ou de prédiction de réussite.
+La banque Drill publiée couvre l’UC3 et l’UC4. Le quiz botanique propose 24 plantes réparties entre quatre catégories. Le calendrier présente quarante semaines de formation et prend en charge les modifications personnelles avec un compte. Les statistiques portent sur les exercices réalisés, sans badge ni récompense. L’ITK et les indices de préparation sont des repères pédagogiques, sans valeur de prescription ou de prédiction de réussite.
 
 ## Démarrer localement
 
@@ -26,8 +26,6 @@ python -m http.server 8000
 ```
 
 Ouvrir [la démo locale](http://localhost:8000). Le serveur HTTP est nécessaire aux modules JavaScript ; l’ouverture directe en `file://` ne convient pas.
-
-L’UC4-A en revue ajoute les cours de comptabilité agricole, des questions Drill et un entraînement interactif accessible depuis l’UC4 ou S’exercer. [État du projet](docs/developpement/ETAT-DU-PROJET.md) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
 Pour développer, utiliser **Node.js 24 LTS** :
 
