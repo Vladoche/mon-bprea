@@ -9,13 +9,6 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
-- **Calendrier de formation personnel**. Le planning CFPPA 2026–2027 suit les
-  choix du Parcours, dont les trois statuts UC1. Le calendrier permet de modifier
-  ou masquer un bloc, d’ajouter une activité et d’importer un planning JSON.
-  Les données sont synchronisées par compte avec résolution des conflits.
-  La notice V1.5 et le contrat de sauvegarde couvrent le nouveau domaine.
-  [PR #94](https://github.com/Vladoche/mon-bprea/pull/94) · [Architecture](docs/architecture/ARCHITECTURE.md#calendrier-de-formation-personnel).
-
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours
@@ -48,6 +41,15 @@ La version de l’application Windows reste propre à cet outil.
 - **Assainissement documentaire**. Guides d’exploitation et de cadrage renommés,
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
+
+## Publication Pages du 30 novembre 2026 — #69
+
+- **Calendrier de formation personnel**. Le planning CFPPA 2026–2027 suit les
+  choix du Parcours, dont les trois statuts UC1. Le calendrier permet de modifier
+  ou masquer un bloc, d’ajouter une activité et d’importer un planning JSON.
+  Les données sont synchronisées par compte avec résolution des conflits.
+  La notice V1.5 et le contrat de sauvegarde couvrent le nouveau domaine.
+  [PR #94](https://github.com/Vladoche/mon-bprea/pull/94) · [Registre Pages](docs/deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages).
 
 ## Publication Pages du 20 novembre 2026 — #65 à #67
 

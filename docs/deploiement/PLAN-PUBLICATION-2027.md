@@ -13,8 +13,8 @@ conservent les résultats de la campagne du 20 novembre.
 | --- | --- |
 | Version et revue | Consulter le [SHA vérifié et les changements fusionnés](../developpement/ETAT-DU-PROJET.md). Retenir le **SHA complet effectivement sur main**, vérifier les checks et comparer avec le SHA publié dans le registre Pages. Rejouer les vérifications affectées. [Checklist](../validations/CHECKLIST-RECETTE-FINALE-2027.md). |
 | Notice | Vérifier les [contrôles automatiques de la notice](../rgpd/SPECIFICATION-INFORMATION-PUBLIQUE.md#versions-et-contrôles-automatiques) au SHA de livraison. Informer les personnes concernées avant application des changements importants de l’usage de leurs données. |
-| Schéma applicatif | Vérifier sur PROD les sept entrées du registre, les onze tables applicatives et leurs droits selon la [séquence Parcours](../architecture/RUNBOOK-SUPABASE-PROD-6-6-0.md#mise-en-service-de-mon-parcours-bprea). Qualifier la synchronisation avec des comptes fictifs sur Supabase local. Le workflow Pages contrôle Auth et la notice. |
-| Sauvegarde et journal | Vérifier sur le poste opérateur que l’Admin reconnaît le [point restaurable du schéma Parcours](EXPLOITATION-PRIVEE.md#requalification-après-migration), ses empreintes, ses dépendances, son journal d’effacements et l’âge du snapshot. |
+| Schéma applicatif | Vérifier sur PROD les huit entrées du registre, les douze tables applicatives et leurs droits selon la [séquence Calendrier](../architecture/RUNBOOK-SUPABASE-PROD-6-6-0.md#mise-en-service-du-calendrier-personnel). Qualifier la synchronisation avec des comptes fictifs sur Supabase local. Le workflow Pages contrôle Auth et la notice. |
+| Sauvegarde et journal | Vérifier sur le poste opérateur que l’Admin reconnaît le [point restauré du schéma Calendrier](EXPLOITATION-PRIVEE.md#requalification-après-migration), ses empreintes, ses dépendances, son journal d’effacements et l’âge du snapshot. Conserver le point pré-migration à onze tables. |
 | Paramètres et accès | Relire le projet PROD autorisé et ses réglages dans le runbook, les deux variables publiques Actions, l’origine HTTPS et le callback exact. Le dernier contrôle opérateur daté du 18/11 reste une preuve historique. Vérifier le [plafond administratif](../rgpd/CADRAGE-MON-BPREA.md#périmètre-acté), invitations en attente comprises. [Contrat Auth](../architecture/AUTHENTIFICATION.md). |
 | Liens individuels et droits | Admin 2.2 est qualifié pour le renouvellement local sur le même UUID. Le réglage PROD à 86 400 s et le renouvellement réel requièrent un mandat distinct. Confirmer le circuit de récupération et le traitement assisté des droits. La suppression depuis le binaire PROD reste bloquée. [Qualification Admin 2.2](../validations/VALIDATION-ADMIN-INVITATIONS-EXPIREES.md) · [Circuit droits](../rgpd/PROCEDURE-DEMANDES-ET-INCIDENTS-PROJET.md). |
 | Canal de contact | L’accès public et le lien de messagerie ont été vérifiés. Relire les preuves opérateur de maîtrise, protection, récupération, consultation et réception/réponse qui manquent au relevé local du 20/11. [Dossier opérateur et contact](EXPLOITATION-PRIVEE.md#dossier-opérateur-et-contact). |
@@ -50,11 +50,24 @@ conservent les résultats de la campagne du 20 novembre.
    après rechargement normal puis forcé, le SHA dans les CSS/JS/JSON et les
    en-têtes de cache. Comparer les cinq champs publics à la cible autorisée.
 5. Pour la recette connectée autorisée, l’exploitant utilise son propre
-   compte existant. Vérifier depuis le profil et un second navigateur la
-   lecture des historiques et l’état des confirmations distantes. Faire les
-   seules écritures expressément autorisées. Noter les résultats sans adresse,
-   lien d’accès, identifiant personnel ni données pédagogiques. Consigner les
-   limites dans le registre et l’état du projet.
+   compte existant. Pour le calendrier, vérifier les 40 semaines publiques,
+   la navigation et les filtres, puis la récupération du Parcours et du
+   calendrier dans la session exploitant. Vérifier le libellé UC1, les
+   contrôles d’édition et l’état de synchronisation. Réserver les scénarios
+   d’écriture, de conflit et d’isolation entre comptes à la stack locale
+   avec des comptes fictifs. Consigner la portée de la recette dans le
+   registre sans donnée individuelle.
+
+## Mise en service du calendrier le 30 novembre 2026
+
+Le SHA `b97cc269636909ed9f31d8beaa41b99d990d6a1a` a passé les contrôles de
+notice V1.5 et de configuration d’Auth PROD. Le build a produit 173 fichiers
+publics et 388 références versionnées. La migration, la restauration des
+deux points de reprise et la validation du catalogue ont précédé le
+[workflow Pages #69](https://github.com/Vladoche/mon-bprea/actions/runs/46467693710).
+L’exploitant a confirmé l’information préalable des personnes concernées.
+Le [registre Pages](EXPLOITATION-PRIVEE.md#registre-de-publication-pages)
+donne le résultat de la recette publique et connectée en lecture seule.
 
 ## Candidat qualifié le 22 novembre 2026
 
