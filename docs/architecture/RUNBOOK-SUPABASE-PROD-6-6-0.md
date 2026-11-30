@@ -272,3 +272,27 @@ par l’Admin. [PR #89](https://github.com/Vladoche/mon-bprea/pull/89).
    dates dans le Profil selon le [plan de publication](../deploiement/PLAN-PUBLICATION-2027.md).
    Pour un retour frontend, servir le dernier artefact compatible et conserver
    les données calendaires derrière les droits existants.
+
+### Exécution du 30 novembre 2026
+
+Le relevé direct en PostgreSQL 17.11 a confirmé sept migrations et onze tables
+sur la cible PROD. Après qualification du point pré-migration, Supabase
+CLI 2.121.0 a simulé puis appliqué le seul fichier
+`20261130065705_create_calendar_preferences.sql` via TLS avec validation de
+l’hôte. Le SHA-256 du fichier Git est
+`5b2da3f03a95fc4ea898bfe1c1977645568194fc34956a4a6dc755572c7459e2`.
+
+La lecture post-migration a confirmé huit entrées, douze tables et les
+contraintes du calendrier, dont la clé Auth avec cascade. La RLS limite les
+trois politiques au titulaire. La lecture et le RPC sont réservés au rôle
+`authenticated`, qui possède uniquement les droits d’écriture des colonnes
+prévues. Le RPC est de type invoker et traite les révisions et l’idempotence.
+Les contrôles des onze tables antérieures concordent avec le relevé préalable.
+L’Admin a reconstruit le schéma cible depuis les migrations embarquées,
+restauré la copie applicative, comparé les données et les droits et reconnu
+le point courant. [Points de reprise](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026).
+
+Le calendrier et la notice V1.5 ont ensuite été publiés par
+[Pages #69](https://github.com/Vladoche/mon-bprea/actions/runs/46467693710).
+La recette et ses limites figurent au
+[registre Pages](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages).
