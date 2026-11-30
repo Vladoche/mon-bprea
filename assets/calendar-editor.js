@@ -44,6 +44,7 @@ export function calendarWorkspaceMarkup() {
         <a class="text-link" href="assets/calendar-import-2026-2027.json" download>Modèle d’import JSON</a>
       </div>
       <div data-calendar-hidden></div>
+      <div data-calendar-inactive></div>
     </div>
     <div data-calendar-undated></div>
   </div>
@@ -86,11 +87,15 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
     find('sync-actions').hidden = !next.editable || !['pending','offline','unavailable'].includes(next.state);
     find('restored').hidden = next.state !== 'restored';
     find('conflict').hidden = !next.conflict;
-    const paint = JSON.stringify([next.undated, next.hidden, editMode]);
+    const paint = JSON.stringify([next.undated, next.hidden, next.inactive, editMode]);
     if (lastPaint === paint) return;
     lastPaint = paint;
     find('hidden').innerHTML = next.hidden.length ? `<details><summary>Périodes masquées (${next.hidden.length})</summary><ul>${
       next.hidden.map((event, index) => `<li>${esc(event.title)} <button type="button" class="btn btn-surface" data-calendar-restore="${index}">Restaurer</button></li>`).join('')}</ul></details>` : '';
+    find('inactive').innerHTML = next.inactive.length ? `<details><summary>Périodes écartées par le Parcours (${next.inactive.length})</summary><ul>${
+      next.inactive.map((event, index) => `<li>${esc(event.title)} · ${event.start}
+        <button type="button" class="btn btn-surface" data-calendar-personalise="${index}"
+          aria-label="Personnaliser ${esc(event.title)} du ${event.start}">Personnaliser</button></li>`).join('')}</ul></details>` : '';
     find('undated').innerHTML = next.undated.length ? `<details><summary>Épreuves sans date confirmée</summary><ul>${
       next.undated.map((exam, index) => `<li>${esc(exam.title)} · Date à confirmer ${canEdit ?
         `<button type="button" class="btn btn-surface" data-calendar-date="${index}">Renseigner une date</button>` : ''}</li>`).join('')}</ul></details>` : '';
@@ -238,6 +243,10 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
       const next = replaceOverride(data.personal, event.id, row.event ? { ...row, hidden: false } : null);
       const toggle = root.querySelector('[data-calendar-action="edit"]');
       void commit(async () => { await getService().save(data.scope, data.version, next); toggle.focus(); }, { close: false });
+    }
+    if ('calendarPersonalise' in trigger.dataset) {
+      const event = data.inactive[Number(trigger.dataset.calendarPersonalise)];
+      if (event) openEvent(event, trigger);
     }
     if ('calendarDate' in trigger.dataset) {
       const event = data.undated[Number(trigger.dataset.calendarDate)];

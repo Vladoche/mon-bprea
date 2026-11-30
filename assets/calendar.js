@@ -388,7 +388,7 @@ export function renderCalendar(root, initialData) {
   });
 
   if (initialData) {
-    showData({ events: [], warnings: [], hidden: [], undated: [], ...initialData });
+    showData({ events: [], warnings: [], hidden: [], inactive: [], undated: [], ...initialData });
     return;
   }
   refresh();

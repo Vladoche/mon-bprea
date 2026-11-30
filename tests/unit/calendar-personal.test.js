@@ -98,6 +98,8 @@ describe('Composition du calendrier', () => {
     expect(block(result, 'bprea-2026-s39')).toBeTruthy();
     expect(block(result, 'bprea-2026-s40')).toBeTruthy();
     expect(block(result, 'bprea-2026-s41')).toBeUndefined();
+    expect(result.inactive).toContainEqual(expect.objectContaining({ id: 'bprea-2026-s41' }));
+    expect(result.hidden).toEqual([]);
     expect(block(result, 'bprea-2026-s43')).toBeTruthy();
     expect(block(result, 'bprea-2027-s19')).toBeTruthy();
     expect(block(result, 'bprea-2027-s12').status).toBe('Affectation à confirmer');

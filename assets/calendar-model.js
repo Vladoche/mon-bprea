@@ -106,7 +106,7 @@ const possibleUnit = (event, parcours) => event.mixed || !event.unit ||
 
 export function personaliseCalendar(reference, parcours = emptyParcours(), catalogue = emptyCatalogue, personal = emptyCalendar()) {
   const warnings = [...(reference.warnings ?? [])];
-  const events = [], hidden = [], undated = [];
+  const events = [], hidden = [], inactive = [], undated = [];
   const overrides = new Map(personal.overrides.map(row => [row.id, row]));
   const imports = new Map(personal.imports.filter(row => row.referenceId).map(row => [row.referenceId, row]));
   const summary = summariseParcours(parcours, catalogue);
@@ -147,6 +147,7 @@ export function personaliseCalendar(reference, parcours = emptyParcours(), catal
     }
     if (override?.hidden) hidden.push(effective);
     else if (applicable || override?.event) events.push(effective);
+    else inactive.push(effective);
   }
 
   for (const source of reference.events) {
@@ -179,5 +180,5 @@ export function personaliseCalendar(reference, parcours = emptyParcours(), catal
   }
   events.push(...personal.events.map(event => ({ ...event, id: `personnel-${event.id}`, localId: event.id, provenance: 'Événement personnel' })));
   events.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title, 'fr') || a.id.localeCompare(b.id));
-  return { ...reference, events, hidden, undated, warnings };
+  return { ...reference, events, hidden, inactive, undated, warnings };
 }

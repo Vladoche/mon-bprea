@@ -121,7 +121,8 @@ Aucun horaire journalier ni calendrier individuel officiel n’est déduit du do
 
 [Le moteur](../../assets/calendar-model.js) compose le planning commun et les
 périodes importées, puis applique le Parcours et les modifications personnelles.
-Les blocs mixtes restent visibles lorsque les autres UC sont filtrées. Le bloc
+Les blocs mixtes restent visibles lorsque les autres UC sont filtrées. Le mode
+édition permet de personnaliser aussi les périodes écartées par le Parcours. Le bloc
 2026-S49 affiche « UC1 », « UC1 dispensée » ou « UC1 · Parcours à configurer ».
 Une activité choisie par la personne prime sur cet affichage et garde
 l’identifiant d’origine. Un changement d’UC1 conserve la surcharge et affiche un
