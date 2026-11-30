@@ -22,6 +22,7 @@ const scopeChanged = () => Object.assign(new Error('Le compte ou le calendrier a
 export function watchCalendar(paint, signal) {
   let reference;
   let catalogue = emptyCatalogue;
+  let catalogueRequested = false;
   let auth, job, suspended = false;
   let state = 'loading';
 
@@ -143,6 +144,13 @@ export function watchCalendar(paint, signal) {
       current.active = () => !signal.aborted && job === current && auth.getIdentityVersion() === version &&
         auth.getState().user?.id === id && connected(auth.getState());
       job = current;
+      if (!catalogueRequested) {
+        catalogueRequested = true;
+        void loadParcoursCatalogue(signal).then(value => {
+          catalogue = value;
+          if (!signal.aborted) view();
+        }).catch(() => { catalogueRequested = false; });
+      }
       void open(current);
     }
     view();
@@ -190,10 +198,6 @@ export function watchCalendar(paint, signal) {
     if (!signal.aborted) view();
   }
   void reload();
-  void loadParcoursCatalogue(signal).then(value => {
-    catalogue = value;
-    if (!signal.aborted) view();
-  }).catch(() => {});
   void getAuthService().then(service => {
     if (signal.aborted) return;
     auth = service;
