@@ -27,7 +27,7 @@ Voir la [validation PR3 lot 3](../validations/VALIDATION-UI-2027-PR3-LOT3.md).
 
 ## Banque livrée et portée pédagogique
 
-[assets/drill-bank.json](../../assets/drill-bank.json) contient **12 QCM UC3**, repris sans changement d’énoncé, d’options, de bonne réponse ou d’explication des quatre cours existants, et **40 questions UC4**, dix par chapitre comptable. Les références de chaque question UC4 ouvrent la leçon associée.
+[assets/drill-bank.json](../../assets/drill-bank.json) contient **12 QCM UC3** et **90 questions UC4**, dix par chapitre comptable. Les nouvelles questions UC4-B s’ajoutent aux 40 questions historiques. Les références UC4 ouvrent la leçon associée et une série déjà ouverte conserve son propre instantané.
 
 - [Le cycle de la matière organique](../../cours.html?id=matiere-organique) ;
 - [Le rapport carbone / azote](../../cours.html?id=rapport-cn) ;
@@ -109,7 +109,7 @@ La sélection est reproductible pour une même UC, une même semaine et le même
 2. Le départ dans ce paquet avance de dix positions par semaine, avec retour au début si nécessaire.
 3. Les dix questions sélectionnées sont remélangées selon l’UC et la semaine.
 
-Une série contient dix identifiants distincts. Le chevauchement entre deux semaines consécutives est `max(0, 20 − nombre de questions)`. Les 12 questions de l’UC3 en font réapparaître huit d’une semaine à l’autre et la composition se répète après six semaines. Les 40 questions de l’UC4 se répartissent en quatre semaines successives disjointes, avant reprise du cycle. Avec exactement dix questions, la composition reste la même et l’ordre varie selon la semaine.
+Une série contient dix identifiants distincts. Le chevauchement entre deux semaines consécutives est `max(0, 20 − nombre de questions)`. Les 12 questions de l’UC3 en font réapparaître huit d’une semaine à l’autre et la composition se répète après six semaines. Avec 90 questions UC4, neuf semaines consécutives présentent des séries disjointes avant reprise du cycle. Avec exactement dix questions, la composition reste la même et l’ordre varie selon la semaine.
 
 Changer l’ordre du JSON ou la version d’une question ne change pas les identifiants sélectionnés. Ajouter ou retirer des identifiants peut modifier les séries qui n’ont pas encore été commencées. Les séries commencées gardent leur composition et leur contenu sauvegardés.
 

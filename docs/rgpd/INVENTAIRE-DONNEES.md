@@ -68,6 +68,12 @@ Les noms des tables internes Auth ne sont pas un contrat d'export applicatif. **
 | Q04 — états serveur | `public.course_states` : `user_id,lesson_id,done,best_score,legacy_score,legacy_total,operation_id,base_revision,revision,schema_version,created_at,updated_at` | État courant du cours, meilleur score et base ancienne partielle | [migration personnelle](../../supabase/migrations/20261025143831_create_personal_data_backend.sql), RPC `personal_save_course`, [course-quiz-transport.js](../../assets/course-quiz-transport.js) | S. `done:false` conservé explicitement. Aucun journal de tous les cochages ; compteur CAS et dernier reçu. FK Auth cascade. |
 | Q05 — tentatives serveur | `public.quiz_attempts` : `user_id,attempt_id,lesson_id,score,total,completed_at,schema_version,created_at` | Résultat daté déclaré par le client, historique append-only | Même migration, RPC `personal_record_quiz` ; transport cours/QCM | S. Pas de réponses détaillées ni de certification serveur d'examen. UUID stable pour retry, pas fusion par score/date. |
 
+## Entraînement comptable
+
+| Repère | Stockage et données | Usage et contrôle |
+| --- | --- | --- |
+| Q06 — brouillons UC4 | IndexedDB `mon-bprea-accounting-drafts-v1/accounts`. Instantané fictif, saisies, écritures, étapes vérifiées, choix de base, date et révision. Portée par environnement/projet/UUID ou visiteur. | Reprise après fermeture et sauvegarde confirmée par transaction. Huit cas par espace, sans purge automatique. Copie JSON volontaire et retrait depuis l’entraînement. [Contrat](../architecture/ARCHITECTURE.md#brouillons-de-comptabilité). |
+
 ## Reconnaissance botanique
 
 | ID / catégorie | Emplacement exact et champs | Collecte, finalité, mode | Lectures/écritures et preuve | Régime / durée spécifique |

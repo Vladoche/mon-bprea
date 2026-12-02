@@ -112,6 +112,17 @@ Le clic de téléchargement personnel refait une vérification Auth, sérialise/
 
 Pour les données internes Auth, journaux, backups, autres appareils, archives brutes et informations institutionnelles non accessibles, le responsable devra définir une procédure de confiance : identité proportionnée, analyse de droits/tiers, recherche auprès des prestataires, remise sécurisée et suivi/délais. Aucun nouveau contact, suivi juridique ou transfert direct de portabilité n'est annoncé comme opérationnel dans 6.4.2. Les spécifications de suppression et conservation restent au 6.4.3, sans mécanisme commencé ici.
 
+## Copies des cas comptables
+
+La copie partielle du compte couvre les sources de son propre contrat. Pour
+les cas d’entraînement comptable, la commande « Télécharger une copie du
+brouillon » restitue le cas ouvert et ses saisies dans un JSON dédié, même
+si la dernière écriture IndexedDB a échoué. Le fichier contient l’instantané
+du cas fictif, les réponses, l’étape, les corrections vérifiées et la portée
+locale du compte ou du visiteur. Il doit être conservé comme une copie des
+réponses d’apprentissage. Les téléchargements précédents restent dans
+l’appareil. [Contrat de restauration](RESTAURATION-DONNEES-PERSONNELLES.md#copies-des-cas-comptables).
+
 ## Vérification
 
 **Compatibilité 6.4.3 :** le lecteur readonly accepte désormais les versions de base IndexedDB 1 et 2 sans migration ; les documents pédagogiques restent v1. Toute action de confidentialité entre onglets invalide la préparation et la remise de fichier, en plus des générations Auth existantes. Le nouveau store technique `privacy` n'est pas présenté comme couvert par le fichier pédagogique partiel ; sa portée personnelle et sa procédure complémentaire sont décrites dans [SUPPRESSION-DONNEES-PERSONNELLES](SUPPRESSION-DONNEES-PERSONNELLES.md). Les dix tables, projections, archives/conflits accessibles et exclusions de confidentialité antérieures restent identiques.

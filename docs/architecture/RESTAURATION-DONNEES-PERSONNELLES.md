@@ -81,6 +81,18 @@ Le plan reste en mémoire et disparaît à l'annulation/changement d'identité/r
 
 **Aucune transaction globale** entre les bases IndexedDB et PostgreSQL : résultats partiels et domaines restés en attente sont annoncés. Deux passes ne sont pas un snapshot et ne détectent pas une transaction longtemps invisible ou une modification aller-retour. Le cache reste non chiffré, exposé au contrôle du profil navigateur/XSS/extensions. Le JSON est non signé ; les résultats restent déclaratifs, sans certification d'examen.
 
+## Copies des cas comptables
+
+Dans « Cas pratique complet », « Ouvrir une copie JSON » examine un fichier
+de brouillon v1 et vérifie sa portée locale ainsi que son instantané
+comptable. L’action ouvre un nouveau brouillon. Une copie existante portant
+le même identifiant reste disponible. La portée du fichier doit correspondre
+au compte reconnu, ou à l’espace visiteur de la même origine et du même
+chemin. Les versions inconnues et les fichiers illisibles sont refusés. Une
+panne de stockage ou la limite de huit brouillons laissent la saisie
+récupérable en mémoire et affichent l’échec. La copie suit son propre
+contrat et ne crée aucun résultat dans les services personnels distants.
+
 ## Limites opérationnelles et vérification
 
 La suppression Auth interdit `getUser` frais et les FK empêchent la recréation par un ancien JWT ; le JSON ne recrée aucun compte/profil. L'effacement local reste par appareil : le fichier n'apporte aucun registre global des retraits sur d'autres appareils. Une suppression administrative partielle hors contrats ou une reconstruction SQL globale exige une procédure séparée réconciliant les décisions d'effacement ; ce flux ne certifie pas leur absence et ne les autorise pas.

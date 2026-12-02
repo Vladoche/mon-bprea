@@ -1,5 +1,8 @@
 import { families } from './accounting-catalog.js';
-import { accounts, balanceSections, firstPeriod, generalLedger, invoiceAmounts, invoiceJournal, money, openingBalance, straightLine } from './accounting-model.js';
+import { accounts, balanceSections, firstPeriod, generalLedger, invoiceAmounts, invoiceJournal, invoiceParty, money,
+  openingBalance, settlementLines, straightLine } from './accounting-model.js';
+import { randomFor } from './accounting-random.js';
+import { linkedExercise } from './accounting-linked-exercises.js';
 
 export const levels = ['Fondamentaux', 'Application', 'Approfondissement'];
 export const version = 1;
@@ -21,27 +24,6 @@ const amount = (id, label, answer, why, extra = {}) => ({ id, label, answer, why
 const integer = (id, label, answer, why, unit) => ({ id, label, answer, why, kind: 'integer', unit });
 const options = values => values.map((label, index) => ({ label, value: String(index + 1) }));
 const sectionOptions = Object.entries(balanceSections).map(([value, label]) => ({ value, label }));
-
-function randomFor(key) {
-  let state = 2166136261;
-  for (const character of key) state = Math.imul(state ^ character.codePointAt(0), 16777619);
-  const int = (min, max) => {
-    state = (state + 0x6d2b79f5) | 0;
-    let bits = Math.imul(state ^ state >>> 15, state | 1);
-    bits ^= bits + Math.imul(bits ^ bits >>> 7, bits | 61);
-    return min + ((bits ^ bits >>> 14) >>> 0) % (max - min + 1);
-  };
-  const pick = values => values[int(0, values.length - 1)];
-  const shuffle = values => {
-    const result = [...values];
-    for (let index = result.length - 1; index > 0; index--) {
-      const other = int(0, index);
-      [result[index], result[other]] = [result[other], result[index]];
-    }
-    return result;
-  };
-  return { int, pick, shuffle };
-}
 
 function fundamentals(id, { farm, random, level }) {
   const [name, crop, product, equipment] = farm;
@@ -258,25 +240,23 @@ function journals(id, { farm, random, level, seed }) {
     [[dateText(date), reference, designation, money(id === 'J03' && level === 2 ? values.total : net), `${rateText} %`]])];
   const entries = [{ date, reference, lines, title: 'Écriture de facturation', why: `${designation} · détail HT ${money(net)}, TVA ${money(values.vat)}, TTC ${money(values.total)}. ${terms}` }];
   if (id === 'J04' || (level === 2 && id !== 'J03')) {
-    const account = kind === 'sale' ? '411' : kind === 'asset' ? '404' : '401';
+    const account = invoiceParty(kind);
     const paid = id === 'J04' && level ? random.int(1, values.total - 1) : values.total;
     const later = `${date.slice(0, -2)}${pad(random.int(16, 27))}`;
     const settlement = { date: later, reference: `BQ-${seed % 800 + 100}`, title: 'Écriture de règlement', why: 'Le règlement réduit la créance ou la dette et fait varier la banque en sens opposé.' };
-    const sale = kind === 'sale';
-    settlement.lines = [{ account, debit: sale ? 0 : paid, credit: sale ? paid : 0 },
-      { account: '512', debit: sale ? paid : 0, credit: sale ? 0 : paid }];
+    settlement.lines = settlementLines(account, paid);
     entries.push(settlement);
     tables.push(facts('Avis de règlement', ['Date', 'Référence', 'Montant réglé'], [[dateText(later), settlement.reference, money(paid)]]));
     if (id === 'J04' && level === 2) {
       const final = { ...settlement, date: `${date.slice(0, -2)}28`, reference: `BQ-${seed % 800 + 101}` };
-      final.lines = settlement.lines.map(line => ({ ...line, debit: line.debit ? values.total - paid : 0, credit: line.credit ? values.total - paid : 0 }));
+      final.lines = settlementLines(account, values.total - paid);
       entries.push(final);
       tables[1].rows.push([dateText(final.date), final.reference, money(values.total - paid)]);
     }
   }
   data.entries = entries;
   if (id === 'J04') {
-    const account = kind === 'sale' ? '411' : kind === 'asset' ? '404' : '401';
+    const account = invoiceParty(kind);
     const ledger = generalLedger(entries, account);
     data.ledger = { account, ...ledger };
     tables.push(facts('Journal fourni', ['Date', 'Référence', 'Compte', 'Débit', 'Crédit'], entries.flatMap(entry => entry.lines.map(line =>
@@ -310,13 +290,16 @@ const hints = {
   J: 'Identifie la nature de l’opération et son mode de règlement. Repère les colonnes à utiliser avant de saisir les montants.',
 };
 
-export function generateExercise(id, seed, level = 0, generatorVersion = version) {
+export function generateExercise(id, seed, level = 0, generatorVersion) {
   const family = families.find(item => item.id === id);
-  if (!family || generatorVersion !== version || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
+  const expectedVersion = family?.chapter >= 4 ? 2 : version;
+  if (generatorVersion === undefined) generatorVersion = expectedVersion;
+  if (!family || generatorVersion !== expectedVersion || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
       !Number.isInteger(level) || level < 0 || level >= levels.length) {
     throw new RangeError('Paramètres d’exercice non pris en charge');
   }
   const random = randomFor(`${id}/${generatorVersion}/${seed}/${level}`);
+  if (expectedVersion === 2) return { family, seed, level, version: generatorVersion, ...linkedExercise(id, { random, level, seed }) };
   const farm = random.pick(farms);
   return { family, seed, level, version: generatorVersion, hint: hints[id[0]],
     ...generators[id[0]](id, { farm, random, level, seed }) };

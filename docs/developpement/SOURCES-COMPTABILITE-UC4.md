@@ -15,7 +15,9 @@ Le **cours Comptabilité** du CFPPA de Tulle-Naves (U4-01) a été consulté dan
 | U4-13 à U4-16 | Cas d’inventaire et de bilan simple, bilan d’ouverture et cas agricoles à plusieurs postes. Postes d’ouverture, contrôles et calcul du capital. Les cas de subvention ou de découvert présents dans certains supports ne sont pas couverts par les exercices du lot. |
 | U4-22 | Cas d’investissement. Distinction entre prêt et consommation du bien sur sa durée. Le plan de remboursement reste hors du lot. |
 
-Les références suivantes restent disponibles pour les lots ultérieurs et n’ont pas été qualifiées pour ce lot. U4-11 (balance de clôture), U4-17 à U4-21 (stocks et synthèses), U4-23 (gestion des stocks), U4-27 à U4-31 (chaîne complète, terrain, analyse de balance et compte de résultat), U4-32 à U4-34 (amortissement dégressif).
+Le lot UC4-A a laissé l’exploitation de U4-11, U4-17 à U4-21, U4-23 et
+U4-27 à U4-34 aux lots suivants. La qualification complémentaire pour UC4-B
+figure ci-dessous.
 
 ## Traçabilité des leçons et des familles d’exercices
 
@@ -46,3 +48,75 @@ Les QCM et les références du Drill reprennent la leçon indiquée dans leurs l
 - **Amortissements et centimes.** La base retire la valeur résiduelle retenue dans les paramètres. L’arrondi s’applique au cumul théorique à chaque clôture. L’annuité est la différence entre cumuls. La dernière période consomme exactement la base, même en présence de centimes résiduels. Les durées sont données pour des biens fictifs et les cas ne comportent aucune dépréciation.
 - **Comptes et écritures.** Le cours indique parfois des subdivisions agricoles ou lie le débit aux entrées et le crédit aux sorties. Le module retient les numéros généraux 101, 164, 211, 215, 401, 404, 411, 44562, 44566, 44571, 512, 606 et 701. Les mouvements sont déterminés par la nature du compte. La saisie directe par banque est une hypothèse explicite des cas au comptant. Les autres cas passent par un tiers. Les comptes 6061 et 6063 sont regroupés en 606 pour l’initiation. [Plan de comptes ANC](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/Plan-de-comptes-2026.pdf) · [Règlement ANC relatif aux comptes annuels des exploitations agricoles](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020).
 - **TVA.** Taux fourni dans chaque énoncé, taxe arrondie au centime sur le HT, puis ajoutée au HT. Quand seul le TTC est fourni, le HT est arrondi après division par un plus le taux et la TVA est la différence. Les exercices posent la déductibilité intégrale sur les achats taxables et l’enregistrement de la taxe de vente à la facturation. Ils ne qualifient pas les taux et régimes d’une exploitation réelle.
+
+## Qualification du lot UC4-B
+
+Le 2 décembre 2026, lecture du cours original U4-01, § 1.7, § 1.8 et
+§ 1.9.1. Les PDF du corpus ont été consultés par extraction de leur
+contenu. Le scan U4-11 a aussi été vérifié visuellement. Les tableaux
+suivent la structure des pièces du centre. Les exploitations, pièces et
+corrections du site ont été créées pour le lot.
+
+| Références | Apport exploité et limites |
+| --- | --- |
+| U4-01, § 1.7 et U4-03, U4-10, U4-24 à U4-26 | Pièce, facture et règlement, colonnes et reports vers le grand livre. Des annotations et des références de factures sont mal reconnues par l’OCR. Les comptes ont été recoupés avec les plans officiels. |
+| U4-01, § 1.8, U4-17 et U4-23 | Relevés initial et final, annulation et constatation des stocks, amortissements et liquidation de TVA. L’absence de mouvement pour une valeur nulle et le sens des deux familles de variations sont explicités dans les exercices. |
+| U4-18, U4-22 et U4-28 | Inventaires successifs, plan de remboursement, investissement et financement d’un terrain. Les montants, frais et comptes manuscrits n’ont pas été repris. Le prêt fournit directement le principal et les intérêts par échéance. |
+| U4-01, § 1.9.1, U4-11 et U4-27 | Cas de l’ouverture à la balance et contrôle des mouvements et des soldes. Le scan U4-11 confirme les colonnes Compte, Libellé, mouvements débit/crédit, soldes débiteur/créditeur et totaux. Les synthèses qui suivent sont réservées à UC4-C. |
+
+| Leçons | Références et familles |
+| --- | --- |
+| 16 à 19 — Factures à crédit, tiers, règlements et reports | U4-01 § 1.7, U4-10 et U4-24 à U4-27. J05 à J08. |
+| 20 à 23 — Acquisition, financement, échéances et dotation | U4-01 § 1.8, U4-18, U4-22 et U4-28. I01 à I04. |
+| 24 à 27 — Valorisation, consommation, production et écritures de stocks | U4-01 § 1.8, U4-17, U4-18 et U4-23. S01 à S03. |
+| 28 à 31 — TVA, exigibilité, solde et liquidation | U4-01 § 1.7 et § 1.8, U4-24 à U4-27, PCG et BOFiP. T01 à T02. |
+| 32 à 35 — Inventaire, opérations diverses, balance et anomalies | U4-01 § 1.8 et § 1.9.1, U4-10, U4-11 et U4-27. C01 à C02. |
+
+### Règles et hypothèses de calcul du lot B
+
+- **Achats et ventes.** Le règlement est lié à une facture et réduit le
+  solde TTC dû. Le module utilise les comptes 401, 404, 411 et 512, avec
+  un passage direct par la banque pour les opérations au comptant du
+  scénario. [Plan de comptes ANC 2026](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/Plan-de-comptes-2026.pdf).
+- **Terrains et amortissement.** L’art. 213-8 prévoit l’incorporation des
+  coûts directement attribuables et encadre le choix de traitement des
+  droits de mutation, honoraires, commissions et frais d’actes en comptes
+  individuels. Pour U4-B, le cas terrain incorpore les frais d’acte fournis
+  et pose un terrain nu, sans TVA dans ce scénario. Sa durée d’utilisation
+  est non limitée. Le matériel relève du 215, la dotation du 68112 et le
+  cumul du 2815. Le prorata 30/360 inclusif et l’arrondi du cumul restent les
+  conventions pédagogiques du lot A. [PCG, art. 213-8 et 214-11 à 214-13](https://www.anc.gouv.fr/plan-comptable-general-0).
+- **Stocks.** Les coûts unitaires sont fournis, hors TVA récupérable et
+  sans dépréciation. Les approvisionnements des cas sont des amendements
+  suivis en 31111 et 60111, avec variation au 6031. Leur variation de
+  charges vaut SI − SF. Les produits finis transformés sont suivis en
+  35513, avec production stockée SF − SI au 71355. L’inventaire intermittent
+  conserve les deux mouvements et omet celui dont le montant est nul.
+  [PCG, art. 213-30 à 213-35](https://www.anc.gouv.fr/plan-comptable-general-0) ·
+  [Règlement ANC 2020-04, art. 131-1](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020).
+- **TVA.** Les factures taxables simulées coïncident avec la livraison des
+  biens, sans acompte, avec taxe exigible à la livraison et droit intégral
+  à déduction exercé sur justificatif. L’exigibilité des services à
+  l’encaissement et l’option pour les débits figurent dans le cours comme
+  distinctions, sans écritures de services simulées. Les taux fournis,
+  l’absence de report initial et la liquidation annuelle unique sont des
+  hypothèses d’entraînement. [BOFiP, livraisons de biens](https://bofip.impots.gouv.fr/bofip/534-PGP.html/identifiant%3DBOI-TVA-BASE-20-10-20221221) ·
+  [BOFiP, prestations de services](https://bofip.impots.gouv.fr/export/pdf/4849) ·
+  [BOFiP, conditions d’exercice du droit à déduction](https://bofip.impots.gouv.fr/bofip/1133-PGP.html/identifiant%3DBOI-TVA-DED-40-20-20250108).
+- **Liquidation.** La convention de U4-01 au 44583 pour un crédit est
+  précisée. Le plan distingue la dette (44551), le crédit à reporter
+  (44567), la demande de remboursement (44583) et les comptes de
+  régularisation (4458). Les cas soldent 44571, 44562 et 44566, avec une
+  seule contrepartie d’écart éventuelle. [Plan de comptes ANC 2026](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/Plan-de-comptes-2026.pdf).
+- **Apports et prélèvements.** Les fonds privés virés dans l’entreprise
+  individuelle passent par le 108. Le prêt versé engage la dette au 164.
+  L’échéance sépare le principal du 6611. La production autoconsommée
+  relève du 73 selon l’art. 132-3 agricole. Les cas traitent uniquement le
+  prélèvement monétaire personnel, distinct de la valorisation et des
+  incidences fiscales d’un prélèvement de biens. Le solde du 108 est viré
+  au 101 à la clôture avant établissement de la balance. Les échéances
+  fournies couvrent les intérêts de l’exercice.
+  [PCG, compte 108](https://www.anc.gouv.fr/plan-comptable-general-0) ·
+  [Règlement ANC 2020-04, art. 132-3](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020).
+
+U4-19 à U4-21 et U4-29 à U4-31 restent des références pour UC4-C.

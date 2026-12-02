@@ -7,7 +7,10 @@ export function exerciseFields(exercise) {
 export function readField(field, raw) {
   const text = String(raw ?? '').trim();
   if (!text) return { status: 'empty' };
-  if (field.kind === 'money') return parseAmount(text);
+  if (field.kind === 'money') {
+    const parsed = parseAmount(text);
+    return parsed.value < 0 && field.signed === false ? { status: 'invalid' } : parsed;
+  }
   if (field.kind === 'integer') {
     const value = Number(text);
     return /^\d+$/.test(text) && Number.isSafeInteger(value) ? { status: 'entered', value } : { status: 'invalid' };

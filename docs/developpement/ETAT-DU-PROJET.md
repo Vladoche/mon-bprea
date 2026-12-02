@@ -117,8 +117,17 @@ Pages #70 sert les rubriques pédagogiques et le calendrier de formation.
 
 ## F — Prochaines actions
 
-1. Poursuivre les contenus pédagogiques UC4. Compléter les référentiels
-   UCARE et sessions dès disponibilité de sources confirmées.
+La [publication Pages #70](https://github.com/Vladoche/mon-bprea/actions/runs/46520239240)
+sert l’UC4-A depuis le 30 novembre 2026. La [PR documentaire #98](https://github.com/Vladoche/mon-bprea/pull/98)
+consigne cette recette et le SHA publié. Le [lot UC4-B en revue, PR #99](https://github.com/Vladoche/mon-bprea/pull/99)
+propose sur sa branche neuf chapitres, 35 leçons, 105 questions de QCM,
+90 questions Drill UC4 et 30 familles ciblées. Le cas annuel s’arrête à
+la balance avant résultat et ses brouillons restent dans le navigateur.
+La notice V1.6 accompagne le lot comme candidate.
+[Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+
+1. Examiner la livraison UC4-B. Compléter les référentiels UCARE et sessions
+   dès disponibilité de sources confirmées.
 2. Préparer le renouvellement de la sauvegarde dès le 6 décembre et obtenir
    un point restauré avant le 7 décembre à 16:54:47 UTC.
    [Échéances de sauvegarde](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026).
