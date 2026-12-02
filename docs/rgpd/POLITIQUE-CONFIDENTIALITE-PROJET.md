@@ -1,6 +1,6 @@
 # Notice de confidentialité de Mon BPREA
 
-Version 1.5 · 30 novembre 2026
+Version 1.6 · 2 décembre 2026
 
 Mon BPREA est un outil gratuit et facultatif de révision, indépendant de l’établissement. Les pages pédagogiques sont publiques. L’espace personnel est prévu pour 10 adultes au total, dont l’exploitant et 9 participants invités individuellement. Les résultats sont privés, sans notation officielle, transmission aux formateurs ni publicité.
 
@@ -33,6 +33,8 @@ Lorsqu’une obligation légale impose une opération, par exemple répondre à 
 ## Stockage sur votre appareil
 
 En visiteur, la progression des cours et QCM ainsi que les historiques Drill et botanique restent dans le navigateur utilisé pour réviser. L’anecdote peut être masquée sur la page en cours. Elle revient au rechargement, sur une autre page ou le lendemain.
+
+Lorsque vous générez un cas pratique de comptabilité, son énoncé fictif, vos réponses, vos écritures et l’étape atteinte sont conservés dans le navigateur pour permettre la reprise. Ces brouillons restent sur cet appareil, séparés par compte reconnu ou dans l’espace visiteur de ce navigateur. En visiteur, cet espace est partagé entre les personnes qui utilisent le même profil de navigateur. Chaque espace peut conserver jusqu’à huit cas. Vous pouvez télécharger une copie, reprendre un cas ou supprimer les brouillons de l’espace ouvert depuis l’entraînement. Les réponses et les fichiers de ces cas ne sont pas envoyés au serveur. Utilisez les données fictives de l’énoncé dans vos écritures.
 
 Vous pouvez changer l’apparence pour la page en cours ou demander de la mémoriser dans ce navigateur. Les pages vérifient au chargement si cette mémorisation a été demandée afin d’appliquer la saison et la luminosité dès l’affichage, y compris sur la page Contact. Vous pouvez retirer le choix mémorisé dans les paramètres d’apparence.
 

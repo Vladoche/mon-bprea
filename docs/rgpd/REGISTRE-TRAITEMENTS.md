@@ -70,6 +70,11 @@ Cette finalité regroupe états de cours, résultats, historiques d'entraînemen
 | Suppression/archivage | A : copie JSON partielle du compte et compléments locaux selon le [contrat de copie](../architecture/EXPORT-DONNEES-PERSONNELLES.md) ; bruts/champs inconnus exclus. Retrait local sélectionné des caches/archives/imports et barrière X10 ; cascades via clôture locale seulement. Aucun anonymat des archives ni retrait des copies absentes présumé. D/E : procédure complémentaire de droits et restauration contrôlée. |
 | Risques / décisions ouvertes | Mélange A/B, source visiteur étrangère, conservation excessive, pertes hors ligne, export incomplet et réapparition après suppression : R01–R08/R10/R11. D03/D07/D08/D09/D11 ; screening approuvé en D11. |
 
+Le repère Q06 couvre la reprise locale des cas pratiques UC4. L’instantané
+et les saisies restent sur l’appareil du participant, dans son espace
+personnel ou visiteur. Le participant peut effectuer une copie et retirer
+ses brouillons depuis l’entraînement. [Inventaire](INVENTAIRE-DONNEES.md#entraînement-comptable).
+
 ## R04 — Retrouver ses paramètres d'utilisation
 
 | Rubrique | Fiche préparatoire |

@@ -1,6 +1,6 @@
 const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 const sum = amounts => amounts.reduce((total, amount) => total + amount, 0);
-const validAmount = amount => Number.isSafeInteger(amount) && amount >= 0;
+export const validAmount = amount => Number.isSafeInteger(amount) && amount >= 0;
 
 export const money = cents => euro.format(cents / 100);
 
@@ -77,10 +77,19 @@ export function straightLine({ gross, residual = 0, years, days = 360 }) {
 
 export const accounts = {
   101: 'Capital', 164: 'Emprunts bancaires', 211: 'Terrains', 215: 'Installations techniques et matériel',
+  108: 'Compte de l’exploitant', 2815: 'Amortissements du matériel',
+  31111: 'Stock d’engrais et amendements', 35513: 'Stock de produits finis transformés',
   401: 'Fournisseurs', 404: 'Fournisseurs d’immobilisations', 411: 'Clients',
   44562: 'TVA sur immobilisations', 44566: 'TVA sur autres biens et services', 44571: 'TVA collectée',
+  44551: 'TVA à décaisser', 44567: 'Crédit de TVA à reporter', 53: 'Caisse',
   512: 'Banque', 606: 'Achats non stockés de matières et fournitures', 701: 'Ventes de produits finis',
+  60111: 'Achats stockés d’engrais et amendements', 6031: 'Variation des stocks de matières premières et fournitures',
+  6611: 'Intérêts des emprunts et dettes', 68112: 'Dotations aux amortissements corporels',
+  71355: 'Variation des stocks de produits finis',
 };
+
+export const debitLine = (account, debit) => ({ account, debit, credit: 0 });
+export const creditLine = (account, credit) => ({ account, debit: 0, credit });
 
 export function invoiceAmounts(net, rate) {
   const vat = roundRatio(net, rate, 10_000);
@@ -89,25 +98,35 @@ export function invoiceAmounts(net, rate) {
   return { net, vat, total };
 }
 
-export function invoiceJournal({ kind, net, rate, immediate }) {
+export function invoiceJournal({ kind, net, rate, immediate, purchaseAccount }) {
   const { vat, total } = invoiceAmounts(net, rate);
   if (!['purchase', 'asset', 'sale'].includes(kind) || net <= 0) throw new RangeError('Facture invalide');
-  const debit = (account, amount) => ({ account, debit: amount, credit: 0 });
-  const credit = (account, amount) => ({ account, debit: 0, credit: amount });
-  const lines = kind === 'sale'
-    ? [debit(immediate ? '512' : '411', total), credit('701', net), ...(vat ? [credit('44571', vat)] : [])]
-    : [debit(kind === 'asset' ? '215' : '606', net), ...(vat ? [debit(kind === 'asset' ? '44562' : '44566', vat)] : []),
-      credit(immediate ? '512' : kind === 'asset' ? '404' : '401', total)];
-  return lines;
+  const thirdParty = invoiceParty(kind);
+  if (kind === 'sale') {
+    return [debitLine(immediate ? '512' : thirdParty, total), creditLine('701', net), ...(vat ? [creditLine('44571', vat)] : [])];
+  }
+  const asset = kind === 'asset';
+  return [debitLine(purchaseAccount ?? (asset ? '215' : '606'), net),
+    ...(vat ? [debitLine(asset ? '44562' : '44566', vat)] : []), creditLine(immediate ? '512' : thirdParty, total)];
+}
+
+export function invoiceParty(kind) {
+  return { purchase: '401', asset: '404', sale: '411' }[kind];
+}
+
+export function settlementLines(account, paid) {
+  if (!['411', '401', '404'].includes(account) || !validAmount(paid) || !paid) throw new RangeError('Règlement invalide');
+  return account === '411' ? [creditLine(account, paid), debitLine('512', paid)] : [debitLine(account, paid), creditLine('512', paid)];
 }
 
 export function journalTotals(lines) {
   return { debit: sum(lines.map(line => line.debit)), credit: sum(lines.map(line => line.credit)) };
 }
 
-export function generalLedger(entries, account) {
+export function generalLedger(entries, account, includeOrigin = false) {
   const lines = entries.flatMap(entry => entry.lines.filter(line => line.account === account)
-    .map(line => ({ ...line, date: entry.date, reference: entry.reference })));
+    .map(line => ({ ...line, date: entry.date, reference: entry.reference,
+      ...(includeOrigin ? { entryId: entry.id, kind: entry.kind, phase: entry.phase, origin: entry.origin } : {}) })));
   const totals = journalTotals(lines);
   return { lines, ...totals, balance: totals.debit - totals.credit };
 }

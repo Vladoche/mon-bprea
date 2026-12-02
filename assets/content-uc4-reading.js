@@ -8,6 +8,205 @@ const body = (objective, notions, method, example, errors) => `<p><strong>Object
   <h2>Erreurs fréquentes</h2><p>${errors}</p>`;
 
 export const accountingReadings = {
+  'uc4-achats-ventes-credit': body(
+    'Saisir une facture à terme et son règlement dans deux écritures datées.',
+    '<p>La <strong>facture à crédit</strong> établit le prix et la somme due. Dans ce cours, le bien est livré et facturé le même jour. Le montant HT alimente la charge ou le produit, la TVA figure dans son compte et le montant TTC est porté au compte du tiers. L’avis bancaire documente ensuite le paiement ou l’encaissement.</p>',
+    steps('Relève la date de livraison et la référence de la facture.', 'Calcule la TVA au taux fourni, puis le TTC.', 'Passe l’écriture de facturation avec le compte du tiers. À la date du règlement, passe une seconde écriture entre ce tiers et la banque.'),
+    `<p>Les Jardins du Vallon reçoivent des amendements stockés pour 480 € HT. La TVA de 20 % est intégralement déductible. Le virement a lieu trois semaines après la livraison.</p>
+    ${table('Deux écritures pour la même facture', ['Pièce', 'Débit', 'Crédit'], [
+      ['Facture du 5 mars', '60111 · 480 € et 44566 · 96 €', '401 · 576 €'],
+      ['Avis du 26 mars', '401 · 576 €', '512 · 576 €'],
+    ])}<p>Pour une vente à crédit, le 411 est débité du TTC à la livraison. À l’encaissement, le débit de 512 compense le crédit de 411.</p>`,
+    'Saisir le virement dans le compte d’achats augmente artificiellement les charges. L’écriture du virement reprend le TTC réglé.'),
+  'uc4-creances-dettes': body(
+    'Choisir le compte de tiers et calculer ce qui reste à recevoir ou à payer.',
+    '<p>Une <strong>créance client</strong> est une somme à recevoir pour une vente réalisée. Une <strong>dette fournisseur</strong> est une somme restant à payer. Dans ces exercices, 411 suit les clients, 401 les fournisseurs courants et 404 les fournisseurs d’immobilisations. La référence de facture permet de justifier le solde de chaque tiers.</p>',
+    steps('Relève le TTC de chaque facture à terme.', 'Associe uniquement ses règlements.', 'Calcule le reste par pièce, puis rapproche le total des pièces du solde du compte correspondant.'),
+    `<p>Le Verger du Haut Pont vend des fruits pour 1 477 € TTC. Il encaisse 620 € sur cette facture. Il doit aussi 840 € TTC à un fournisseur d’intrants et 2 400 € TTC à un vendeur de matériel. Les factures ont été enregistrées et les deux fournisseurs attendent leur paiement.</p>
+    ${table('Situation des tiers après l’encaissement', ['Compte', 'Calcul', 'Solde'], [
+      ['411', '1 477 − 620', '857 € débiteur'], ['401', '840 € restant dû', '840 € créditeur'],
+      ['404', '2 400 € restant dû', '2 400 € créditeur'],
+    ])}`,
+    'Compenser ici la créance client avec les dettes masquerait les sommes que chaque tiers doit payer. Les comptes de facturation gardent le TTC.'),
+  'uc4-reglements-rapprochement': body(
+    'Affecter un ou plusieurs flux de banque à une facture et justifier le montant restant.',
+    '<p>Le <strong>rapprochement</strong> rattache un encaissement ou un décaissement à sa pièce. Le <strong>lettrage</strong> peut ensuite matérialiser dans le compte de tiers les correspondances établies. La date de facture, la date d’échéance prévue et la date du mouvement bancaire peuvent être différentes.</p>',
+    steps('Relève la pièce et le tiers mentionnés par l’avis bancaire.', 'Contrôle le montant et conserve la référence de la facture sur le justificatif du règlement.', 'Déduis les règlements affectés du TTC. Recherche l’origine d’un mouvement sans pièce avant de l’imputer.'),
+    `<p>Une ferme de petits fruits a deux dettes courantes chez le même fournisseur, 960 € pour FF-14 et 780 € pour FF-23. Elle vire 300 €, puis 250 €, au titre de FF-14.</p>
+    ${table('État après les deux virements', ['Facture', 'Montant TTC', 'Paiements affectés', 'Reste dû'], [
+      ['FF-14', '960 €', '550 €', '410 €'], ['FF-23', '780 €', '0 €', '780 €'],
+    ])}<p>Le solde créditeur du 401 pour ce fournisseur est de 1 190 €. Les deux virements débitent le 401 et créditent le 512.</p>`,
+    'Le seul montant du virement peut correspondre à plusieurs pièces. Contrôle le tiers et le motif avant de retenir une affectation.'),
+  'uc4-ecritures-successives': body(
+    'Reporter plusieurs opérations dans le compte intéressé et expliquer son solde.',
+    '<p>Le <strong>journal</strong> classe les écritures par date. Le <strong>grand livre</strong> regroupe les lignes du journal par compte et conserve pour chaque mouvement la pièce, la date et la colonne débit ou crédit. Plusieurs factures, encaissements ou paiements peuvent se suivre dans le même compte.</p>',
+    steps('Numérote les pièces et vérifie l’équilibre de chaque écriture.', 'Rassemble dans le grand livre toutes les lignes du compte étudié.', 'Totalise séparément débit et crédit. Rapproche le solde des montants encore ouverts sur les pièces.'),
+    `<p>La Ferme du Serrelet facture 540 € TTC le 8 août et 312 € TTC le 12 août. Elle encaisse 400 € sur la première le 19. Le grand livre du 411 se complète ainsi.</p>
+    ${table('Compte 411 après trois pièces', ['Pièce', 'Débit', 'Crédit', 'Solde débiteur'], [
+      ['VE-08', '540 €', '—', '540 €'], ['VE-12', '312 €', '—', '852 €'],
+      ['BQ-19', '—', '400 €', '452 €'], ['Totaux', '852 €', '400 €', '452 €'],
+    ])}<p>Les justificatifs détaillent 140 € sur VE-08 et 312 € sur VE-12.</p>`,
+    'Un nouveau compte de vente lors de l’encaissement ferait apparaître deux produits pour la même livraison. Vérifie aussi qu’une pièce reportée figure une seule fois dans chaque compte.'),
+  'uc4-acquisition-frais': body(
+    'Évaluer le coût d’entrée et distinguer prix, frais et TVA récupérable.',
+    '<p>Une <strong>immobilisation corporelle</strong> sert durablement à l’activité. Son coût d’entrée comprend le prix net des remises et les coûts directement attribuables à la mise en état d’utilisation. La TVA récupérable est suivie séparément. Pour les droits de mutation, honoraires, commissions et frais d’acte liés à l’acquisition, les comptes individuels admettent un choix de méthode. Dans le cas du terrain proposé, ces frais sont incorporés.</p>',
+    steps('Identifie le bien, la date de mise en service et les coûts que le cas inclut.', 'Additionne les éléments retenus et calcule la TVA déductible au taux fourni.', 'Débite le compte du bien, puis le 44562 si la taxe est déductible. Crédite le 404 ou la banque selon le mode de règlement.'),
+    `<p>Une ferme achète une trémie à 5 400 € HT, avec 300 € HT de transport et de mise en place sur la même facture. À 20 % de TVA intégralement déductible, le journal comporte 5 700 € au débit du 215, 1 140 € au débit du 44562 et 6 840 € au crédit du 404.</p>
+    ${table('Terrain nu dans l’hypothèse chiffrée du cours', ['Prix', 'Frais d’acte incorporés', 'Coût sans TVA dans ce cas'], [
+      ['16 500 €', '900 €', '17 400 € au 211'],
+    ])}<p>La parcelle nue a une durée d’utilisation non limitée dans l’exemple. Une installation distincte peut suivre sa propre durée.</p>`,
+    'Une révision d’entretien ordinaire relève des charges. Évite aussi de réutiliser les hypothèses de TVA du terrain pour une autre transaction foncière.'),
+  'uc4-apport-emprunt': body(
+    'Distinguer le mouvement qui apporte les fonds, l’achat et son éventuel règlement.',
+    '<p>Un <strong>apport personnel</strong> est un transfert de fonds privés vers l’exploitation. Dans l’entreprise individuelle du cours, il crédite le 108 en cours d’exercice. L’<strong>emprunt bancaire</strong> crée une dette financière au 164 dès la réception des fonds. L’utilisation d’une somme déjà disponible en banque figure dans l’écriture de règlement du bien.</p>',
+    steps('Repère les mouvements de fonds réellement attestés.', 'Enregistre le versement du prêt et, si elle existe, l’entrée d’argent personnel.', 'Enregistre ensuite l’acquisition d’après sa facture et rapproche son paiement.'),
+    `<p>Les Baies de la Combe financent une cuve de 4 200 € HT. La TVA est de 840 €, entièrement récupérable. La banque verse 3 000 € de prêt et l’exploitante verse 1 200 € de son compte privé. La cuve est payée directement à la livraison.</p>
+    ${table('Financements puis acquisition', ['Pièce', 'Débit', 'Crédit'], [
+      ['Contrat et relevé', '512 · 3 000 €', '164 · 3 000 €'], ['Virement personnel', '512 · 1 200 €', '108 · 1 200 €'],
+      ['Facture au comptant', '215 · 4 200 € et 44562 · 840 €', '512 · 5 040 €'],
+    ])}<p>La banque diminue de 840 € sur ces trois opérations.</p>`,
+    'Enregistrer la réception du prêt comme une vente fausse le produit de la période. Quand le prêt est versé en banque, il faut retracer séparément la réception et le paiement.'),
+  'uc4-capital-interets': body(
+    'Décomposer les échéances fournies et suivre le principal après chaque remboursement.',
+    '<p>Le <strong>principal</strong> est la somme empruntée qui reste à rembourser. Les <strong>intérêts</strong> rémunèrent le prêteur. Les échéanciers de ce chapitre donnent directement la part de principal et d’intérêts à chaque date. On suppose les intérêts payés à l’échéance et l’absence de frais ou d’assurance.</p>',
+    steps('Relève le capital restant dû avant l’échéance.', 'Additionne principal remboursé et intérêts pour trouver le montant bancaire.', 'Débite 164 du principal et 6611 des intérêts, puis crédite 512 du total. Déduis le seul principal du restant dû.'),
+    `<p>La Ferme des Lauriers doit 8 200 € avant sa première échéance. Le contrat indique les mouvements suivants.</p>
+    ${table('Échéancier fourni et contrôles', ['Date', 'Principal', 'Intérêts', 'Virement', 'Restant dû'], [
+      ['15 juin', '1 100 €', '185 €', '1 285 €', '7 100 €'], ['15 décembre', '1 100 €', '148 €', '1 248 €', '6 000 €'],
+    ])}<p>En décembre, le débit de 164 est de 1 100 € et celui de 6611 de 148 €. Le crédit de 512 est de 1 248 €.</p>`,
+    'Déduire les intérêts du principal sous-estime la dette restante. Une échéance de ces cas peut comporter un montant différent malgré un principal remboursé identique.'),
+  'uc4-dotation-cloture': body(
+    'Calculer une dotation linéaire et relier le plan d’amortissement au journal.',
+    '<p>La <strong>dotation</strong> mesure la consommation de l’immobilisation pour l’exercice. La base retire la valeur résiduelle retenue du coût d’entrée. Le tableau conserve l’annuité, le cumul et la valeur nette comptable (VNC). Dans les exercices, le prorata inclusif de 30 jours par mois rapporte la première période à 360 jours.</p>',
+    steps('Calcule la base et la fraction de l’exercice depuis la mise en service.', 'Calcule et arrondis le cumul théorique au centime, puis déduis le cumul précédent.', 'Passe le débit de 68112 et le crédit de 2815. Soustrais ensuite le cumul de la valeur brute pour obtenir la VNC.'),
+    `<p>Un pressoir de 7 200 € sans valeur résiduelle est mis en service le 1er juillet et amorti en six ans. La première période compte 180 jours conventionnels.</p>
+    ${table('Première clôture du pressoir', ['Calcul', 'Montant'], [
+      ['Annuité pleine · 7 200 ÷ 6', '1 200 €'], ['Dotation · 1 200 × 180 ÷ 360', '600 €'], ['VNC · 7 200 − 600', '6 600 €'],
+    ])}<p>Les 600 € sont débités en 68112 et crédités en 2815. Le 215 conserve 7 200 €.</p>`,
+    'Créditer le 215 diminuerait directement la valeur brute. La dotation est une écriture sans paiement bancaire.'),
+  'uc4-valoriser-stocks': body(
+    'Valoriser un relevé d’inventaire avec le coût correspondant à la nature du lot.',
+    '<p>Un <strong>stock</strong> est détenu pour être vendu, transformé ou consommé dans la production. Les approvisionnements achetés sont valorisés à leur coût d’acquisition et les produits finis à leur coût de production. Pour des biens fongibles, le coût moyen pondéré ou le premier entré, premier sorti figurent parmi les méthodes du PCG. Les exercices donnent le coût unitaire retenu et supposent l’absence de dépréciation.</p>',
+    steps('Classe le lot selon son usage et relève l’unité de mesure inscrite sur la fiche.', 'Vérifie que la quantité et le coût correspondent à la même unité.', 'Multiplie quantité par coût unitaire et totalise les lots du même poste.'),
+    `<p>Le 31 décembre, la Ferme des Granges Blanches dispose de 18 sacs d’amendement et de 55 bouteilles de jus prêt à vendre. Une doseuse utilisée plusieurs campagnes est recensée dans les immobilisations.</p>
+    ${table('Relevé de stocks', ['Lot', 'Quantité × coût', 'Valeur'], [
+      ['Amendement', '18 × 16,50 €', '297 €'], ['Jus', '55 × 2,35 €', '129,25 €'],
+      ['Total', '', '426,25 €'],
+    ])}`,
+    'Le prix de vente d’une bouteille et son coût de production répondent à deux questions différentes. Vérifie aussi une quantité nulle et les conversions entre lots, kilogrammes ou unités.'),
+  'uc4-approvisionnements-consommes': body(
+    'Calculer la consommation quand une partie des achats reste en stock.',
+    '<p>Les <strong>charges consommées</strong> tiennent compte de ce qui était disponible à l’ouverture et de ce qu’il reste à la clôture. L’inventaire intermittent enregistre les achats stockés pendant l’année, puis la variation à la clôture. Pour les approvisionnements, le calcul est stock initial moins stock final.</p>',
+    steps('Calcule les achats stockés HT si la TVA est récupérable.', 'Retranche le stock final du stock initial pour trouver la variation signée.', 'Ajoute cette variation aux achats. Contrôle que le montant représente la part consommée pendant la campagne.'),
+    `<p>Une exploitation achète 1 740 € HT d’amendements stockés. Elle ouvre avec 220 € en stock et clôture avec 460 €.</p>
+    ${table('Consommation des amendements', ['Poste', 'Calcul', 'Valeur'], [
+      ['Variation', '220 − 460', '−240 €'], ['Charge consommée', '1 740 − 240', '1 500 €'],
+    ])}<p>La hausse de stock diminue la charge consommée de 240 €. Si le stock de clôture était nul, la charge consommée s’élèverait à 1 960 €.</p>`,
+    'La règle appliquée aux stocks d’approvisionnements diffère de celle des produits finis. Le crédit net du 6031 en cas d’augmentation traduit la baisse de la charge consommée.'),
+  'uc4-stocks-production': body(
+    'Interpréter la production stockée et le déstockage au coût de production fourni.',
+    '<p>Le <strong>stock de produits finis</strong> contient des biens produits par l’exploitation et prêts à être vendus. Le compte de variation 71355 traduit la <strong>production stockée</strong> ou le déstockage. Il rapproche les stocks initial et final valorisés au coût de production. La vente reste constatée par sa propre facture.</p>',
+    steps('Valorise le stock final et le stock initial au coût fourni pour chacun.', 'Calcule stock final moins stock initial.', 'Un résultat positif augmente la production stockée. Une valeur négative traduit une reprise de produits précédemment stockés.'),
+    `<p>Une ferme prépare des bocaux de soupe. Le stock passe de 160 bocaux valorisés à 2,10 € à 100 bocaux au même coût. Elle vend également 780 € HT de produits pendant la campagne.</p>
+    ${table('Lecture du déstockage', ['Poste', 'Calcul', 'Valeur'], [
+      ['Stock initial', '160 × 2,10 €', '336 €'], ['Stock final', '100 × 2,10 €', '210 €'],
+      ['Variation des produits finis', '210 − 336', '−126 €'],
+    ])}<p>Le compte de variation présente 126 € nets au débit. Le montant des ventes demeure 780 € HT.</p>`,
+    'Appliquer le prix de vente aux bocaux restants fausse la valorisation. Sur le tableau, conserve le signe du déstockage.'),
+  'uc4-ecritures-stocks': body(
+    'Enregistrer les deux écritures d’inventaire et retrouver le solde du stock.',
+    '<p>Dans l’<strong>inventaire intermittent</strong>, le compte de stock conserve la valeur issue de l’ouverture jusqu’aux opérations diverses. On annule cette valeur et on constate la valeur de clôture. Le 6031 sert ici aux approvisionnements enregistrés comme matières et fournitures. Le 71355 sert aux produits finis.</p>',
+    steps('Annule le stock initial par le crédit du compte de stock et le débit de son compte de variation.', 'Constate le stock final par le débit du compte de stock et le crédit de son compte de variation.', 'Contrôle le solde du stock après les deux mouvements. Une valeur nulle ne crée aucune ligne pour ce mouvement.'),
+    `<p>La Ferme du Lac de Pierre passe de 490 € à 660 € d’amendements et de 240 € à 120 € de produits transformés.</p>
+    ${table('Écritures à la clôture', ['Objet', 'Débit', 'Crédit'], [
+      ['Annuler les amendements initiaux', '6031 · 490 €', '31111 · 490 €'],
+      ['Constater les amendements finaux', '31111 · 660 €', '6031 · 660 €'],
+      ['Annuler les produits initiaux', '71355 · 240 €', '35513 · 240 €'],
+      ['Constater les produits finaux', '35513 · 120 €', '71355 · 120 €'],
+    ])}<p>Le 6031 ressort créditeur de 170 € et le 71355 débiteur de 120 €. Avec deux stocks égaux et non nuls, les deux écritures laissent un solde de variation nul.</p>`,
+    'Ajouter le stock final sans annuler l’ouverture additionne deux inventaires dans le compte de stock.'),
+  'uc4-collectee-deductible': body(
+    'Calculer HT, TVA et TTC et identifier le compte de taxe selon la pièce.',
+    '<p>La <strong>TVA collectée</strong> est la taxe due sur les ventes taxables. La <strong>TVA déductible</strong> est celle qu’une exploitation peut déduire quand les conditions sont réunies, dont une facture valable et la naissance du droit à déduction. Les exercices supposent la déduction intégrale et donnent le taux de chaque facture.</p>',
+    steps('Multiplie le HT par le taux donné et arrondis au centime.', 'Ajoute la TVA au HT. Si seul le TTC est donné, divise par un plus le taux puis calcule la TVA par différence.', 'Suis la taxe dans le compte de TVA approprié et place le TTC dans le compte de tiers ou de règlement.'),
+    `<p>Un atelier achète des intrants pour 370 € HT et un équipement pour 2 350 € HT, tous deux à 20 %. Il livre pour 680 € HT de fruits au taux fourni de 5,5 %.</p>
+    ${table('Taxe calculée facture par facture', ['Objet', 'TVA', 'TTC', 'Compte de TVA'], [
+      ['Intrants', '74 €', '444 €', '44566 au débit'], ['Équipement', '470 €', '2 820 €', '44562 au débit'],
+      ['Vente de fruits', '37,40 €', '717,40 €', '44571 au crédit'],
+    ])}`,
+    'Ajouter une taxe récupérable à la charge ou à la valeur brute surévalue le coût comptable dans ces cas.'),
+  'uc4-exigibilite-tva': body(
+    'Situer la TVA d’une opération dans le temps selon les faits et les hypothèses données.',
+    '<p>Le <strong>fait générateur</strong> désigne l’événement qui réalise les conditions de taxation. L’<strong>exigibilité</strong> fixe quand l’administration peut réclamer la taxe. Pour les livraisons de biens sans acompte des exercices, la livraison et la facture ont lieu le même jour. La déduction suppose aussi une pièce conforme. Pour les prestations de services, l’exigibilité intervient en principe à l’encaissement, avec notamment une option possible pour les débits. Le module exclut les acomptes, ces options et les régularisations spécifiques de ses écritures simulées.</p>',
+    steps('Identifie la nature de l’opération et les dates de livraison, facture et règlement.', 'Lis les hypothèses du cas sur l’exigibilité et la déduction.', 'Rattache la taxe à la période concernée, puis traite le règlement selon son propre justificatif.'),
+    `<p>Des poires sont livrées et facturées le 19 décembre pour 800 € HT au taux fourni de 5,5 %. Le paiement intégral arrive le 7 janvier.</p>
+    ${table('Vente sans acompte', ['Événement', 'Effet'], [
+      ['19 décembre', '44 € au crédit de 44571 et 844 € au débit de 411'],
+      ['7 janvier', '844 € au débit de 512 et au crédit de 411'],
+    ])}<p>La TVA de 44 € figure dans la période de décembre du cas. Un service ordinaire taxable relevant de l’encaissement suivrait sa propre règle.</p>`,
+    'La date figurant sur un relevé bancaire est la date du mouvement d’argent. Consulte la nature et les hypothèses de l’opération pour rattacher la TVA.'),
+  'uc4-dette-credit-tva': body(
+    'Lire les comptes et chiffrer le résultat de la liquidation avant toute écriture.',
+    '<p>La <strong>position de TVA</strong> compare la taxe collectée et la taxe déductible de la période. Si la collecte est supérieure, l’exploitation constate une taxe à décaisser. Un excédent de déduction donne un crédit. L’énoncé suppose ici l’absence de dette ou de crédit antérieur.</p>',
+    steps('Identifie la TVA collectée au crédit du compte 44571.', 'Additionne les soldes déductibles de 44562 et 44566.', 'Calcule collectée moins déductible et indique le sens de l’écart.'),
+    `<p>Les documents de fin de période de la Ferme sous les Chênes donnent 402 € collectés, 176 € déductibles sur intrants et 310 € sur matériel.</p>
+    ${table('Trois situations de contrôle', ['Collectée', 'Déductible', 'Différence', 'Position'], [
+      ['402 €', '486 €', '−84 €', 'Crédit de 84 €'], ['550 €', '486 €', '64 €', 'Dette de 64 €'], ['486 €', '486 €', '0 €', 'Aucun reliquat'],
+    ])}`,
+    'Oublier la TVA sur immobilisations gonfle le solde de taxe à décaisser. Exprime le signe de la différence et donne le montant absolu lorsque tu nommes le crédit.'),
+  'uc4-ecriture-liquidation': body(
+    'Solder la TVA collectée et déductible et choisir la contrepartie de l’écart.',
+    '<p>La <strong>liquidation</strong> solde les comptes courants de TVA de la période et constate la position nette. Dans les cas, un crédit est reporté en 44567. Le PCG distingue le 44583 pour un remboursement de taxe demandé. La dette de TVA va au crédit du 44551. Les exercices supposent l’absence d’acompte et de remboursement demandé.</p>',
+    steps('Débite 44571 de la taxe collectée et crédite 44562 et 44566 de leurs soldes déductibles.', 'Si la collecte est supérieure, crédite 44551 de l’écart. Si la déduction est supérieure, débite 44567 de l’écart.', 'Contrôle l’équilibre de l’écriture et le solde nul des comptes soldés.'),
+    `<p>Une ferme liquide 212 € de TVA collectée. La déduction comprend 200 € sur matériel et 58 € sur des achats courants. Le crédit à reporter est de 46 €.</p>
+    ${table('Journal de liquidation', ['Compte', 'Débit', 'Crédit'], [
+      ['44571', '212 €', '—'], ['44567', '46 €', '—'], ['44562', '—', '200 €'], ['44566', '—', '58 €'],
+      ['Total', '258 €', '258 €'],
+    ])}<p>Avec une collecte de 258 €, les trois comptes de TVA seraient soldés sans mouvement en 44551 ou 44567.</p>`,
+    'Évite une ligne de banque lors de la liquidation. Le paiement d’une dette constatée est une opération ultérieure datée.'),
+  'uc4-inventaire-cloture': body(
+    'Construire la liste documentée des contrôles et ajustements du 31 décembre.',
+    '<p>L’<strong>inventaire de clôture</strong> contrôle les biens, les droits et les dettes à la date d’arrêté. Les <strong>opérations diverses</strong> enregistrent les ajustements justifiés par cet inventaire et les calculs de fin de période. Dans le cas complet, il s’agit des stocks, des amortissements et de la TVA à liquider. Les créances et dettes qui restent ouvertes sont conservées dans leurs comptes.</p>',
+    steps('Rapproche les quantités de clôture des fiches de valorisation.', 'Vérifie les dates de mise en service, les valeurs brutes et les cumuls antérieurs.', 'Rapproche les soldes de TVA des factures. Prépare les écritures et leurs pièces avant de totaliser les comptes.'),
+    `<p>Le 31 décembre, Les Jardins du Mont d’Argile ont 12 lots d’amendements à 28 €, un équipement dont la dotation annuelle est de 960 € et un client qui doit encore 310 €.</p>
+    ${table('Contrôles préalables au journal de clôture', ['Pièce', 'Donnée', 'Traitement'], [
+      ['Inventaire physique', '12 × 28 € = 336 €', 'Constater le stock final après annulation du stock initial'],
+      ['Plan d’amortissement', '960 € de dotation', 'Passer l’écriture de dotation'],
+      ['Facture et avis partiel', '310 € encore dus', 'Vérifier le solde du 411'],
+    ])}`,
+    'Solder une créance encore ouverte créerait un encaissement sans pièce. Une écriture d’inventaire peut aussi corriger un écart sans mouvement de banque.'),
+  'uc4-ajustements-cloture': body(
+    'Passer des ajustements documentés et repérer les mouvements à reprendre dans le grand livre.',
+    '<p>Un <strong>ajustement</strong> complète les comptes avant d’en lire les soldes définitifs. Une dotation enregistre la consommation du matériel. La variation de stock actualise la valeur physique. La liquidation constate la position de TVA. Un prélèvement bancaire privé de l’exploitant est suivi au 108 dans l’entreprise individuelle du cours. Les prélèvements de produits pour la famille relèvent d’un cas distinct de production autoconsommée, prévu au compte 73 par le règlement agricole. Ils ne sont pas simulés ici.</p>',
+    steps('Identifie le fait à enregistrer, sa pièce et sa date.', 'Construis l’écriture et vérifie l’égalité de ses deux côtés.', 'Reporte chaque ligne au grand livre et contrôle le solde obtenu.'),
+    `<p>Le Verger des Hautes Haies a un dépôt bancaire de 4 700 € avant un virement privé de 150 €. La dotation de sa trieuse est de 720 €.</p>
+    ${table('Deux faits et leurs effets', ['Fait', 'Écriture', 'Contrôle'], [
+      ['Virement privé en cours d’exercice', 'Débit 108 · 150 € / crédit 512 · 150 €', 'Banque · 4 550 €'],
+      ['Dotation de clôture', 'Débit 68112 · 720 € / crédit 2815 · 720 €', 'La banque reste à 4 550 €'],
+    ])}`,
+    'Mélanger dépense personnelle et charge de production fausse les comptes de l’activité. Pour un prélèvement de biens, examine séparément les conditions comptables et fiscales applicables.'),
+  'uc4-balance-cloture': body(
+    'Construire la balance avant résultat depuis le grand livre complété.',
+    '<p>La <strong>balance</strong> récapitule chaque compte avec son numéro, son libellé, les totaux de mouvements et le solde dans une seule colonne. À la clôture, elle reprend les opérations diverses. La balance de ce chapitre conserve les comptes de charges et de produits avant la détermination du résultat.</p>',
+    steps('Reporte, par compte, le total des débits et celui des crédits du grand livre.', 'Si les débits dépassent les crédits, porte la différence au solde débiteur. Si les crédits dépassent les débits, porte la différence au solde créditeur.', 'Totalise les quatre colonnes. Compare les deux totaux de mouvements, puis ceux des soldes.'),
+    `<p>Une ferme ouvre avec 800 € en banque pour 800 € de capital. Elle paie ensuite 120 € pour des fournitures consommées, dont 20 € de TVA récupérable. À la clôture, les 20 € sont reportés en crédit de TVA.</p>
+    ${table('Balance avant résultat', ['Compte', 'Mvt débit', 'Mvt crédit', 'Solde débiteur', 'Solde créditeur'], [
+      ['101 · Capital', '—', '800 €', '—', '800 €'], ['44566 · TVA déductible', '20 €', '20 €', '—', '—'],
+      ['44567 · Crédit de TVA', '20 €', '—', '20 €', '—'], ['512 · Banque', '800 €', '120 €', '680 €', '—'],
+      ['606 · Fournitures', '100 €', '—', '100 €', '—'], ['Totaux', '940 €', '940 €', '800 €', '800 €'],
+    ])}<p><a href="comptabilite.html?mode=cas">Construire la balance dans un cas pratique complet</a></p>`,
+    'Un solde nul peut résulter de mouvements qui se compensent. Conserve les mouvements de ces comptes dans la balance.'),
+  'uc4-anomalies-balance': body(
+    'Remonter de la balance au grand livre, au journal et à la pièce pour expliquer un écart.',
+    '<p>Un <strong>contrôle arithmétique</strong> vérifie les égalités. Un <strong>contrôle des imputations</strong> vérifie la présence, la nature et le sens des écritures. Une pièce omise des deux côtés ou une écriture équilibrée sur des comptes inadaptés ne fait pas échouer les égalités. Les contrôles se complètent.</p>',
+    steps('Vérifie les totaux de mouvements et de soldes.', 'Sélectionne les comptes à risque et compare chaque total au grand livre.', 'Rapproche les pièces du journal pour repérer les omissions, doublons, inversions et erreurs de comptes.'),
+    `<p>Un client verse 470 € pour la facture VE-48. Le brouillon débite la banque et crédite le 701 de 470 €. Les deux colonnes de mouvements restent égales.</p>
+    ${table('Vérification de la pièce bancaire', ['Point contrôlé', 'Constat', 'Correction'], [
+      ['Montant', 'Le virement de 470 € est exact.', 'Conserver le débit du 512.'],
+      ['Compte', 'La facture a déjà enregistré la vente.', 'Créditer 411 de 470 €.'],
+      ['Solde du client', 'Le brouillon laisse 470 € ouverts.', 'Rapprocher le paiement de VE-48.'],
+    ])}<p>Si seul le crédit de 411 avait été oublié lors du report, l’écart aurait aussi affecté les totaux de mouvements.</p>`,
+    'Comparer uniquement les totaux laisserait passer la double constatation du produit dans cet exemple.'),
   'uc4-pourquoi-comptabilite': body(
     'Choisir le type d’information comptable qui répond à une question sur ton exploitation.',
     `<p>La comptabilité transforme des pièces dispersées en informations vérifiables. En rattachant les opérations à une période, elle permet de comparer deux campagnes et d’expliquer d’où viennent les différences. La même facture peut servir à établir les comptes de la ferme, à analyser un atelier et à construire un budget pour la saison suivante.</p>${table('Trois usages', ['Approche', 'Question', 'Information utilisée'], [

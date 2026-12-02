@@ -3,6 +3,11 @@ export const chapters = [
   'L’inventaire et le bilan d’ouverture',
   'Les immobilisations et amortissements linéaires',
   'Initiation à la partie double',
+  'Comptabilité courante approfondie',
+  'Investissements et financement',
+  'Inventaire et gestion des stocks',
+  'TVA et régularisation',
+  'Opérations de clôture et balance',
 ];
 
 export const families = [
@@ -21,4 +26,22 @@ export const families = [
   ['J02', 3, 'Vente', 'Enregistrer une vente et, le cas échéant, son encaissement.', 'uc4-achats-ventes'],
   ['J03', 3, 'Facture avec TVA', 'Calculer les montants HT, TVA et TTC, puis passer l’écriture.', 'uc4-tva'],
   ['J04', 3, 'Grand livre', 'Reporter les mouvements d’un compte puis calculer ses totaux et son solde.', 'uc4-grand-livre'],
+  ['J05', 4, 'Achat à crédit et règlement', 'Suivre la facture d’achat et les paiements qui diminuent la dette.', 'uc4-achats-ventes-credit'],
+  ['J06', 4, 'Vente à crédit et encaissement', 'Passer la facture puis suivre les encaissements dans le compte client.', 'uc4-creances-dettes'],
+  ['J07', 4, 'Règlement partiel', 'Rapprocher les avis bancaires des factures et calculer ce qui reste dû.', 'uc4-reglements-rapprochement'],
+  ['J08', 4, 'Série de factures', 'Enregistrer et rapprocher plusieurs pièces dans l’ordre des opérations.', 'uc4-ecritures-successives'],
+  ['I01', 5, 'Acquisition d’immobilisation', 'Calculer le coût d’entrée et passer l’écriture d’acquisition.', 'uc4-acquisition-frais'],
+  ['I02', 5, 'Investissement financé', 'Distinguer l’achat de matériel, l’apport et le versement du prêt.', 'uc4-apport-emprunt'],
+  ['I03', 5, 'Remboursement d’emprunt', 'Suivre le capital restant dû et enregistrer les échéances fournies.', 'uc4-capital-interets'],
+  ['I04', 5, 'Dotations aux amortissements', 'Compléter le tableau de l’exercice et comptabiliser la dotation.', 'uc4-dotation-cloture'],
+  ['S01', 6, 'Valorisation d’inventaire', 'Valoriser des quantités relevées et choisir le poste correspondant.', 'uc4-valoriser-stocks'],
+  ['S02', 6, 'Variation des stocks d’approvisionnement', 'Calculer la charge consommée et enregistrer les deux valeurs d’inventaire.', 'uc4-approvisionnements-consommes'],
+  ['S03', 6, 'Variation des stocks de produits', 'Mesurer le stockage ou le déstockage et passer les écritures d’inventaire.', 'uc4-stocks-production'],
+  ['T01', 7, 'Solde des comptes de TVA', 'Déterminer si la période laisse une dette ou un crédit de TVA.', 'uc4-dette-credit-tva'],
+  ['T02', 7, 'Liquidation de TVA', 'Solder la TVA collectée et déductible, puis constater l’écart.', 'uc4-ecriture-liquidation'],
+  ['C01', 8, 'Grand livre multi-opérations', 'Reporter des pièces courantes et des ajustements puis contrôler leur sens.', 'uc4-ajustements-cloture'],
+  ['C02', 8, 'Balance de clôture', 'Construire la balance avant résultat et contrôler ses quatre colonnes.', 'uc4-balance-cloture'],
 ].map(([id, chapter, title, description, lesson]) => ({ id, chapter, title, description, lesson }));
+
+export const annualFamily = 'UC4B-ANNUEL';
+export const annualVersion = 1;

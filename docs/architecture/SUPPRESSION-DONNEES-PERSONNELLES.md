@@ -72,6 +72,19 @@ Les neuf clés fermées de [export-sources](../../assets/export-sources.js) couv
 
 localStorage ne donne pas de transaction multi-clés ; les erreurs sont partielles et explicites. Les services actuels relisent la source après coordination ; une **nouvelle action volontaire** en visiteur peut créer une nouvelle sauvegarde. Les anciens onglets doivent être fermés : contrairement à IndexedDB, localStorage n'a pas de version permettant d'interdire les anciens scripts non coopérants. Cette limite est affichée ; aucune promesse d'absence permanente de nouvelles sauvegardes visiteur.
 
+## Brouillons des cas comptables
+
+Depuis « Mes cas pratiques en cours », la suppression vise un brouillon
+ou l’ensemble de l’espace courant après confirmation. Chaque opération
+vérifie la révision relue dans une transaction IndexedDB. Une suppression
+récente bloque l’enregistrement de cette ancienne révision par un autre
+onglet. Change de compte ou déconnecte-toi pour masquer l’espace personnel.
+L’abandon d’un cas le met de côté jusqu’à une reprise ou une suppression.
+Les autres navigateurs et les copies JSON déjà téléchargées relèvent de
+leur propre retrait. Pour un compte clôturé, les brouillons locaux restent
+du ressort de l’appareil et peuvent être retirés via les réglages de
+stockage du navigateur. [Fonctionnement des brouillons](ARCHITECTURE.md#brouillons-de-comptabilité).
+
 ## Protocole serveur local de confiance
 
 Entrée [close-account/index.ts](../../supabase/functions/close-account/index.ts), contrat [closure-handler.js](../../supabase/functions/_shared/closure-handler.js). SDK `2.118.0` épinglé, CLI **2.121.0** effectivement interrogée avec `--version` et `functions serve --help`. Documentation actuelle consultée avant implémentation. Le wrapper récent `@supabase/server` est documenté ; le choix ici est une vérification **explicite avec `getUser(token)`**, en plus du contrôle gateway `verify_jwt=true`, sans ajouter de bibliothèque de production au site.

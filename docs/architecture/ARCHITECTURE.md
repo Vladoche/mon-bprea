@@ -44,6 +44,7 @@ Le démarrage conserve un header commun et charge les modules spécialisés à l
 | `monbprea.botanical.v1` | Historique botanique visiteur |
 | Mémorisations ITK et apparence | Choix conservés sur demande ; anciens formats préservés et repris explicitement selon les guides de domaine |
 | IndexedDB personnel | Caches, conflits et opérations en attente isolés par environnement/projet/UUID Auth |
+| IndexedDB d’entraînement comptable | Jusqu’à huit instantanés de cas annuels par espace. Copie, reprise et effacement depuis l’entraînement. |
 | Supabase/PostgreSQL | Données personnelles distantes ; RLS, grants et privilèges de colonnes contrôlent l’accès réel |
 
 L’import visiteur vers un compte est volontaire. Les copies historiques et les données illisibles restent conservées. Une déconnexion masque les vues privées et invalide les requêtes sans supprimer la progression ni les opérations en attente. Une confirmation distante est nécessaire avant de promettre qu’une opération existe sur un autre appareil. Le cache personnel n’est pas chiffré ; l’appareil partagé et les XSS restent des risques à prendre en compte.
@@ -81,12 +82,66 @@ rapports au plus proche, à la hausse en cas de demi-centime. La qualification
 des conventions et des comptes figure dans le
 [registre des sources](../developpement/SOURCES-COMPTABILITE-UC4.md).
 
-Les réponses saisies existent pendant la session de la page. Les actions
-qui effacent une saisie demandent confirmation. Le journal corrige les lignes
-indépendamment de leur ordre et contrôle les comptes, les montants, l’équilibre,
-la date et la référence. Le libellé libre est contrôlé pour sa présence.
-L’entraînement ne crée ni tentative QCM, ni première réponse Drill,
-ni stockage permanent. Il fonctionne avec la configuration publique statique.
+Les 15 familles UC4-A utilisent le générateur v1. Les 15 familles UC4-B
+utilisent le générateur v2. Les deux ensembles de variantes restent
+reproductibles par famille, seed, niveau et version. Les exercices ciblés
+conservent leurs réponses pendant l’ouverture de la page. Le journal contrôle
+les comptes, les montants, l’équilibre, la date et la référence indépendamment
+de l’ordre des lignes. Le libellé libre est contrôlé pour sa présence.
+
+### Cas pratique complet
+
+Le parcours annuel est chargé à l’ouverture du mode dans
+[`comptabilite.html?mode=cas`](../../comptabilite.html?mode=cas).
+`generateAnnualCase(seed, niveau, type, version)` identifie une variante
+`UC4B-ANNUEL` v1 dans l’un des quatre types d’exploitation. Le niveau
+ajoute des pièces, des tiers ouverts, un prêt, des échéances et des
+ajustements. Les justificatifs, les inventaires et la période sont des
+données fictives conservées avec le cas.
+
+`buildPeriod(scenario)` produit le journal à partir de ces données.
+Chaque écriture conserve son identifiant, sa date civile, la référence et
+la nature de la pièce, sa phase, le libellé et le lien éventuel au fait
+antérieur. De ce journal sont dérivés le grand livre courant, le grand livre
+après opérations diverses et la balance avant résultat. Le contrat de
+lecture expose `period`, `hypotheses`, `plan`, `journal`, `ledger` et
+`balance`. Les lignes de balance portent compte, libellé, classification
+métier, mouvements, soldes et identifiants des écritures sources. Les
+postes soldés gardent leurs mouvements. Les montants des écritures sont en
+centimes non négatifs et le solde d’un compte part de ses mouvements
+effectifs. Les signes de variation des deux types de stock sont donnés dans
+les énoncés.
+
+Les sept étapes couvrent inventaire initial, bilan et écriture d’ouverture,
+journal courant, grand livre, inventaire de clôture, opérations diverses et
+balance. Le corrigé reste disponible à chaque étape. Le mode « Continuer
+avec mes données » utilise les valeurs et écritures saisies en amont et
+indique un écart propagé lorsque la réponse est cohérente avec cette base.
+Une saisie inexploitable indique la pièce ou la valeur à corriger. Le
+choix explicite des données corrigées recharge les tableaux fournis à
+l’étape et conserve les réponses saisies. Le grand livre et la balance
+gardent le journal comme source. Ils font apparaître les erreurs de report
+sans injecter les reports erronés dans les mouvements comptables.
+
+### Brouillons de comptabilité
+
+`mon-bprea-accounting-drafts-v1` réutilise la transaction IndexedDB
+du projet. Le format v1 stocke paramètres, énoncé et corrigé instantanés,
+étape ouverte, réponses, journal saisi, étapes vérifiées, choix de base,
+date et révision. La reprise vérifie l’instantané avec son modèle versionné.
+Une incompatibilité conserve la copie existante. Les révisions empêchent
+un onglet obsolète d’écraser ou de recréer un brouillon. Le statut
+d’enregistrement est confirmé après validation de la transaction.
+
+Un espace personnel suit l’environnement, l’origine du projet et l’UUID
+Auth reconnu. Le visiteur utilise une portée distincte liée à l’origine et
+au chemin du site. La déconnexion masque les réponses personnelles. Les
+brouillons restent dans le navigateur et leur nombre est limité à huit par
+espace. L’abandon met un cas de côté. La suppression d’un cas ou de
+l’espace courant demande une action explicite. Une copie JSON facultative
+se restaure comme nouveau brouillon dans l’espace indiqué par le fichier.
+Les exercices et cas comptables utilisent des résultats locaux, hors
+historique de QCM et de Drill. [Procédure d’export](EXPORT-DONNEES-PERSONNELLES.md#copies-des-cas-comptables).
 
 ## Modifier les événements et les examens
 

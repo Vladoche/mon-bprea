@@ -234,7 +234,7 @@ function verifyJournal(exercise, answers, check) {
 }
 
 describe('45 000 variantes de référence', () => {
-  it.each(families.flatMap(({ id }) => [0, 1, 2].map(level => [id, level])))('%s niveau %i · 1 000 graines', (id, level) => {
+  it.each(families.filter(family => family.chapter < 4).flatMap(({ id }) => [0, 1, 2].map(level => [id, level])))('%s niveau %i · 1 000 graines', (id, level) => {
     const distinct = new Set();
     const checkers = { B: verifyBalance, A: verifyDepreciation, J: verifyJournal };
     for (let seed = 0; seed < 1000; seed++) {
@@ -256,4 +256,33 @@ describe('45 000 variantes de référence', () => {
     }
     expect(distinct.size).toBeGreaterThan(id === 'F01' ? 330 : 850);
   });
+});
+import { createHash } from 'node:crypto';
+
+it('reproduit les variantes UC4-A avant et après le lot B', () => {
+  // Empreintes relevées sur main e799bd8, six graines pour chacun des trois niveaux.
+  const baseline = {
+    F01: '4bf095c262efd2c382cb874e200fb4ea5db75543c18c8e52031f7de3d52bd690',
+    F02: '31bc81c0662d9f74ddb71d4226abb4a0eecdd9ca7a1957df0a80da1cb8d53f4e',
+    B01: '503618aa5a3d20a8102435e68f6a0af9fdd884b586d0979faff465bdf94c9ebe',
+    B02: '615ec1672471b8329ee0ee797c95dac919363cfb4a1187f45c24b818a9fe0a39',
+    B03: '062e131585ffb5a9cf8572482cb7248142aab04ad2f43f013097942adddc0ffb',
+    B04: '9e821988a0e134e99feaebae93b21e1a8fbdc95b9f3803df9a3f25323b5643b3',
+    A01: '37f652370992ca87ee5d89d257d6e0da10a77fbd6037e126e7c5c179fd630505',
+    A02: '4624c2839709a149f9d001b464adc0a322dc593d1f99e20e9c65dd2cd69def59',
+    A03: '64a617532a116293dddffdaf1655705201adee108d7668108444daa02085e7e1',
+    A04: 'edfa739c05c7d12dde65efb33f7d7f46e54a54602452376f918f20e9fbb09127',
+    A05: '580e9e72646b33b1aa654734f274d8dc772fdbde5b681d584c3408672c0e69f1',
+    J01: 'caa9c3646f6c9f5c89bf93660f7f5cb1ab010fab1d4451c3d8c0e3c8c6a15a19',
+    J02: '15564ab0d82b7d92422e3fa6f19ba554cc2caa209844107aa0d82d0c9ee77b67',
+    J03: '8c52bd17160d5dc1bf6301865d54ee556fe45c87d23784f05d2c7ed959372577',
+    J04: '9e0b383e2f74a7d8e45f5a49533af5bdd51ac8355f40e0a43289f576a8425de8',
+  };
+  for (const [id, expected] of Object.entries(baseline)) {
+    const hash = createHash('sha256');
+    for (const seed of [0, 1, 7, 42, 1000, 4294967295]) {
+      for (const level of [0, 1, 2]) hash.update(JSON.stringify(generateExercise(id, seed, level, 1)));
+    }
+    expect(hash.digest('hex'), id).toBe(expected);
+  }
 });

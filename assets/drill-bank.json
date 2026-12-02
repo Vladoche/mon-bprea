@@ -1584,6 +1584,1506 @@
         "title": "Du journal au grand livre",
         "url": "cours.html?id=uc4-grand-livre"
       }
+    },
+    {
+      "id": "uc4b-drill-achat-credit-amendements",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Facture à crédit",
+      "type": "single-choice",
+      "prompt": "L’exploitation reçoit 260 € HT d’amendements avec 52 € de TVA déductible et paiera dans 30 jours. Quel crédit à la livraison ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "512 pour 312 €"
+        },
+        {
+          "id": "b",
+          "text": "401 pour 312 €"
+        },
+        {
+          "id": "c",
+          "text": "401 pour 260 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le fournisseur est crédité du TTC jusqu’au règlement.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les achats et les ventes à crédit",
+        "url": "cours.html?id=uc4-achats-ventes-credit"
+      }
+    },
+    {
+      "id": "uc4b-drill-vente-credit-fraise",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Naissance de la créance",
+      "type": "single-choice",
+      "prompt": "Une ferme livre 420 € HT de fraises et facture 23,10 € de TVA. Quelle somme débite le 411 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "420 €"
+        },
+        {
+          "id": "b",
+          "text": "23,10 €"
+        },
+        {
+          "id": "c",
+          "text": "443,10 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le compte client enregistre le montant TTC exigé par la facture.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les achats et les ventes à crédit",
+        "url": "cours.html?id=uc4-achats-ventes-credit"
+      }
+    },
+    {
+      "id": "uc4b-drill-aucune-banque",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Facture et banque",
+      "type": "single-choice",
+      "prompt": "Le matériel est livré à crédit et payé quinze jours plus tard. Quand le 512 apparaît-il dans ces deux écritures ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Au paiement"
+        },
+        {
+          "id": "b",
+          "text": "À la facturation"
+        },
+        {
+          "id": "c",
+          "text": "Aux deux dates"
+        }
+      ],
+      "answer": "a",
+      "explanation": "À la facturation, le 404 porte le TTC dû au vendeur de matériel. La banque intervient au paiement.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les achats et les ventes à crédit",
+        "url": "cours.html?id=uc4-achats-ventes-credit"
+      }
+    },
+    {
+      "id": "uc4b-drill-deux-creances",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Créances en cours",
+      "type": "single-choice",
+      "prompt": "Sur deux factures clients de 610 € et 290 € TTC, la première est réglée pour 500 €. Quel est le total encore à recevoir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "790 €"
+        },
+        {
+          "id": "b",
+          "text": "400 €"
+        },
+        {
+          "id": "c",
+          "text": "110 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La première laisse 110 € et la seconde 290 €, soit 400 € encore ouverts.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les créances clients et les dettes fournisseurs",
+        "url": "cours.html?id=uc4-creances-dettes"
+      }
+    },
+    {
+      "id": "uc4b-drill-sens-dette-fournisseur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Dette courante",
+      "type": "single-choice",
+      "prompt": "Un fournisseur de matières premières reste à payer 720 €. Comment lire le solde de son 401 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "720 € débiteur"
+        },
+        {
+          "id": "b",
+          "text": "0 €"
+        },
+        {
+          "id": "c",
+          "text": "720 € créditeur"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une dette courante non réglée laisse un solde créditeur du fournisseur.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les créances clients et les dettes fournisseurs",
+        "url": "cours.html?id=uc4-creances-dettes"
+      }
+    },
+    {
+      "id": "uc4b-drill-trois-paiements",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Rapprochement",
+      "type": "single-choice",
+      "prompt": "Une facture de 1 540 € TTC reçoit deux règlements de 400 € et 350 €. Un autre virement de 230 € est affecté à une autre pièce. Quel solde reste dû sur la première ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "790 €"
+        },
+        {
+          "id": "b",
+          "text": "560 €"
+        },
+        {
+          "id": "c",
+          "text": "980 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Seuls les deux règlements de la première pièce réduisent son TTC, soit 1 540 − 400 − 350.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Les règlements et le rapprochement des pièces",
+        "url": "cours.html?id=uc4-reglements-rapprochement"
+      }
+    },
+    {
+      "id": "uc4b-drill-encaissement-client",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Règlement du client",
+      "type": "single-choice",
+      "prompt": "Le client vire 175 € sur une facture de vente déjà enregistrée. Quelle ligne réduit la créance ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Débit 401 de 175 €"
+        },
+        {
+          "id": "b",
+          "text": "Débit 411 de 175 €"
+        },
+        {
+          "id": "c",
+          "text": "Crédit 411 de 175 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le paiement crédité au compte client réduit la créance. La banque est débitée du même montant.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les règlements et le rapprochement des pièces",
+        "url": "cours.html?id=uc4-reglements-rapprochement"
+      }
+    },
+    {
+      "id": "uc4b-drill-echeance-passee",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Affectation du règlement",
+      "type": "single-choice",
+      "prompt": "Une facture apparaît échue. La banque n’affiche encore aucun virement pour elle. Quel traitement appliquer ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Créditer 512 pour le TTC"
+        },
+        {
+          "id": "b",
+          "text": "Maintenir le solde au compte de tiers"
+        },
+        {
+          "id": "c",
+          "text": "Enregistrer à nouveau le montant HT"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’échéance est une date prévue. La dette reste jusqu’à un règlement justifié.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les règlements et le rapprochement des pièces",
+        "url": "cours.html?id=uc4-reglements-rapprochement"
+      }
+    },
+    {
+      "id": "uc4b-drill-achat-paiement-livre",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Grand livre des fournisseurs",
+      "type": "single-choice",
+      "prompt": "Deux factures créditent 401 de 584 € et 416 €. Un règlement débite 401 de 340 €. Quel solde ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "660 € créditeur"
+        },
+        {
+          "id": "b",
+          "text": "660 € débiteur"
+        },
+        {
+          "id": "c",
+          "text": "1 340 € créditeur"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le compte présente 1 000 € de crédits et 340 € de débits.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les écritures successives dans le journal et le grand livre",
+        "url": "cours.html?id=uc4-ecritures-successives"
+      }
+    },
+    {
+      "id": "uc4b-drill-grand-livre-piece",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Comptabilité courante approfondie",
+      "concept": "Traçabilité d’une ligne",
+      "type": "single-choice",
+      "prompt": "Quel élément vérifier si un paiement figure dans le grand livre le même jour qu’un autre du même montant ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le nom du mois de l’exercice"
+        },
+        {
+          "id": "b",
+          "text": "La référence de chaque pièce"
+        },
+        {
+          "id": "c",
+          "text": "L’ordre alphabétique des comptes"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La référence permet de rattacher chaque ligne au bon mouvement du journal.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Les écritures successives dans le journal et le grand livre",
+        "url": "cours.html?id=uc4-ecritures-successives"
+      }
+    },
+    {
+      "id": "uc4b-drill-transport-materiel",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Coût d’entrée du matériel",
+      "type": "single-choice",
+      "prompt": "Une trieuse à 8 100 € HT nécessite 340 € HT de manutention directement attribuable. Quelle valeur inscrire en 215 avec déduction intégrale de la TVA ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 100 €"
+        },
+        {
+          "id": "b",
+          "text": "10 128 €"
+        },
+        {
+          "id": "c",
+          "text": "8 440 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le coût d’entrée additionne le matériel et la manutention incorporée.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Acquisition d’une immobilisation et frais accessoires",
+        "url": "cours.html?id=uc4-acquisition-frais"
+      }
+    },
+    {
+      "id": "uc4b-drill-immobilisation-dette-404",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Vendeur de matériel",
+      "type": "single-choice",
+      "prompt": "Une facture de congélateur à terme indique 4 800 € TTC. Quelle contrepartie est créditée lors de son acquisition ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "404 pour 4 800 €"
+        },
+        {
+          "id": "b",
+          "text": "512 pour 4 800 €"
+        },
+        {
+          "id": "c",
+          "text": "44562 pour 4 800 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le fournisseur d’immobilisations est crédité du TTC à payer.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Acquisition d’une immobilisation et frais accessoires",
+        "url": "cours.html?id=uc4-acquisition-frais"
+      }
+    },
+    {
+      "id": "uc4b-drill-terrain-hypothese",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Terrain nu",
+      "type": "single-choice",
+      "prompt": "Une parcelle nue coûte 22 000 € et les frais d’acte incorporés valent 1 260 €, sans TVA dans le cas. Quelle première dotation sur ce terrain de durée non limitée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 260 €"
+        },
+        {
+          "id": "b",
+          "text": "0 €"
+        },
+        {
+          "id": "c",
+          "text": "2 326 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le coût d’entrée de la parcelle vaut 23 260 €. Sa durée d’utilisation est non limitée dans l’énoncé.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Acquisition d’une immobilisation et frais accessoires",
+        "url": "cours.html?id=uc4-acquisition-frais"
+      }
+    },
+    {
+      "id": "uc4b-drill-fonds-propres-virement",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Apport de fonds",
+      "type": "single-choice",
+      "prompt": "Une maraîchère individuelle verse 1 350 € de fonds privés sur le compte de l’exploitation. Quelle contrepartie du débit de 512 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le crédit 701"
+        },
+        {
+          "id": "b",
+          "text": "Le débit 164"
+        },
+        {
+          "id": "c",
+          "text": "Le crédit 108"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le versement personnel alimente le compte de l’exploitant.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Financement par apport personnel ou emprunt",
+        "url": "cours.html?id=uc4-apport-emprunt"
+      }
+    },
+    {
+      "id": "uc4b-drill-pret-banque-compte",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Déblocage du prêt",
+      "type": "single-choice",
+      "prompt": "Le prêt de 6 000 € est crédité sur le relevé bancaire. Dans la comptabilité de la ferme, que se passe-t-il au 164 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Crédit de 6 000 €"
+        },
+        {
+          "id": "b",
+          "text": "Débit de 6 000 €"
+        },
+        {
+          "id": "c",
+          "text": "Aucun mouvement avant la première échéance"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’emprunt apparaît au crédit, avec un débit de banque de 6 000 €.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Financement par apport personnel ou emprunt",
+        "url": "cours.html?id=uc4-apport-emprunt"
+      }
+    },
+    {
+      "id": "uc4b-drill-echeance-interet-somme",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Ventilation de l’échéance",
+      "type": "single-choice",
+      "prompt": "La banque prélève 633 €, dont 585 € de capital. Quel montant passe en charge financière ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "585 €"
+        },
+        {
+          "id": "b",
+          "text": "48 €"
+        },
+        {
+          "id": "c",
+          "text": "633 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "633 − 585 = 48 €, soit les intérêts facturés pour cette échéance.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Remboursement du capital et paiement des intérêts",
+        "url": "cours.html?id=uc4-capital-interets"
+      }
+    },
+    {
+      "id": "uc4b-drill-principal-cumul-echeances",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Capital restant dû",
+      "type": "single-choice",
+      "prompt": "Le capital avant deux échéances est de 6 800 €. Les échéances remboursent 920 € puis 980 € de principal et comprennent au total 200 € d’intérêts. Quel restant dû ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 100 €"
+        },
+        {
+          "id": "b",
+          "text": "4 700 €"
+        },
+        {
+          "id": "c",
+          "text": "4 900 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "6 800 − 920 − 980 = 4 900 €. Les intérêts ne réduisent pas le principal.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Remboursement du capital et paiement des intérêts",
+        "url": "cours.html?id=uc4-capital-interets"
+      }
+    },
+    {
+      "id": "uc4b-drill-capital-et-interets-sens",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Écriture d’échéance",
+      "type": "single-choice",
+      "prompt": "Quel sens au 164 lors du remboursement d’une partie du prêt ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Crédit du total payé"
+        },
+        {
+          "id": "b",
+          "text": "Débit du principal remboursé"
+        },
+        {
+          "id": "c",
+          "text": "Crédit du principal remboursé"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le débit réduit la dette. Les intérêts font l’objet d’un débit séparé au 6611.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Remboursement du capital et paiement des intérêts",
+        "url": "cours.html?id=uc4-capital-interets"
+      }
+    },
+    {
+      "id": "uc4b-drill-dotation-fin-juin",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Prorata en 30/360",
+      "type": "single-choice",
+      "prompt": "Un séchoir de 8 800 € sans résiduel, durée quatre ans, sert 90 jours conventionnels cette année. Quelle dotation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "550 €"
+        },
+        {
+          "id": "b",
+          "text": "2 200 €"
+        },
+        {
+          "id": "c",
+          "text": "1 650 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "8 800 ÷ 4 × 90 ÷ 360 = 550 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comptabilisation des amortissements à la clôture",
+        "url": "cours.html?id=uc4-dotation-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-cumul-prochain",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Valeur nette comptable",
+      "type": "single-choice",
+      "prompt": "Une balance brute de 2 000 € a 420 € d’amortissements antérieurs. La dotation est de 310 € cette année. Quelle VNC ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 580 €"
+        },
+        {
+          "id": "b",
+          "text": "1 690 €"
+        },
+        {
+          "id": "c",
+          "text": "1 270 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le cumul atteint 730 €, déduit de la valeur brute de 2 000 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comptabilisation des amortissements à la clôture",
+        "url": "cours.html?id=uc4-dotation-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-lots-cout-engrais",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Valorisation unitaire",
+      "type": "single-choice",
+      "prompt": "L’inventaire contient 45 sacs à 22,40 € le sac. Quelle valeur retenir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 008 €"
+        },
+        {
+          "id": "b",
+          "text": "67,40 €"
+        },
+        {
+          "id": "c",
+          "text": "968 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "45 × 22,40 € = 1 008 €.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Identifier et valoriser les stocks",
+        "url": "cours.html?id=uc4-valoriser-stocks"
+      }
+    },
+    {
+      "id": "uc4b-drill-unite-lots-jus",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Conversion d’unités",
+      "type": "single-choice",
+      "prompt": "Le coût est de 14,40 € par caisse de douze bouteilles. Il reste 48 bouteilles. Quelle valeur du stock ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "691,20 €"
+        },
+        {
+          "id": "b",
+          "text": "57,60 €"
+        },
+        {
+          "id": "c",
+          "text": "172,80 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "48 bouteilles correspondent à quatre caisses. Quatre × 14,40 € = 57,60 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Identifier et valoriser les stocks",
+        "url": "cours.html?id=uc4-valoriser-stocks"
+      }
+    },
+    {
+      "id": "uc4b-drill-immobilisation-versus-lot",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Nature du poste",
+      "type": "single-choice",
+      "prompt": "Quel élément relève d’un stock d’approvisionnement dans l’exercice ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un trieur durable"
+        },
+        {
+          "id": "b",
+          "text": "Un lot de farine de la ferme prêt à vendre"
+        },
+        {
+          "id": "c",
+          "text": "Des sacs d’amendement destinés à la campagne suivante"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les amendements seront consommés comme intrants. Le trieur est un bien durable et la farine un produit fini.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Identifier et valoriser les stocks",
+        "url": "cours.html?id=uc4-valoriser-stocks"
+      }
+    },
+    {
+      "id": "uc4b-drill-charge-consommee-sf0",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Consommation avec stock final nul",
+      "type": "single-choice",
+      "prompt": "Une ferme achète 740 € HT de matières stockées, ouvre avec 165 € de stock, puis termine sans stock. Quelle consommation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "575 €"
+        },
+        {
+          "id": "b",
+          "text": "905 €"
+        },
+        {
+          "id": "c",
+          "text": "740 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Tout le stock d’ouverture et les achats de la campagne ont été consommés.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Stocks d’approvisionnement et charges consommées",
+        "url": "cours.html?id=uc4-approvisionnements-consommes"
+      }
+    },
+    {
+      "id": "uc4b-drill-variation-si0",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Variation avec stock initial nul",
+      "type": "single-choice",
+      "prompt": "Le premier exercice ouvre sans stock d’amendements et clôture à 160 €. Quelle variation dans le calcul des charges consommées ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−160 €"
+        },
+        {
+          "id": "b",
+          "text": "0 €"
+        },
+        {
+          "id": "c",
+          "text": "+160 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Stock initial − stock final = −160 €. Les lots restants réduisent la consommation de l’exercice.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Stocks d’approvisionnement et charges consommées",
+        "url": "cours.html?id=uc4-approvisionnements-consommes"
+      }
+    },
+    {
+      "id": "uc4b-drill-finis-hausse-production",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Stockage de produits finis",
+      "type": "single-choice",
+      "prompt": "Le stock de farine passe de 510 € à 680 €. Quel mouvement net sur le compte de variation des produits ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "170 € au débit"
+        },
+        {
+          "id": "b",
+          "text": "680 € au crédit"
+        },
+        {
+          "id": "c",
+          "text": "170 € au crédit"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le stockage net vaut 680 − 510 = 170 €. Le compte de variation est créditeur.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Stocks de produits et production de l’exercice",
+        "url": "cours.html?id=uc4-stocks-production"
+      }
+    },
+    {
+      "id": "uc4b-drill-finis-baisse-production",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Déstockage de produits finis",
+      "type": "single-choice",
+      "prompt": "Le stock de jus passe de 265 € à 215 €. Quelle valeur de production stockée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−50 €"
+        },
+        {
+          "id": "b",
+          "text": "+50 €"
+        },
+        {
+          "id": "c",
+          "text": "+215 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "215 − 265 = −50 €, soit un déstockage.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Stocks de produits et production de l’exercice",
+        "url": "cours.html?id=uc4-stocks-production"
+      }
+    },
+    {
+      "id": "uc4b-drill-constater-amendements",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Constatation du stock final",
+      "type": "single-choice",
+      "prompt": "Comment constater au journal 298 € d’amendements effectivement présents en clôture ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Débit 6031, crédit 31111"
+        },
+        {
+          "id": "b",
+          "text": "Débit 31111, crédit 6031"
+        },
+        {
+          "id": "c",
+          "text": "Débit 31111, crédit 701"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le débit du compte de stock constate l’actif. Le crédit du compte de variation compense l’écriture.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comptabiliser les variations de stocks",
+        "url": "cours.html?id=uc4-ecritures-stocks"
+      }
+    },
+    {
+      "id": "uc4b-drill-annuler-pots-finis",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Annulation du stock initial",
+      "type": "single-choice",
+      "prompt": "Quel compte est débité en annulant le stock de pots de confiture présents à l’ouverture ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "35513"
+        },
+        {
+          "id": "b",
+          "text": "6031"
+        },
+        {
+          "id": "c",
+          "text": "71355"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le compte de variation des produits finis est débité, contre le crédit du compte de stock initial.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Comptabiliser les variations de stocks",
+        "url": "cours.html?id=uc4-ecritures-stocks"
+      }
+    },
+    {
+      "id": "uc4b-drill-stocks-stables",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Inventaire et gestion des stocks",
+      "concept": "Stock inchangé",
+      "type": "single-choice",
+      "prompt": "Le stock initial et le stock final des produits finis sont tous deux de 810 €. Quel solde doit rester dans le compte de variation après les deux écritures ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "810 € créditeur"
+        },
+        {
+          "id": "b",
+          "text": "0 €"
+        },
+        {
+          "id": "c",
+          "text": "810 € débiteur"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’annulation et la constatation de 810 € se compensent au compte de variation.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comptabiliser les variations de stocks",
+        "url": "cours.html?id=uc4-ecritures-stocks"
+      }
+    },
+    {
+      "id": "uc4b-drill-ht-ttc-369",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Calcul de facture",
+      "type": "single-choice",
+      "prompt": "Une vente s’élève à 368,20 € HT à 5,5 %. Quel montant TTC après arrondi de la taxe ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "388,45 €"
+        },
+        {
+          "id": "b",
+          "text": "373,70 €"
+        },
+        {
+          "id": "c",
+          "text": "442,00 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "368,20 × 0,055 = 20,251 €, arrondi à 20,25 €. Le TTC vaut 388,45 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "TVA collectée et TVA déductible",
+        "url": "cours.html?id=uc4-collectee-deductible"
+      }
+    },
+    {
+      "id": "uc4b-drill-tva-autres-achats",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Compte de TVA sur intrants",
+      "type": "single-choice",
+      "prompt": "Une facture d’intrants taxables donne 45,60 € de TVA entièrement récupérable. Quel compte est débité de la taxe ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "44571"
+        },
+        {
+          "id": "b",
+          "text": "44562"
+        },
+        {
+          "id": "c",
+          "text": "44566"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La taxe concerne un achat courant et figure en 44566.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "TVA collectée et TVA déductible",
+        "url": "cours.html?id=uc4-collectee-deductible"
+      }
+    },
+    {
+      "id": "uc4b-drill-reverse-ttc",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Calcul du HT",
+      "type": "single-choice",
+      "prompt": "Une acquisition de matériel à 2 880 € TTC est taxée à 20 %. Quel montant hors taxe ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 304 €"
+        },
+        {
+          "id": "b",
+          "text": "2 400 €"
+        },
+        {
+          "id": "c",
+          "text": "3 456 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Divise le TTC par 1,20 pour retrouver 2 400 € de HT.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "TVA collectée et TVA déductible",
+        "url": "cours.html?id=uc4-collectee-deductible"
+      }
+    },
+    {
+      "id": "uc4b-drill-livraison-et-credit",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Exigibilité d’une livraison",
+      "type": "single-choice",
+      "prompt": "Des caisses de poires sont livrées et facturées le 6 avril sans acompte. La vente est réglée le 30 mai. À quelle date retenir la TVA du cas ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le 6 avril"
+        },
+        {
+          "id": "b",
+          "text": "Le 30 mai"
+        },
+        {
+          "id": "c",
+          "text": "Au prorata des jours entre avril et mai"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le bien est livré et facturé le 6 avril. Le règlement ultérieur est distinct.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Exigibilité, facturation et règlement",
+        "url": "cours.html?id=uc4-exigibilite-tva"
+      }
+    },
+    {
+      "id": "uc4b-drill-service-debit-option",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Exigibilité des services",
+      "type": "single-choice",
+      "prompt": "Un service ordinaire taxable relève de l’encaissement, sans option. La facture est émise en juin et payée intégralement en juillet. Quand la TVA devient-elle exigible ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En juin"
+        },
+        {
+          "id": "b",
+          "text": "Au 31 décembre"
+        },
+        {
+          "id": "c",
+          "text": "En juillet"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le paiement reçu en juillet détermine en principe l’exigibilité de ce service.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Exigibilité, facturation et règlement",
+        "url": "cours.html?id=uc4-exigibilite-tva"
+      }
+    },
+    {
+      "id": "uc4b-drill-dettes-tva-260",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Position débitrice des comptes de TVA",
+      "type": "single-choice",
+      "prompt": "Le 44571 présente 560 € collectés, pour 120 € à déduire sur fournitures et 180 € sur matériel. Quelle TVA à décaisser ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "300 €"
+        },
+        {
+          "id": "b",
+          "text": "260 €"
+        },
+        {
+          "id": "c",
+          "text": "380 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "560 − 120 − 180 = 260 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calcul de la dette ou du crédit de TVA",
+        "url": "cours.html?id=uc4-dette-credit-tva"
+      }
+    },
+    {
+      "id": "uc4b-drill-credit-tva-56",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Crédit reportable",
+      "type": "single-choice",
+      "prompt": "TVA d’achats 210 €, TVA d’équipement 96 €, TVA collectée 250 €. Quel montant de crédit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "56 €"
+        },
+        {
+          "id": "b",
+          "text": "40 €"
+        },
+        {
+          "id": "c",
+          "text": "306 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La taxe déductible atteint 306 €, soit 56 € de plus que la taxe collectée.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calcul de la dette ou du crédit de TVA",
+        "url": "cours.html?id=uc4-dette-credit-tva"
+      }
+    },
+    {
+      "id": "uc4b-drill-solde-deduction",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Extinction des comptes déductibles",
+      "type": "single-choice",
+      "prompt": "Quel sens retenir pour solder 480 € de TVA sur immobilisations à la liquidation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Débit de 44562"
+        },
+        {
+          "id": "b",
+          "text": "Crédit de 44567"
+        },
+        {
+          "id": "c",
+          "text": "Crédit de 44562"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le mouvement au crédit annule le solde débiteur de TVA déductible.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comptabilisation de la liquidation de TVA",
+        "url": "cours.html?id=uc4-ecriture-liquidation"
+      }
+    },
+    {
+      "id": "uc4b-drill-deux-comptes-compenses",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Liquidation équilibrée sans reliquat",
+      "type": "single-choice",
+      "prompt": "Pour 390 € collectés et 390 € de TVA déductible sur achats courants, quel couple de lignes suffit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Débit 44566, crédit 44571"
+        },
+        {
+          "id": "b",
+          "text": "Débit 44571, crédit 44566"
+        },
+        {
+          "id": "c",
+          "text": "Débit 44567, crédit 44551"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Débite la collecte et crédite la déduction. Aucun écart ne reste à traiter.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Comptabilisation de la liquidation de TVA",
+        "url": "cours.html?id=uc4-ecriture-liquidation"
+      }
+    },
+    {
+      "id": "uc4b-drill-demande-versus-report",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Crédit de TVA en attente de report",
+      "type": "single-choice",
+      "prompt": "La période laisse 91 € de crédit et aucun remboursement n’est demandé. Quel compte conserve ce crédit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "44567"
+        },
+        {
+          "id": "b",
+          "text": "44583"
+        },
+        {
+          "id": "c",
+          "text": "44551"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le 44567 porte le montant destiné au report sur une période suivante.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comptabilisation de la liquidation de TVA",
+        "url": "cours.html?id=uc4-ecriture-liquidation"
+      }
+    },
+    {
+      "id": "uc4b-drill-dette-inventaire",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Dette en fin d’exercice",
+      "type": "single-choice",
+      "prompt": "Un fournisseur courant reste à payer au 31 décembre pour 460 €. Son virement est prévu le 12 janvier. Quel poste contrôler à la clôture ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un décaissement de 460 € au 512"
+        },
+        {
+          "id": "b",
+          "text": "Une diminution du 60111 de 460 €"
+        },
+        {
+          "id": "c",
+          "text": "Un solde créditeur de 460 € au 401"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le fournisseur reste à payer. Le compte courant de tiers conserve la dette.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Inventaire de fin d’exercice et opérations diverses",
+        "url": "cours.html?id=uc4-inventaire-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-piece-inventaire-cout",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Justificatifs d’inventaire",
+      "type": "single-choice",
+      "prompt": "Quels justificatifs permettent de valoriser le stock des produits finis à la clôture dans les cas proposés ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le relevé des quantités et la fiche des coûts unitaires"
+        },
+        {
+          "id": "b",
+          "text": "La liste des échéances du prêt"
+        },
+        {
+          "id": "c",
+          "text": "La seule grille des prix de vente"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les quantités inventoriées sont valorisées avec les coûts du cas.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Inventaire de fin d’exercice et opérations diverses",
+        "url": "cours.html?id=uc4-inventaire-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-report-od-dot",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Report d’une dotation",
+      "type": "single-choice",
+      "prompt": "Le journal de clôture crédite 2815 de 315 €. Quel mouvement reporter dans le grand livre du 2815 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un débit de 315 €"
+        },
+        {
+          "id": "b",
+          "text": "Un crédit de 315 €"
+        },
+        {
+          "id": "c",
+          "text": "Une sortie bancaire de 315 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le grand livre reprend le même côté et le même montant que le journal.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Écritures d’ajustement à la clôture",
+        "url": "cours.html?id=uc4-ajustements-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-prelevement-individuel",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Prélèvement de l’exploitant",
+      "type": "single-choice",
+      "prompt": "Une exploitante individuelle vire 260 € de la banque professionnelle vers son compte privé. Quel compte débiter dans ce cas ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "68112"
+        },
+        {
+          "id": "b",
+          "text": "6611"
+        },
+        {
+          "id": "c",
+          "text": "108"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le compte de l’exploitant suit le prélèvement personnel dans le cas proposé.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Écritures d’ajustement à la clôture",
+        "url": "cours.html?id=uc4-ajustements-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-od-effet-banque",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Mouvement sans trésorerie",
+      "type": "single-choice",
+      "prompt": "Parmi ces trois pièces, laquelle justifie une opération diverse sans mouvement bancaire à la clôture ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le plan d’amortissement de l’année"
+        },
+        {
+          "id": "b",
+          "text": "L’encaissement confirmé du client"
+        },
+        {
+          "id": "c",
+          "text": "Le virement de l’échéance bancaire"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le plan justifie une dotation aux amortissements. Les autres pièces justifient un mouvement de banque.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Écritures d’ajustement à la clôture",
+        "url": "cours.html?id=uc4-ajustements-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-mouvements-egaux-601",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Compte soldé dans la balance",
+      "type": "single-choice",
+      "prompt": "Un compte présente 615 € de débits et 615 € de crédits. Quelles valeurs apparaissent dans la balance ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 € dans les quatre colonnes"
+        },
+        {
+          "id": "b",
+          "text": "615 € de chaque côté des mouvements et des soldes nuls"
+        },
+        {
+          "id": "c",
+          "text": "615 € dans les deux colonnes de soldes"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Un compte soldé garde le détail de ses mouvements dans les deux colonnes correspondantes.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire une balance de clôture",
+        "url": "cours.html?id=uc4-balance-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-solde-positif-512",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Solde débiteur",
+      "type": "single-choice",
+      "prompt": "La banque totalise 3 875 € de mouvements débiteurs et 2 940 € de mouvements créditeurs. Quel solde inscrire ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "935 € créditeur"
+        },
+        {
+          "id": "b",
+          "text": "6 815 € débiteur"
+        },
+        {
+          "id": "c",
+          "text": "935 € débiteur"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les débits dépassent les crédits de 935 €, à porter dans la colonne de solde débiteur.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire une balance de clôture",
+        "url": "cours.html?id=uc4-balance-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-avant-resultat-usage",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Balance avant résultat",
+      "type": "single-choice",
+      "prompt": "Quel état conserve les comptes de charges et de produits avant la détermination du résultat ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La balance de clôture avant résultat"
+        },
+        {
+          "id": "b",
+          "text": "Le bilan d’ouverture"
+        },
+        {
+          "id": "c",
+          "text": "Le relevé des immobilisations"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La balance avant résultat récapitule tous les comptes utilisés, dont les classes 6 et 7.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Construire une balance de clôture",
+        "url": "cours.html?id=uc4-balance-cloture"
+      }
+    },
+    {
+      "id": "uc4b-drill-equilibree-mais-erreur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Contrôle des comptes",
+      "type": "single-choice",
+      "prompt": "Une dette d’immobilisation de 2 100 € a été créditée au 401 au lieu du 404. Quel contrôle trouve l’erreur ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’égalité des mouvements débit et crédit"
+        },
+        {
+          "id": "b",
+          "text": "Le rapprochement de la facture et du compte crédité"
+        },
+        {
+          "id": "c",
+          "text": "L’addition des seuls soldes débiteurs"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le TTC est correct des deux côtés. L’anomalie est dans le choix du compte de tiers.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Contrôler et interpréter les anomalies d’une balance",
+        "url": "cours.html?id=uc4-anomalies-balance"
+      }
+    },
+    {
+      "id": "uc4b-drill-inversion-rapport-banque",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Opérations de clôture et balance",
+      "concept": "Contrôle du sens",
+      "type": "single-choice",
+      "prompt": "Le journal crédite Banque de 240 € pour un virement sortant. Le grand livre la débite de 240 €. Quel contrôle est déterminant ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recalculer le taux de TVA"
+        },
+        {
+          "id": "b",
+          "text": "Vérifier le montant brut des immobilisations"
+        },
+        {
+          "id": "c",
+          "text": "Reprendre la ligne du journal et rétablir son sens"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le mouvement doit rester au crédit de 512 au passage du journal au grand livre.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Contrôler et interpréter les anomalies d’une balance",
+        "url": "cours.html?id=uc4-anomalies-balance"
+      }
     }
   ]
 }
