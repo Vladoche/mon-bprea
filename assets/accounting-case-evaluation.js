@@ -1,5 +1,5 @@
 import { accounts, balanceSections, money, parseAmount } from './accounting-model.js';
-import { assetSchedule, depreciationPosting, deriveBalance, deriveLedger, openingPosting, openingTotals, stockAccounts,
+import { assetSchedule, depreciationPosting, deriveBalance, deriveLedger, ledgerBalance, openingPosting, openingTotals, ownerPosting, stockAccounts,
   stockPostings, stockVariation, validPosting, vatPosition, vatPosting } from './accounting-period.js';
 import { evaluateFields, evaluateJournal, exerciseFields, readField } from './accounting-evaluation.js';
 import { amount, balanceGroup, choice, facts, group, journalTable, ledgerGroups, ledgerTable, options, piecesTable } from './accounting-practice.js';
@@ -17,7 +17,7 @@ export const caseSteps = [
   { id: 'inventory', title: 'Inventaire de clôture', skills: 'Stocks et amortissements',
     hint: 'Les approvisionnements modifient les charges consommées. Les produits finis modifient la production stockée. Calcule chaque dotation depuis la mise en service.' },
   { id: 'adjustments', title: 'Opérations diverses', skills: 'Ajustements, équilibre et TVA',
-    hint: 'Annule la valeur initiale des stocks et constate la valeur finale. Solde les comptes courants de TVA avant de reporter l’écart éventuel.' },
+    hint: 'Annule la valeur initiale des stocks et constate la valeur finale. Solde les comptes de TVA et vire au capital l’éventuel solde du compte de l’exploitant.' },
   { id: 'balance', title: 'Balance de clôture', skills: 'Construction et contrôle de la balance',
     hint: 'Pour chaque compte, compare les deux mouvements et présente le solde d’un seul côté. Vérifie les deux égalités dans la ligne des totaux.' },
 ];
@@ -128,13 +128,15 @@ function closingInputs(annual, draft) {
     throw new RangeError('La TVA à décaisser et le crédit à reporter se constatent lors de la liquidation. Vérifie leur report au journal courant.');
   }
   const tax = vatPosition(ledger);
+  const ownerBalance = ledgerBalance(ledger, '108');
   const closing = [
     ...assets.map(asset => depreciationPosting(book.period.end, asset,
       asset.account === '211' ? 0 : required(amount(`depr-${asset.id}-annual`), draft.fields, `Renseigne la dotation annuelle · ${asset.label}.`))),
     ...stocks.flatMap(stock => stockPostings(book.period.end, stock)),
     vatPosting(book.period.end, tax),
+    ownerPosting(book.period.end, ownerBalance),
   ].filter(Boolean);
-  return { current, stocks, tax, closing, assets };
+  return { current, stocks, tax, closing, assets, ownerBalance };
 }
 
 function openingGroups(totals) {
@@ -180,7 +182,7 @@ function closingInventory(annual, stocks, assets) {
 }
 
 function adjustments(annual, inputs) {
-  const { stocks, tax, assets, closing } = inputs;
+  const { stocks, tax, assets, closing, ownerBalance } = inputs;
   return { journals: closing, tables: [
     facts('Valeurs à reprendre aux opérations diverses', ['Poste', 'Valeur initiale ou antérieure', 'Valeur finale ou dotation'], [
       ...stocks.map(stock => [stock.label, money(stock.initial), money(stock.final)]),
@@ -191,6 +193,9 @@ function adjustments(annual, inputs) {
       ['44571 · Collectée', money(tax.collected)], ['44562 · Déductible sur immobilisations', money(tax.capital)],
       ['44566 · Déductible sur autres biens', money(tax.operating)],
     ]),
+    ...(ownerBalance ? [facts('Compte de l’exploitant à clôturer', ['Compte', 'Solde avant virement au capital'], [
+      ['108 · Compte de l’exploitant', `${money(Math.abs(ownerBalance))} ${ownerBalance > 0 ? 'débiteur' : 'créditeur'}`],
+    ])] : []),
   ], context: `Date de clôture ${dateText(annual.solution.period.end)}. Chaque zone du journal indique la référence de sa pièce d’inventaire ou de liquidation.` };
 }
 

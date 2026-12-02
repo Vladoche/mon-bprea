@@ -316,7 +316,9 @@ test('mobile, clavier, thème sombre et couleur personnalisée', async ({ page }
   await start(page, 820031, '2');
   await expect(heading(page)).toBeFocused();
   await page.getByLabel('Données utilisées pour la suite').selectOption('corrected');
-  for (let index = 0; index < 6; index++) await page.getByRole('button', { name: 'Étape suivante' }).press('Enter');
+  for (let index = 0; index < 5; index++) await page.getByRole('button', { name: 'Étape suivante' }).press('Enter');
+  await expect(page.getByText('Compte de l’exploitant à clôturer', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Étape suivante' }).press('Enter');
   await expect(heading(page)).toBeFocused();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'custom');

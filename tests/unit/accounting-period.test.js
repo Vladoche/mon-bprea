@@ -110,6 +110,16 @@ describe('Références indépendantes en centimes', () => {
     expect(() => buildPeriod(scenario([{ ...buy(100_000), date: '2032-04-31' }]))).toThrow(/Date/);
     expect(() => buildPeriod(scenario([buy(100_000), buy(250_000)]))).toThrow(/double/);
   });
+
+  it.each([
+    ['contribution', { 101: -48_000, 108: 48_000 }, -1_048_000],
+    ['withdrawal', { 101: 48_000, 108: -48_000 }, -952_000],
+  ])('vire le solde du 108 au capital après %s', (kind, expected, capital) => {
+    const book = buildPeriod(scenario([{ id: 'mvt-1', reference: 'MVT-1', date: period.start, kind, label: 'Virement privé', amount: 48_000 }]));
+    expect(lines(book.journal.at(-1))).toEqual(expected);
+    expect(signed(book, '101')).toBe(capital);
+    expect(signed(book, '108')).toBe(0);
+  });
 });
 
 function assertBook(input, book) {
@@ -154,6 +164,7 @@ function assertBook(input, book) {
   const due = new Map(input.opening.filter(item => ['401', '404', '411'].includes(item.account)).map(item => [item.id, [item.account, item.amount]]));
   const loans = new Map(input.opening.filter(item => item.account === '164').map(item => [item.id, [item.amount, 0]]));
   const taxes = { capital: 0, operating: 0, collected: 0 };
+  let netOwnerFunding = 0;
   for (const operation of input.operations) {
     const entry = sources.get(operation.id);
     assert.equal(entry.date, operation.date);
@@ -194,9 +205,17 @@ function assertBook(input, book) {
       loan[1] += operation.interest;
       assert.deepEqual(actual, { 164: operation.principal, 6611: operation.interest, 512: -operation.principal - operation.interest });
     }
-    if (operation.kind === 'contribution') assert.deepEqual(actual, { 512: operation.amount, 108: -operation.amount });
-    if (operation.kind === 'withdrawal') assert.deepEqual(actual, { 108: operation.amount, 512: -operation.amount });
+    if (operation.kind === 'contribution') {
+      assert.deepEqual(actual, { 512: operation.amount, 108: -operation.amount });
+      netOwnerFunding += operation.amount;
+    }
+    if (operation.kind === 'withdrawal') {
+      assert.deepEqual(actual, { 108: operation.amount, 512: -operation.amount });
+      netOwnerFunding -= operation.amount;
+    }
   }
+  assert.equal(signed(book, '108'), 0);
+  assert.equal(signed(book, '101'), -book.opening.equity - netOwnerFunding);
   assert.equal(sources.size, input.operations.length);
   for (const invoice of book.outstanding) assert.deepEqual([invoice.account, invoice.remaining], due.get(invoice.id));
   for (const account of ['411', '401', '404']) {

@@ -28,7 +28,7 @@ const currentTitles = {
 
 const closingTitles = {
   'stock-out': 'Annulation du stock initial', 'stock-in': 'Constatation du stock final',
-  depreciation: 'Dotation aux amortissements', vat: 'Liquidation de TVA',
+  depreciation: 'Dotation aux amortissements', vat: 'Liquidation de TVA', 'owner-transfer': 'Virement du compte de l’exploitant',
 };
 
 function assert(condition, message) {
@@ -84,11 +84,14 @@ export function deriveBalance(ledger) {
   return { rows, totals };
 }
 
+export function ledgerBalance(ledger, account) {
+  return ledger.find(row => row.account === account)?.balance ?? 0;
+}
+
 export function vatPosition(ledger) {
-  const balance = account => ledger.find(row => row.account === account)?.balance ?? 0;
-  const operating = balance('44566');
-  const capital = balance('44562');
-  const collected = 0 - balance('44571');
+  const operating = ledgerBalance(ledger, '44566');
+  const capital = ledgerBalance(ledger, '44562');
+  const collected = 0 - ledgerBalance(ledger, '44571');
   assert([operating, capital, collected].every(validAmount), 'Les comptes de TVA doivent être reportés dans leur sens attendu.');
   const net = collected - operating - capital;
   return { operating, capital, collected, net, payable: Math.max(0, net), carry: Math.max(0, -net) };
@@ -99,6 +102,14 @@ export function vatPosting(date, tax) {
   const piece = closingPiece('tva', date, 'vat', 'Solder la TVA collectée au débit et la TVA déductible au crédit. Reporter l’écart en 44567 ou constater la dette en 44551.');
   return posting(piece, 'closing', [debitLine('44571', tax.collected), creditLine('44562', tax.capital),
     creditLine('44566', tax.operating), debitLine('44567', tax.carry), creditLine('44551', tax.payable)]);
+}
+
+export function ownerPosting(date, balance) {
+  if (!balance) return null;
+  const piece = closingPiece('exploitant', date, 'owner-transfer', 'Virer au capital individuel le solde des apports et prélèvements du compte 108.');
+  const lines = balance > 0 ? [debitLine('101', balance), creditLine('108', balance)] :
+    [debitLine('108', -balance), creditLine('101', -balance)];
+  return posting(piece, 'closing', lines);
 }
 
 export function stockPostings(date, { id, kind, label, initial, final }) {
@@ -249,17 +260,19 @@ export function buildPeriod(scenario) {
   });
   const interim = deriveLedger([start, ...current]);
   const tax = vatPosition(interim);
+  const ownerBalance = ledgerBalance(interim, '108');
   const stockValues = stocks.map(item => ({ id: item.id, kind: item.kind, label: item.label,
     initial: inventoryValue(item.initial), final: inventoryValue(item.final) }));
   const closing = [
     ...assets.map(asset => depreciationPosting(period.end, asset)).filter(Boolean),
     ...stockValues.flatMap(item => stockPostings(period.end, item)),
     vatPosting(period.end, tax),
+    ownerPosting(period.end, ownerBalance),
   ].filter(Boolean);
   const journal = [start, ...current, ...closing];
   assert(new Set(journal.map(entry => entry.id)).size === journal.length, 'Identifiant d’écriture en double');
   const ledger = deriveLedger(journal);
   const plan = Object.fromEntries(ledger.map(({ account, label, classification }) => [account, { label, classification }]));
   return { period, hypotheses, plan, inventory, opening: totals, journal, interim, ledger, balance: deriveBalance(ledger),
-    assets, stocks: stockValues, tax, outstanding: [...outstanding.values()], loans: [...loans.values()] };
+    assets, stocks: stockValues, tax, ownerBalance, outstanding: [...outstanding.values()], loans: [...loans.values()] };
 }

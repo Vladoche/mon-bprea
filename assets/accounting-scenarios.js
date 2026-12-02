@@ -16,6 +16,7 @@ export const periodAssumptions = [
   'La liquidation annuelle unique est une convention de l’exercice. Aucun report antérieur ni remboursement de crédit demandé.',
   'Inventaire intermittent. Les coûts unitaires d’acquisition ou de production sont fournis, hors TVA récupérable et sans dépréciation.',
   'Amortissement linéaire en 30/360 inclusif, à compter de la mise en service. Le 31 et le dernier jour de février valent jour 30. Les cumuls sont arrondis au centime.',
+  'Les échéances fournies couvrent les intérêts de l’exercice. À la clôture, le solde éventuel du compte de l’exploitant est viré au capital individuel.',
 ];
 
 export const euros = number => Math.round(number * 100);

@@ -177,12 +177,13 @@ export const accountingReadings = {
     'Solder une créance encore ouverte créerait un encaissement sans pièce. Une écriture d’inventaire peut aussi corriger un écart sans mouvement de banque.'),
   'uc4-ajustements-cloture': body(
     'Passer des ajustements documentés et repérer les mouvements à reprendre dans le grand livre.',
-    '<p>Un <strong>ajustement</strong> complète les comptes avant d’en lire les soldes définitifs. Une dotation enregistre la consommation du matériel. La variation de stock actualise la valeur physique. La liquidation constate la position de TVA. Un prélèvement bancaire privé de l’exploitant est suivi au 108 dans l’entreprise individuelle du cours. Les prélèvements de produits pour la famille relèvent d’un cas distinct de production autoconsommée, prévu au compte 73 par le règlement agricole. Ils ne sont pas simulés ici.</p>',
+    '<p>Un <strong>ajustement</strong> complète les comptes avant d’en lire les soldes définitifs. Une dotation enregistre la consommation du matériel. La variation de stock actualise la valeur physique. La liquidation constate la position de TVA. Un prélèvement bancaire privé de l’exploitant est suivi au 108 dans l’entreprise individuelle du cours. À la clôture, le solde du 108 est viré au capital individuel. Les prélèvements de produits pour la famille relèvent d’un cas distinct de production autoconsommée, prévu au compte 73 par le règlement agricole. Ils ne sont pas simulés ici.</p>',
     steps('Identifie le fait à enregistrer, sa pièce et sa date.', 'Construis l’écriture et vérifie l’égalité de ses deux côtés.', 'Reporte chaque ligne au grand livre et contrôle le solde obtenu.'),
     `<p>Le Verger des Hautes Haies a un dépôt bancaire de 4 700 € avant un virement privé de 150 €. La dotation de sa trieuse est de 720 €.</p>
-    ${table('Deux faits et leurs effets', ['Fait', 'Écriture', 'Contrôle'], [
+    ${table('Écritures et contrôles', ['Fait', 'Écriture', 'Contrôle'], [
       ['Virement privé en cours d’exercice', 'Débit 108 · 150 € / crédit 512 · 150 €', 'Banque · 4 550 €'],
       ['Dotation de clôture', 'Débit 68112 · 720 € / crédit 2815 · 720 €', 'La banque reste à 4 550 €'],
+      ['Virement du solde du 108 à la clôture', 'Débit 101 · 150 € / crédit 108 · 150 €', 'Le 108 est soldé et le capital diminue de 150 €'],
     ])}`,
     'Mélanger dépense personnelle et charge de production fausse les comptes de l’activité. Pour un prélèvement de biens, examine séparément les conditions comptables et fiscales applicables.'),
   'uc4-balance-cloture': body(

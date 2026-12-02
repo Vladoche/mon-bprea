@@ -113,7 +113,9 @@ corrections du site ont été créées pour le lot.
   L’échéance sépare le principal du 6611. La production autoconsommée
   relève du 73 selon l’art. 132-3 agricole. Les cas traitent uniquement le
   prélèvement monétaire personnel, distinct de la valorisation et des
-  incidences fiscales d’un prélèvement de biens.
+  incidences fiscales d’un prélèvement de biens. Le solde du 108 est viré
+  au 101 à la clôture avant établissement de la balance. Les échéances
+  fournies couvrent les intérêts de l’exercice.
   [PCG, compte 108](https://www.anc.gouv.fr/plan-comptable-general-0) ·
   [Règlement ANC 2020-04, art. 132-3](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020).
 
