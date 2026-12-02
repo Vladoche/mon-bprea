@@ -115,7 +115,7 @@ Pages #69 sert les rubriques pédagogiques et le calendrier de formation.
 
 La [publication Pages #70](https://github.com/Vladoche/mon-bprea/actions/runs/46520239240)
 sert l’UC4-A depuis le 30 novembre 2026. La [PR documentaire #98](https://github.com/Vladoche/mon-bprea/pull/98)
-consigne cette recette et le SHA publié. Le lot UC4-B, en revue de livraison,
+consigne cette recette et le SHA publié. Le [lot UC4-B en revue, PR #99](https://github.com/Vladoche/mon-bprea/pull/99)
 propose sur sa branche neuf chapitres, 35 leçons, 105 questions de QCM,
 90 questions Drill UC4 et 30 familles ciblées. Le cas annuel s’arrête à
 la balance avant résultat et ses brouillons restent dans le navigateur.

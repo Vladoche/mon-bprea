@@ -44,7 +44,7 @@ La version de l’application Windows reste propre à cet outil.
   questions de QCM et cinquante questions Drill. Quinze familles ciblées et
   un cas annuel interactif de l’inventaire d’ouverture à la balance de clôture,
   avec correction des reports et sauvegarde des brouillons sur l’appareil.
-  La notice V1.6 documente ce stockage. [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+  La notice V1.6 documente ce stockage. [PR #99](https://github.com/Vladoche/mon-bprea/pull/99) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 - **Hygiène Git après livraison**. Inventaire au démarrage, isolation des tâches
   et contrôle du distant avant le nettoyage des builds et worktrees de la tâche.
   [PR #83](https://github.com/Vladoche/mon-bprea/pull/83).
