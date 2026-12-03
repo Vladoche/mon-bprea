@@ -1,7 +1,7 @@
 import { invoiceAmounts, roundRatio } from './accounting-model.js';
-import { buildPeriod } from './accounting-period.js';
+import { assetSchedule, buildPeriod } from './accounting-period.js';
 import { randomFor } from './accounting-random.js';
-import { annualFamily, annualVersion } from './accounting-catalog.js';
+import { annualFamily, annualVersion, currentAnnualFamily, currentAnnualVersion } from './accounting-catalog.js';
 export const farmTypes = [
   { id: 'maraichage', type: 'Maraîchage', name: 'Les Jardins de la Sagne Claire', product: 'caisses de légumes', stored: 'soupes en bocaux', equipment: 'laveuse à légumes' },
   { id: 'petits-fruits', type: 'Petits fruits', name: 'Les Baies du Puy des Sources', product: 'barquettes de baies', stored: 'coulis pasteurisés', equipment: 'tamiseuse' },
@@ -106,8 +106,116 @@ export function annualScenario(farm, random, level) {
 export function generateAnnualCase(seed, level = 0, type = farmTypes[0].id, version = annualVersion) {
   const farm = farmTypes.find(item => item.id === type);
   if (!farm || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
-      ![0, 1, 2].includes(level) || version !== annualVersion) throw new RangeError('Paramètres de cas non pris en charge');
-  const random = randomFor(`${annualFamily}/${version}/${seed}/${level}/${type}`);
-  const scenario = annualScenario(farm, random, level);
-  return { family: annualFamily, seed, version, level, type, scenario, solution: buildPeriod(scenario) };
+      ![0, 1, 2].includes(level) || ![annualVersion, currentAnnualVersion].includes(version)) {
+    throw new RangeError('Paramètres de cas non pris en charge');
+  }
+  const family = version === annualVersion ? annualFamily : currentAnnualFamily;
+  const random = randomFor(`${family}/${version}/${seed}/${level}/${type}`);
+  const base = annualScenario(farm, random, level);
+  const scenario = version === annualVersion ? base : synthesisScenario(base, random, level);
+  return { family, seed, version, level, type, scenario, solution: buildPeriod(scenario) };
+}
+
+const workshopA = 'principal';
+const workshopB = 'secondaire';
+const direct = (kind, workshop = null) => ({ kind, workshop });
+const structure = category => ({ kind: 'structure', category });
+const workshopYield = (quantity, surface) => roundRatio(quantity, 1_000_000, surface) / 100;
+
+function synthesisScenario(base, random, level) {
+  const { farm, period } = base;
+  const make = (...args) => piece(period, ...args);
+  const draw = (min, max) => euros(random.int(min, max));
+  const opening = [bank(draw(1400, 9300)), ...base.opening.slice(1)];
+  const operations = base.operations.map(item => ({ ...item }));
+  const primary = operations.find(item => item.id === 've-1');
+  const secondary = operations.find(item => item.id === 've-2') ?? make('09-22', 've-2', 'sale',
+    `Vente de ${farm.stored} réglée par carte`, { rate: 550, immediate: true });
+  if (!operations.includes(secondary)) operations.push(secondary);
+  const workshops = [
+    { id: workshopA, label: farm.product, surface: random.int(7, 42) * 100, quantity: random.int(190, 680), price: draw(8, 24), hours: random.int(170, 400) },
+    { id: workshopB, label: farm.stored, surface: random.int(4, 25) * 100, quantity: random.int(190, 740), price: draw(5, 14), hours: random.int(85, 250) },
+  ].map(workshop => ({ ...workshop, yield: workshopYield(workshop.quantity, workshop.surface), unit: 'lots' }));
+  primary.net = workshops[0].quantity * workshops[0].price;
+  secondary.net = workshops[1].quantity * workshops[1].price;
+  const collection = operations.find(item => item.id === 'bq-cl1');
+  collection.amount = roundRatio(invoiceAmounts(primary.net, primary.rate).total, level ? 2 : 4, 5);
+  const stocks = [base.stocks[0], base.stocks[1] ?? productsStock(farm.stored, draw(3, 5), random.int(0, 60), random.int(1, 70))];
+  const assignments = {
+    've-1/701': direct('activity', workshopA), 've-2/701': direct('activity', workshopB),
+    'ac-1/60111': direct('operational', workshopA), 'saison/641': direct('operational', workshopB),
+  };
+  operations.push(make('08-22', 'saison', 'cost', 'Salaires de récolte réglés, atelier secondaire (paie simplifiée)',
+    { account: '641', amount: draw(800, 2300) }),
+  make('09-05', 'cotis', 'cost', 'Cotisations sociales de l’exploitant réglées',
+    { account: '646', amount: draw(600, 2700) }),
+  make('10-10', 'location', 'purchase', 'Location payée de matériel commun, facture et règlement simultanés',
+    { account: '6135', net: draw(700, 2300), rate: 2000, immediate: true }));
+  if (level > 0) {
+    const equipment = operations.find(item => item.id === 'im-1');
+    const equipmentPayment = operations.find(item => item.id === 'bq-im1');
+    if (random.int(0, 1)) equipmentPayment.amount = roundRatio(invoiceAmounts(equipment.net + equipment.fees, equipment.rate).total, 1, 2);
+    stocks.push(stock('cultures', 'Avances aux cultures · végétaux en terre', 'growing', draw(11, 20),
+      random.int(0, 35), random.int(2, 45)));
+    operations.push(make('05-12', 'aide', 'receipt', 'Subvention d’exploitation attribuée à l’atelier principal et encaissée',
+      { account: '741', amount: draw(430, 2100) }),
+    make('10-25', 'nature', 'own-consumption', 'Prélèvement familial de produits de l’atelier principal au coût fourni, sans TVA dans cet exemple',
+      { amount: draw(85, 320) }));
+    assignments['aide/741'] = direct('activity', workshopA);
+    assignments['nature/73'] = direct('activity', workshopA);
+  }
+  if (level === 2) {
+    const equipment = operations.find(item => item.id === 'im-1');
+    const investmentAid = draw(950, 1650);
+    const asset = assetSchedule({ ...equipment, gross: equipment.net + equipment.fees, id: equipment.id },
+      Number(period.start.slice(0, 4)));
+    opening.push({ id: 'parts', account: '261', label: 'Parts sociales de la coopérative', amount: draw(240, 680), document: 'Attestation de la coopérative' });
+    operations.push(make('06-15', 'aide-im', 'receipt', 'Subvention d’investissement octroyée et versée pour IM-1',
+      { account: '131', amount: investmentAid }),
+    make('11-20', 'assurance', 'receipt', 'Indemnité d’assurance d’exploitation, hors produit des ateliers',
+      { account: '7587', amount: draw(300, 1030) }),
+    make('12-21', 'quote-part', 'grant-release', 'Quote-part de la subvention à virer au résultat, fournie par le tableau de suivi',
+      { amount: roundRatio(investmentAid, asset.annual, asset.base) }));
+    operations.push(make('03-19', 'ac-revente', 'purchase', 'Achat au comptant de paniers d’un partenaire destinés à la revente',
+      { account: '607', net: draw(640, 1190), rate: 550, immediate: true }),
+    make('10-18', 've-revente', 'sale', 'Revente au comptant du lot complet de paniers du partenaire',
+      { account: '707', net: draw(1200, 1890), rate: 550, immediate: true }));
+  }
+  const scope = {
+    701: direct('activity'), 71355: direct('activity', workshopB), 7133: direct('activity', workshopA),
+    741: direct('activity'), 73: direct('activity'), 7587: direct('outside'), 747: direct('outside'),
+    60111: direct('operational'), 6031: direct('operational', workshopA), 606: structure('production'),
+    6135: structure('machinery'), 615: structure('machinery'), 616: structure('buildings'), 635: structure('land'),
+    641: structure('personnel'), 646: structure('personnel'), 626: structure('administration'),
+    68112: structure('machinery'), 6611: structure('finance'),
+    607: direct('outside'), 707: direct('outside'),
+  };
+  const project = { extraQuantity: random.int(6, 24) * 10, extraCost: draw(190, 2700), extraHours: random.int(15, 85),
+    paidShare: random.int(1, 5), extraArea: random.int(1, 6) * 100 };
+  operations.sort((left, right) => left.date.localeCompare(right.date));
+  return { ...base, opening, stocks, operations, analytic: { workshops, assignments, scope }, project,
+    hypotheses: [...base.hypotheses,
+      'Le produit d’activité comprend ventes propres, variations des stocks de production, autoconsommation au coût et aides attribuables. Les indemnités générales restent hors produit d’activité.',
+      'Affectations directes par pièce. Les engrais consommés concernent l’atelier principal. Les salaires de récolte sont affectés à l’atelier secondaire. Les charges de structure restent communes.'] };
+}
+
+export function projectScenario(scenario) {
+  if (!scenario.project) return null;
+  const { project, period, analytic } = scenario;
+  const workshop = analytic.workshops[0];
+  const make = (...args) => piece(period, ...args);
+  const extraSale = make('11-01', 've-projet', 'sale', 'Livraison supplémentaire prévue',
+    { net: project.extraQuantity * workshop.price, rate: 550, immediate: false });
+  const payment = roundRatio(invoiceAmounts(extraSale.net, extraSale.rate).total, project.paidShare, 5);
+  const operations = [...scenario.operations, extraSale,
+    make('11-11', 'ac-projet', 'purchase', 'Intrants supplémentaires consommés et payés',
+      { account: '606', net: project.extraCost, rate: 2000, immediate: true }),
+    make('12-11', 'bq-projet', 'settlement', 'Encaissement prévu sur la livraison supplémentaire', { of: extraSale.id, amount: payment }),
+  ].sort((left, right) => left.date.localeCompare(right.date));
+  const surface = workshop.surface + project.extraArea;
+  const quantity = workshop.quantity + project.extraQuantity;
+  return { ...scenario, operations, analytic: { ...analytic, assignments: { ...analytic.assignments,
+    've-projet/701': direct('activity', workshopA), 'ac-projet/606': direct('operational', workshopA) },
+  workshops: [{ ...workshop, surface, quantity, yield: workshopYield(quantity, surface),
+    hours: workshop.hours + project.extraHours }, ...analytic.workshops.slice(1)] } };
 }

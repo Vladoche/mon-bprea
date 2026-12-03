@@ -1,13 +1,14 @@
 import { accounts, journalTotals, money, parseAmount } from './accounting-model.js';
 
 export function exerciseFields(exercise) {
-  return exercise.groups.flatMap(group => group.fields ?? group.rows.flatMap(row => row.cells));
+  return exercise.groups.flatMap(group => group.fields ?? group.rows.flatMap(row => row.cells.filter(cell => typeof cell !== 'string')));
 }
 
 export function readField(field, raw) {
   const text = String(raw ?? '').trim();
   if (!text) return { status: 'empty' };
-  if (field.kind === 'money') {
+  if (field.kind === 'ratio' && /^(nc|non calculable)$/i.test(text)) return { status: 'entered', value: null };
+  if (field.kind === 'money' || field.kind === 'ratio') {
     const parsed = parseAmount(text);
     return parsed.value < 0 && field.signed === false ? { status: 'invalid' } : parsed;
   }
@@ -21,7 +22,10 @@ export function readField(field, raw) {
 export function expectedText(field) {
   if (field.kind === 'choice') return field.options.find(option => option.value === field.answer).label;
   if (field.kind === 'integer') return `${field.answer} ${field.unit}`;
-  return field.unit === '%' ? `${(field.answer / 100).toLocaleString('fr-FR')} %` : money(field.answer);
+  if (field.answer === null) return 'Non calculable';
+  if (field.unit === '%') return `${(field.answer / 100).toLocaleString('fr-FR')} %`;
+  if (field.unit && field.unit !== '€') return `${(field.answer / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} ${field.unit}`;
+  return money(field.answer);
 }
 
 export function evaluateFields(exercise, answers) {

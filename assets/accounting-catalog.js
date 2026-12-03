@@ -8,6 +8,11 @@ export const chapters = [
   'Inventaire et gestion des stocks',
   'TVA et régularisation',
   'Opérations de clôture et balance',
+  'Les documents de synthèse',
+  'Soldes intermédiaires de gestion',
+  'Marges et comptabilité analytique',
+  'Structure financière et trésorerie',
+  'Diagnostic économique et financier',
 ];
 
 export const families = [
@@ -43,5 +48,36 @@ export const families = [
   ['C02', 8, 'Balance de clôture', 'Construire la balance avant résultat et contrôler ses quatre colonnes.', 'uc4-balance-cloture'],
 ].map(([id, chapter, title, description, lesson]) => ({ id, chapter, title, description, lesson }));
 
+families.push(...[
+  ['A06', 2, 'Première annuité dégressive', 'Calcule le taux, les mois et la première annuité fiscale.', 'degressif-conditions'],
+  ['A07', 2, 'Plans dégressif et linéaire', 'Complète les deux tableaux et repère la bascule.', 'degressif-tableau'],
+  ['A08', 2, 'Minimum linéaire cumulé', 'Contrôle une annuité fiscale modulée à une clôture.', 'degressif-minimum'],
+  ['I05', 5, 'Renouvellement et échéancier', 'Calcule la reprise, le financement, les intérêts et les écritures.', 'capital-interets'],
+  ['T03', 7, 'Régularisation annuelle de TVA', 'Regroupe les opérations par taux et calcule le solde de la période.', 'ecriture-liquidation'],
+  ['CR01', 9, 'Classement des charges et produits', 'Affecte chaque solde à son poste.', 'balance-resultat'],
+  ['CR02', 9, 'Compte de résultat', 'Construis les tableaux des charges et des produits.', 'balance-resultat'],
+  ['CR03', 9, 'Contrôle du résultat', 'Retrouve une erreur et calcule le résultat avec son signe.', 'resultat-exercice'],
+  ['BC01', 9, 'Bilan de clôture', 'Calcule les immobilisations nettes, les capitaux propres et l’équilibre.', 'bilan-synthese'],
+  ['BC02', 9, 'Comparaison de bilans', 'Compare l’ouverture et la clôture et calcule la reprise de N+1.', 'bilans-comparaison'],
+  ['BC03', 9, 'Balance partielle et annexes', 'Complète le bilan et retrouve le capital individuel.', 'bilan-synthese'],
+  ['SIG01', 10, 'Production et valeur ajoutée', 'Distingue production, marge commerciale et consommations de tiers.', 'valeur-ajoutee'],
+  ['SIG02', 10, 'EBE et exploitation', 'Explique le passage de la valeur ajoutée au résultat d’exploitation.', 'excedent-brut'],
+  ['SIG03', 10, 'SIG et CAF', 'Calcule les niveaux de résultat et la capacité d’autofinancement.', 'sig-resultat-caf'],
+  ['M01', 11, 'Marge brute d’un atelier', 'Calcule le produit d’activité, les charges et la marge brute.', 'marge-brute'],
+  ['M02', 11, 'Comparer les ateliers', 'Compare les marges totales et les marges par unité.', 'ateliers-comparaison'],
+  ['M03', 11, 'Coût et seuil de rentabilité', 'Calcule un coût unitaire et le seuil d’un modèle simple.', 'cout-seuil'],
+  ['M04', 11, 'Produit d’activité et structure', 'Rapproche les ateliers et dresse les charges de structure.', 'charges-ateliers'],
+  ['FIN01', 12, 'Fonds de roulement', 'Reclasse emplois et ressources en valeurs brutes.', 'fonds-roulement'],
+  ['FIN02', 12, 'BFR et trésorerie nette', 'Distingue les cycles et retrouve la trésorerie par deux calculs.', 'tresorerie-nette'],
+  ['FIN03', 13, 'Endettement et remboursement', 'Distingue les échéances et vérifie la portée des ratios.', 'endettement-remboursement'],
+  ['FIN04', 13, 'Diagnostic financier approfondi', 'Documente les ratios, le régime fiscal et les données manquantes.', 'regime-fiscal-ba'],
+  ['D01', 13, 'Comparaison et diagnostic', 'Chiffre une évolution et argumente une décision sous conditions.', 'diagnostic-gestion'],
+].map(([id, chapter, title, description, lesson]) => ({ id, chapter, title, description, lesson: `uc4-${lesson}`, version: 3 })));
+
 export const annualFamily = 'UC4B-ANNUEL';
 export const annualVersion = 1;
+export const currentAnnualVersion = 2;
+export const currentAnnualFamily = 'UC4C-ANNUEL';
+export const annualSteps = ['initial', 'opening', 'journal', 'ledger', 'inventory', 'adjustments', 'balance'];
+export const synthesisSteps = ['income', 'closing-balance', 'indicators', 'diagnosis'];
+export const stepIdsFor = annual => annual.version === currentAnnualVersion ? [...annualSteps, ...synthesisSteps] : annualSteps;

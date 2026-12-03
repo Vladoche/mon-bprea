@@ -86,6 +86,17 @@ export const accounts = {
   60111: 'Achats stockés d’engrais et amendements', 6031: 'Variation des stocks de matières premières et fournitures',
   6611: 'Intérêts des emprunts et dettes', 68112: 'Dotations aux amortissements corporels',
   71355: 'Variation des stocks de produits finis',
+  131: 'Subventions d’investissement octroyées', 139: 'Subventions d’investissement inscrites au résultat',
+  261: 'Parts sociales', 331: 'En-cours de production végétale', 7133: 'Variation des en-cours de production de biens',
+  6135: 'Locations mobilières', 615: 'Entretien et réparations', 616: 'Primes d’assurance',
+  626: 'Frais postaux et de télécommunications', 635: 'Autres impôts et taxes',
+  641: 'Rémunérations du personnel', 646: 'Cotisations sociales personnelles de l’exploitant',
+  741: 'Subventions d’exploitation', 747: 'Quote-part des subventions d’investissement virée au résultat',
+  73: 'Produits des prélèvements en nature', 7587: 'Indemnités d’assurance',
+  657: 'Valeurs comptables des immobilisations corporelles cédées', 757: 'Produits des cessions d’immobilisations corporelles',
+  462: 'Créances sur cessions d’immobilisations',
+  607: 'Achats de marchandises', 707: 'Ventes de marchandises',
+  627: 'Services bancaires et assimilés',
 };
 
 export const debitLine = (account, debit) => ({ account, debit, credit: 0 });
@@ -98,12 +109,12 @@ export function invoiceAmounts(net, rate) {
   return { net, vat, total };
 }
 
-export function invoiceJournal({ kind, net, rate, immediate, purchaseAccount }) {
+export function invoiceJournal({ kind, net, rate, immediate, purchaseAccount, saleAccount = '701' }) {
   const { vat, total } = invoiceAmounts(net, rate);
   if (!['purchase', 'asset', 'sale'].includes(kind) || net <= 0) throw new RangeError('Facture invalide');
   const thirdParty = invoiceParty(kind);
   if (kind === 'sale') {
-    return [debitLine(immediate ? '512' : thirdParty, total), creditLine('701', net), ...(vat ? [creditLine('44571', vat)] : [])];
+    return [debitLine(immediate ? '512' : thirdParty, total), creditLine(saleAccount, net), ...(vat ? [creditLine('44571', vat)] : [])];
   }
   const asset = kind === 'asset';
   return [debitLine(purchaseAccount ?? (asset ? '215' : '606'), net),

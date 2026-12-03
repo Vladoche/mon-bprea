@@ -3,6 +3,7 @@ import { accounts, balanceSections, firstPeriod, generalLedger, invoiceAmounts, 
   openingBalance, settlementLines, straightLine } from './accounting-model.js';
 import { randomFor } from './accounting-random.js';
 import { linkedExercise } from './accounting-linked-exercises.js';
+import { synthesisExercise } from './accounting-synthesis-exercises.js';
 
 export const levels = ['Fondamentaux', 'Application', 'Approfondissement'];
 export const version = 1;
@@ -292,13 +293,14 @@ const hints = {
 
 export function generateExercise(id, seed, level = 0, generatorVersion) {
   const family = families.find(item => item.id === id);
-  const expectedVersion = family?.chapter >= 4 ? 2 : version;
+  const expectedVersion = family?.version ?? (family?.chapter >= 4 ? 2 : version);
   if (generatorVersion === undefined) generatorVersion = expectedVersion;
   if (!family || generatorVersion !== expectedVersion || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
       !Number.isInteger(level) || level < 0 || level >= levels.length) {
     throw new RangeError('Paramètres d’exercice non pris en charge');
   }
   const random = randomFor(`${id}/${generatorVersion}/${seed}/${level}`);
+  if (expectedVersion === 3) return { family, seed, level, version: generatorVersion, ...synthesisExercise(id, { random, level, seed }) };
   if (expectedVersion === 2) return { family, seed, level, version: generatorVersion, ...linkedExercise(id, { random, level, seed }) };
   const farm = random.pick(farms);
   return { family, seed, level, version: generatorVersion, hint: hints[id[0]],

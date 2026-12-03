@@ -9,6 +9,13 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
+- **UC4-C — Synthèse et diagnostic agricoles**. Cinq chapitres, 24 leçons,
+  72 questions de QCM, 60 questions Drill et 23 familles ciblées autour
+  des comptes annuels, des SIG, des ateliers, du financement et du dégressif.
+  Le cas annuel v2 va jusqu’au diagnostic et accepte la prolongation d’une
+  copie des cas v1. [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4) ·
+  [Couverture et conventions](docs/developpement/SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c).
+
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours

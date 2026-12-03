@@ -4,6 +4,7 @@ import { accounts, creditLine, debitLine, firstPeriod, generalLedger, invoiceAmo
 export const stockAccounts = {
   supplies: { stock: '31111', variation: '6031' },
   products: { stock: '35513', variation: '71355' },
+  growing: { stock: '331', variation: '7133' },
 };
 
 const classifications = {
@@ -13,10 +14,15 @@ const classifications = {
   44566: 'vat-deductible-operating', 44567: 'vat-credit', 44571: 'vat-collected', 512: 'cash', 53: 'cash',
   60111: 'purchase', 6031: 'inventory-consumption', 606: 'purchase', 6611: 'interest',
   68112: 'depreciation', 701: 'sales', 71355: 'stored-production',
+  131: 'equity', 139: 'equity', 261: 'fixed-asset', 331: 'inventory', 7133: 'stored-production',
+  6135: 'services', 615: 'services', 616: 'services', 626: 'services', 635: 'tax',
+  641: 'personnel', 646: 'personnel', 741: 'operating-grant', 747: 'investment-grant-release',
+  73: 'own-consumption', 7587: 'indemnity',
+  607: 'purchase', 707: 'sales',
 };
 
 const openingSections = {
-  211: 'fixed', 215: 'fixed', 2815: 'fixed', 31111: 'current', 35513: 'current', 411: 'current',
+  211: 'fixed', 215: 'fixed', 261: 'fixed', 2815: 'fixed', 31111: 'current', 331: 'current', 35513: 'current', 411: 'current',
   512: 'current', 53: 'current', 401: 'debt', 404: 'debt', 164: 'debt',
 };
 
@@ -24,7 +30,11 @@ const currentTitles = {
   purchase: 'Facture d’achat', sale: 'Facture de vente', asset: 'Facture d’immobilisation', settlement: 'Règlement',
   loan: 'Mise à disposition du prêt', instalment: 'Échéance d’emprunt', contribution: 'Apport de l’exploitant',
   withdrawal: 'Prélèvement de l’exploitant',
+  cost: 'Charge réglée', receipt: 'Encaissement justifié', 'grant-release': 'Quote-part de subvention', 'own-consumption': 'Prélèvement en nature',
 };
+
+const cashCosts = ['616', '626', '635', '641', '646'];
+const cashReceipts = ['131', '741', '7587'];
 
 const closingTitles = {
   'stock-out': 'Annulation du stock initial', 'stock-in': 'Constatation du stock final',
@@ -191,13 +201,14 @@ function invoiceOperation(piece, outstanding, assets, year) {
     assets.push(assetSchedule({ id: piece.id, label: piece.label, account: piece.account, gross: net,
       serviceDate: piece.serviceDate, years: piece.years, residual: piece.residual ?? 0 }, year));
   }
-  if (piece.kind === 'purchase') assert(['60111', '606'].includes(piece.account), 'Compte d’achat incompatible');
+  if (piece.kind === 'purchase') assert(['60111', '606', '607', '6135', '615'].includes(piece.account), 'Compte d’achat incompatible');
+  if (piece.kind === 'sale') assert(!piece.account || ['701', '707'].includes(piece.account), 'Compte de vente incompatible');
   assert([0, 550, 1000, 2000].includes(piece.rate) && typeof piece.immediate === 'boolean', 'Hypothèses de facture non prises en charge');
   if (!piece.immediate) {
     const { total } = invoiceAmounts(net, piece.rate);
     outstanding.set(piece.id, { id: piece.id, account: invoiceParty(piece.kind), total, remaining: total });
   }
-  return invoiceJournal({ ...piece, net, purchaseAccount: piece.account });
+  return invoiceJournal({ ...piece, net, purchaseAccount: piece.account, saleAccount: piece.account });
 }
 
 function recordOperation(piece, outstanding, loans, assets, year) {
@@ -224,6 +235,10 @@ function recordOperation(piece, outstanding, loans, assets, year) {
   }
   if (piece.kind === 'contribution') return [debitLine('512', amount), creditLine('108', amount)];
   if (piece.kind === 'withdrawal') return [debitLine('108', amount), creditLine('512', amount)];
+  if (piece.kind === 'cost' && cashCosts.includes(piece.account)) return [debitLine(piece.account, amount), creditLine('512', amount)];
+  if (piece.kind === 'receipt' && cashReceipts.includes(piece.account)) return [debitLine('512', amount), creditLine(piece.account, amount)];
+  if (piece.kind === 'grant-release') return [debitLine('139', amount), creditLine('747', amount)];
+  if (piece.kind === 'own-consumption') return [debitLine('108', amount), creditLine('73', amount)];
   throw new RangeError('Nature de pièce inconnue');
 }
 

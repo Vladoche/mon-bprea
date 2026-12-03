@@ -1,12 +1,15 @@
 import { getAuthService } from './auth-service.js';
 import { getSupabaseClient } from './supabase-client.js';
 import { subscribePrivacy } from './privacy-events.js';
-import { annualPlan, annualStageReference, caseStage, caseSteps, checkCaseStage } from './accounting-case-evaluation.js';
-import { accountingScope, createDraftStore, draftArchive, draftLimit, newDraft, readDraftArchive } from './accounting-draft-store.js';
+import { annualPlan, annualStageReference, caseStage, stepsForCase, checkCaseStage } from './accounting-case-evaluation.js';
+import { annualVersion, currentAnnualVersion } from './accounting-catalog.js';
+import { accountingScope, createDraftStore, draftArchive, draftLimit, extendDraft, newDraft, readDraftArchive } from './accounting-draft-store.js';
 import { levels } from './accounting-exercises.js';
 import { exerciseFields } from './accounting-evaluation.js';
 import { buildPeriod } from './accounting-period.js';
 import { balanceTable } from './accounting-practice.js';
+import { money } from './accounting-model.js';
+import { accountingStatements } from './accounting-synthesis.js';
 import { dateText, farmTypes, generateAnnualCase } from './accounting-scenarios.js';
 import { changeJournalRows, clean, correction, groupMarkup, journalAnswer, journalMarkup, option, readOnlyTable, setFeedback, showJournalFeedback } from './accounting-ui.js';
 
@@ -15,10 +18,12 @@ const displayTable = table => readOnlyTable(table.caption, table.headers, table.
 const noAuth = 'Identité locale indisponible. Reconnecte-toi pour ouvrir les brouillons de ton compte.';
 
 function assertSnapshot(draft) {
-  const { scenario, solution } = draft.annual;
+  const { scenario, solution, version, extension, seed, type, level } = draft.annual;
   // Verify the stored reference against the versioned model. The correction shown on
   // resume remains the original snapshot, and a mismatch never rewrites the draft.
-  if (JSON.stringify(buildPeriod(scenario)) !== JSON.stringify(solution)) {
+  if (JSON.stringify(buildPeriod(scenario)) !== JSON.stringify(solution) ||
+      version === currentAnnualVersion && !extension &&
+      JSON.stringify(generateAnnualCase(seed, level, type, version).scenario) !== JSON.stringify(scenario)) {
     throw new Error('Le corrigé de ce fichier est incompatible ou incomplet. Le brouillon a été conservé.');
   }
 }
@@ -40,7 +45,9 @@ function progressText(result) {
   if (result.propagated) parts.push(`${result.propagated} écart(s) propagé(s). En suivant tes données, le raisonnement est cohérent.`);
   if (result.missingAdjustments.length) parts.push(`Pièce(s) du corrigé sans mouvement avec tes données : ${result.missingAdjustments.join(', ')}.`);
   parts.push(...result.warnings);
-  return parts.length ? parts.join(' ') : 'Toutes les réponses de cette étape sont correctes.';
+  if (!parts.length) parts.push(result.reflection ? 'Les calculs de cette étape sont corrects.' : 'Toutes les réponses de cette étape sont correctes.');
+  if (result.reflection) parts.push('Relis ta justification avec la grille d’autoévaluation du corrigé.');
+  return parts.join(' ');
 }
 
 function clearFeedback(form) {
@@ -102,12 +109,14 @@ export async function initAnnualTraining(root) {
     clear.disabled = Boolean(editor);
     library.innerHTML = records.map((draft, index) => {
       const { annual } = draft;
-      const status = draft.status === 'abandoned' ? 'Mis de côté' : draft.status === 'finished' ? 'Synthèse consultée' : caseSteps[draft.step].title;
+      const status = draft.status === 'abandoned' ? 'Mis de côté' : draft.status === 'finished' ? 'Synthèse consultée' : stepsForCase(annual)[draft.step].title;
+      const extension = annual.version === annualVersion && draft.reached === 6
+        ? `<button class="btn btn-surface" type="button" data-extend="${draft.id}">Prolonger une copie jusqu’au diagnostic</button>` : '';
       return `<li><div><strong>${clean(annual.scenario.farm.name)} · Variante ${annual.seed}</strong>
-        <span>${clean(status)} · ${clean(levels[annual.level])} · ${clean(time.format(new Date(draft.modifiedAt)))}</span></div>
+        <span>${clean(status)} · ${clean(levels[annual.level])} · Générateur v${annual.version} · ${clean(time.format(new Date(draft.modifiedAt)))}</span></div>
         <div class="accounting-draft-actions"><button class="btn btn-surface" type="button" data-open="${draft.id}"
           aria-label="Reprendre mon exercice · ${clean(annual.scenario.farm.name)} · variante ${annual.seed} · brouillon ${index + 1}">Reprendre mon exercice</button>
-          <button class="btn btn-surface" type="button" data-delete="${draft.id}"
+          ${extension}<button class="btn btn-surface" type="button" data-delete="${draft.id}"
           aria-label="Supprimer le brouillon de la variante ${annual.seed}">Supprimer le brouillon</button></div></li>`;
     }).join('');
   }
@@ -191,6 +200,7 @@ export async function initAnnualTraining(root) {
     const { draft } = editor;
     const { annual } = draft;
     const { period } = annual.solution;
+    const caseSteps = stepsForCase(annual);
     const stage = caseStage(annual, draft, draft.step);
     const plan = annualPlan(annual.solution);
     renderedStage = stage;
@@ -219,11 +229,14 @@ export async function initAnnualTraining(root) {
       </div>
       <h3 id="annual-step-heading" tabindex="-1">${clean(stage.title)}</h3>
       ${stage.blocked ? `<p class="accounting-message" role="status">${clean(stage.blocked)} Reviens à la saisie concernée ou choisis les données corrigées.</p>` : `
+        ${stage.warning ? `<p class="accounting-message">${clean(stage.warning)}</p>` : ''}
         ${stage.context ? `<p>${clean(stage.context)}</p>` : ''}
         ${stage.tables.map(displayTable).join('')}
         <form data-case-answers novalidate aria-labelledby="annual-step-heading">
           ${stage.groups.map(groupMarkup).join('')}
           ${stage.journals.map((entry, index) => journalMarkup(entry, index, annual.level, plan, draft.journals[entry.id])).join('')}
+          ${stage.reflection ? `<label class="accounting-reflection">${clean(stage.reflection)}
+            <textarea name="answer-diagnostic-argument" rows="5" maxlength="1200">${clean(draft.fields['diagnostic-argument'] ?? '')}</textarea></label>` : ''}
           ${stage.id === 'adjustments' && !stage.journals.length ? '<p>Aucune écriture d’ajustement avec ces données.</p>' : ''}
           <div class="accounting-actions">
             <button type="submit" class="btn btn-surface btn-surface--accent">Vérifier cette étape</button>
@@ -258,11 +271,12 @@ export async function initAnnualTraining(root) {
     });
     paintSave(editor);
     work.querySelector('#annual-step-heading').focus();
-    if (draft.status === 'finished' && stage.id === 'balance') showSummary(false);
+    if (draft.status === 'finished' && draft.step === caseSteps.length - 1) showSummary(false);
   }
 
   function showSummary(focus = true) {
     const { draft } = editor;
+    const caseSteps = stepsForCase(draft.annual);
     const counters = caseSteps.map((step, index) => {
       if (!draft.checked[step.id]) return `<li><strong>${clean(step.skills)}</strong> · Étape à vérifier.</li>`;
       const stage = caseStage(draft.annual, draft, index);
@@ -270,9 +284,15 @@ export async function initAnnualTraining(root) {
       return `<li><strong>${clean(step.skills)}</strong> · ${clean(progressText(result))}</li>`;
     });
     const summary = work.querySelector('[data-case-summary]');
+    const synthesis = draft.annual.version === currentAnnualVersion ? accountingStatements(draft.annual.solution.balance) : null;
+    const totals = synthesis ? [['Résultat de l’exercice', synthesis.income.result], ['Bilan net', synthesis.balance.active], ['EBE', synthesis.sig.ebe],
+      ['Fonds de roulement', synthesis.finance.workingCapital], ['BFR', synthesis.finance.need], ['Trésorerie nette', synthesis.finance.cash]] : [];
+    const courseLinks = synthesis ? '<p>À revoir selon tes réponses. <a href="cours.html?id=uc4-balance-resultat">Compte de résultat</a> · <a href="cours.html?id=uc4-tresorerie-nette">Trésorerie nette</a> · <a href="cours.html?id=uc4-diagnostic-gestion">Diagnostic</a>.</p>' : '';
     summary.innerHTML = `<section class="accounting-summary" aria-labelledby="annual-summary-heading">
       <h3 id="annual-summary-heading" tabindex="-1">Synthèse du cas</h3><ul>${counters.join('')}</ul>
-      ${displayTable(balanceTable(draft.annual.solution.balance))}
+      ${synthesis ? displayTable({ caption: 'Principaux résultats du corrigé', headers: ['Indicateur', 'Montant'],
+        rows: totals.map(([label, amount]) => [label, money(amount)]) }) : displayTable(balanceTable(draft.annual.solution.balance))}
+      ${courseLinks}
       <details class="accounting-reference" data-full-correction><summary>Ouvrir le corrigé complet</summary><div></div></details>
     </section>`;
     const details = summary.querySelector('[data-full-correction]');
@@ -355,10 +375,14 @@ export async function initAnnualTraining(root) {
       config.elements.namedItem('seed').focus();
       return;
     }
-    const existing = Object.values(space.records).find(item =>
+    const existing = Object.values(space.records).find(item => item.annual.version === currentAnnualVersion && !item.annual.extension &&
       item.annual.seed === seed && item.annual.level === Number(fields.get('level')) && item.annual.type === fields.get('farm'));
-    if (existing) { activate(existing, existing.revision); return; }
-    activate(newDraft(generateAnnualCase(seed, Number(fields.get('level')), fields.get('farm'))));
+    try {
+      if (existing) {
+        assertSnapshot(existing);
+        activate(existing, existing.revision);
+      } else activate(newDraft(generateAnnualCase(seed, Number(fields.get('level')), fields.get('farm'), currentAnnualVersion)));
+    } catch (issue) { libraryMessage(issue.message); }
   });
 
   root.addEventListener('click', async event => {
@@ -375,9 +399,16 @@ export async function initAnnualTraining(root) {
       } catch (issue) { if (intended === space) libraryMessage(issue.message); }
       return;
     }
-    const record = space.records[button.dataset.open ?? button.dataset.delete];
+    const record = space.records[button.dataset.open ?? button.dataset.extend ?? button.dataset.delete];
     if (!record) return;
-    if (button.dataset.open) {
+    if (button.dataset.extend) {
+      if (!await canLeave() || space !== intended) return;
+      try {
+        assertSnapshot(record);
+        activate(extendDraft(record));
+        libraryMessage('Copie prolongée ouverte. Le brouillon à sept étapes reste disponible.');
+      } catch (issue) { libraryMessage(issue.message); }
+    } else if (button.dataset.open) {
       if (editor?.draft.id === record.id && !editor.conflict) { work.querySelector('#annual-step-heading').focus(); return; }
       if (!await canLeave() || space !== intended) return;
       try {
@@ -421,7 +452,7 @@ export async function initAnnualTraining(root) {
     const { draft } = editor;
     if (index !== undefined) draft.journals[renderedStage.journals[index].id] = journalAnswer(form, index);
     if (key) draft.fields[key] = form.elements.namedItem(`answer-${key}`).value;
-    for (const step of caseSteps.slice(draft.step)) delete draft.checked[step.id];
+    for (const step of stepsForCase(draft.annual).slice(draft.step)) delete draft.checked[step.id];
     if (draft.status === 'finished') {
       draft.status = 'active';
       work.querySelector('[data-case-summary]').replaceChildren();

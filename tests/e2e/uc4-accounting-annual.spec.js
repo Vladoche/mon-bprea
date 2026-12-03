@@ -2,8 +2,8 @@ import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { chromium, expect, test } from '@playwright/test';
-import { annualPlan, caseStage } from '../../assets/accounting-case-evaluation.js';
-import { newDraft } from '../../assets/accounting-draft-store.js';
+import { annualPlan, caseStage, stepsForCase } from '../../assets/accounting-case-evaluation.js';
+import { draftArchive, newDraft } from '../../assets/accounting-draft-store.js';
 import { exerciseFields } from '../../assets/accounting-evaluation.js';
 import { generateExercise } from '../../assets/accounting-exercises.js';
 import { generateAnnualCase } from '../../assets/accounting-scenarios.js';
@@ -21,6 +21,13 @@ const drafts = page => page.locator('[data-drafts]');
 const input = cents => (cents / 100).toFixed(2).replace('.', ',');
 const saved = page => expect(saveStatus(page)).toHaveText('Brouillon enregistré sur cet appareil.');
 
+async function openLegacy(page, draft) {
+  const scope = JSON.stringify(['visitor', new URL(page.url()).origin, prefix]);
+  await page.locator('[data-case-import]').setInputFiles({ name: 'cas-v1.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(draftArchive(draft, scope))) });
+  await saved(page);
+}
+
 async function start(page, seed, level = '0', farm = 'maraichage') {
   await page.getByLabel('Type d’exploitation').selectOption(farm);
   await page.getByLabel('Difficulté du cas').selectOption(level);
@@ -31,7 +38,7 @@ async function start(page, seed, level = '0', farm = 'maraichage') {
 
 async function fillFields(page, stage, draft) {
   for (const field of exerciseFields(stage)) {
-    const raw = field.kind === 'money' ? input(field.answer) : String(field.answer);
+    const raw = field.answer === null ? 'NC' : ['money', 'ratio'].includes(field.kind) ? input(field.answer) : String(field.answer);
     const control = page.locator(`#answer-${field.id}`);
     if (field.kind === 'choice') await control.selectOption(raw);
     else await control.fill(raw);
@@ -65,12 +72,12 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('accès aux cinq nouveaux chapitres, QCM, exercices associés et chargement différé', async ({ page }) => {
+test('accès aux chapitres UC4, QCM historique, exercices associés et chargement différé', async ({ page }) => {
   const requests = [];
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.fallback() : route.abort());
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.goto(prefix + 'uc.html?id=uc4');
-  await expect(page.locator('.course-chapter')).toHaveCount(9);
+  await expect(page.locator('.course-chapter')).toHaveCount(14);
   await expect(page.getByRole('link', { name: 'Les documents et la chaîne comptable', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Construire une balance de clôture', exact: true }).click();
   await expect(page.locator('.course-article')).toContainText('940 €');
@@ -87,6 +94,22 @@ test('accès aux cinq nouveaux chapitres, QCM, exercices associés et chargement
   await page.getByRole('button', { name: 'Cas pratique complet', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Mes cas pratiques en cours' })).toBeVisible();
   expect(requests.some(path => path.includes('accounting-case-ui'))).toBe(true);
+});
+
+test('ouvre les chapitres UC4-C et qualifie le QCM dégressif', async ({ page }) => {
+  await page.goto(prefix + 'uc.html?id=uc4');
+  for (const chapter of ['Les documents de synthèse', 'Soldes intermédiaires de gestion', 'Marges et comptabilité analytique',
+    'Structure financière et trésorerie', 'Diagnostic économique et financier']) {
+    await expect(page.getByRole('heading', { name: chapter, exact: true })).toBeVisible();
+  }
+  await page.getByRole('link', { name: 'Vérifier le minimum linéaire cumulé', exact: true }).click();
+  await expect(page.locator('.course-article')).toContainText('Article 39 B', { ignoreCase: true });
+  await page.getByRole('link', { name: 'Faire le QCM' }).click();
+  for (const [index, question] of accountingQuizzes['uc4-degressif-minimum'].entries()) {
+    await page.locator(`input[name="q${index}"][value="${question.answer}"]`).check();
+  }
+  await page.locator('#check-quiz').click();
+  await expect(page.locator('#quiz-history li')).toContainText('3 / 3');
 });
 
 for (const [id, title] of [
@@ -112,7 +135,7 @@ test('réalise les sept étapes, reporte une dotation erronée et consulte le co
   await page.goto(annualPath);
   const annual = generateAnnualCase(675, 0, 'arboriculture');
   const draft = newDraft(annual);
-  await start(page, 675, '0', 'arboriculture');
+  await openLegacy(page, draft);
   const asset = annual.solution.assets.find(item => item.account === '215');
   expect(annualPlan(annual.solution)['68112']).toBeTruthy();
   for (let index = 0; index < 7; index++) {
@@ -153,6 +176,77 @@ test('réalise les sept étapes, reporte une dotation erronée et consulte le co
   await expect(page.locator(`#answer-depr-${asset.id}-annual`)).toHaveValue(input(asset.annual - 10_000));
   await saved(page);
 });
+
+test('réalise les onze étapes UC4-C, reprend les indicateurs et conserve l’argumentation comme texte', async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto(annualPath);
+  const annual = generateAnnualCase(783, 0, 'maraichage', 2);
+  const draft = newDraft(annual);
+  await start(page, annual.seed);
+  await expect(page.getByRole('list', { name: 'Étapes du cas' }).locator('button')).toHaveCount(11);
+  for (const [index, step] of stepsForCase(annual).entries()) {
+    const stage = caseStage(annual, draft, index);
+    await expect(heading(page)).toHaveText(step.title);
+    await fillFields(page, stage, draft);
+    await fillJournals(page, stage.journals, draft);
+    if (index === 9) {
+      await saved(page);
+      await page.reload();
+      await drafts(page).getByRole('button', { name: /Reprendre mon exercice/ }).click();
+      await expect(heading(page)).toHaveText(step.title);
+      await expect(page.locator('#answer-fin-cash')).toHaveValue(draft.fields['fin-cash']);
+    }
+    if (index === 10) await page.locator('textarea').fill('<img src=x onerror=alert(1)> Comparer les règlements et l’EBE.');
+    await page.getByRole('button', { name: 'Vérifier cette étape' }).click();
+    await expect(feedback(page)).toContainText(index === 10 ? 'Les calculs de cette étape sont corrects.' : 'Toutes les réponses de cette étape sont correctes.');
+    if (index < 10) await page.getByRole('button', { name: 'Étape suivante' }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Grille d’autoévaluation' })).toHaveCount(0);
+  await page.getByText('Voir le corrigé de cette étape', { exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Grille d’autoévaluation' })).toBeVisible();
+  await page.getByRole('button', { name: 'Voir la synthèse du cas' }).click();
+  await expect(page.getByRole('heading', { name: 'Synthèse du cas' })).toBeFocused();
+  await expect(page.getByRole('table', { name: 'Principaux résultats du corrigé' })).toContainText('Trésorerie nette');
+  await saved(page);
+  await page.reload();
+  await drafts(page).getByRole('button', { name: /Reprendre mon exercice/ }).click();
+  await expect(page.locator('textarea')).toHaveValue('<img src=x onerror=alert(1)> Comparer les règlements et l’EBE.');
+  await expect(page.locator('[data-annual-work] img[src="x"]')).toHaveCount(0);
+});
+
+test('prolonge une copie v1 depuis sa balance sans modifier le brouillon historique', async ({ page }) => {
+  await page.goto(annualPath);
+  const draft = newDraft(generateAnnualCase(812));
+  Object.assign(draft, { step: 6, reached: 6, basis: 'corrected' });
+  draft.fields['balance-512-debitBalance'] = '6700,12';
+  await openLegacy(page, draft);
+  await expect(heading(page)).toHaveText('Balance de clôture');
+  await expect(page.locator('#answer-balance-512-debitBalance')).toHaveValue('6700,12');
+  await page.getByRole('button', { name: 'Prolonger une copie jusqu’au diagnostic' }).click();
+  await expect(heading(page)).toHaveText('Compte de résultat');
+  await saved(page);
+  await expect(drafts(page).locator('li')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Étape précédente' }).click();
+  await expect(page.locator('#answer-balance-512-debitBalance')).toHaveValue('6700,12');
+  await expect(drafts(page)).toContainText('Générateur v1');
+});
+
+for (const id of ['CR02', 'BC03', 'SIG03', 'M02', 'FIN02', 'FIN03', 'A07', 'A08', 'I05', 'T03']) {
+  test(`corrige la famille UC4-C ${id} dans le navigateur`, async ({ page }) => {
+    await page.goto(`${training}?famille=${id}`);
+    const title = page.locator('#accounting-title');
+    await expect(title).toBeVisible();
+    const seed = Number((await title.locator('..').locator('p').innerText()).match(/Variante (\d+)/)[1]);
+    const exercise = generateExercise(id, seed, 0, 3);
+    await expect(page.getByRole('heading', { name: 'Correction détaillée' })).toHaveCount(0);
+    await fillFields(page, exercise);
+    await fillJournals(page, exercise.journals);
+    await page.getByRole('button', { name: 'Vérifier mes réponses' }).click();
+    await expect(page.locator('#accounting-status')).toHaveText('Toutes les réponses sont correctes.');
+    await page.getByRole('button', { name: 'Voir la correction', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Correction détaillée' })).toBeVisible();
+  });
+}
 
 test('retour de cours, fermeture, recréation depuis copie et suppression volontaire', async ({ page, context }) => {
   await page.goto(annualPath);
@@ -328,4 +422,13 @@ test('mobile, clavier, thème sombre et couleur personnalisée', async ({ page }
   expect(contrast.every(({ ratio }) => ratio >= 4.5)).toBe(true);
   await saved(page);
   await capture(page.locator('[data-case-answers] .accounting-grid-panel').first(), 'uc4b-balance-mobile-dark.png', info);
+  await page.getByRole('button', { name: 'Étape suivante' }).press('Enter');
+  await expect(heading(page)).toHaveText('Compte de résultat');
+  const table = page.getByRole('region', { name: 'Compte de résultat · Charges' });
+  await table.focus();
+  await expect(table).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#answer-cr-A-main')).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await capture(table, 'uc4c-compte-resultat-mobile-dark.png', info);
 });

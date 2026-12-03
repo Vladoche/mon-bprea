@@ -3084,6 +3084,1806 @@
         "title": "Contrôler et interpréter les anomalies d’une balance",
         "url": "cours.html?id=uc4-anomalies-balance"
       }
+    },
+    {
+      "id": "uc4c-drill-septembre",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Prorata fiscal",
+      "type": "single-choice",
+      "prompt": "Un planteur est acheté le 29 septembre pour un exercice civil. Combien de mois retient le premier calcul dégressif ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quatre"
+        },
+        {
+          "id": "b",
+          "text": "Trois"
+        },
+        {
+          "id": "c",
+          "text": "Deux"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le calcul commence au premier jour du mois d’achat. Septembre à décembre représente quatre mois.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comprendre l’amortissement dégressif",
+        "url": "cours.html?id=uc4-degressif-conditions"
+      }
+    },
+    {
+      "id": "uc4c-drill-sept-ans",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Coefficient dégressif",
+      "type": "single-choice",
+      "prompt": "Un équipement neuf est éligible sur sept ans. Quel coefficient doit être appliqué au taux linéaire ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,75"
+        },
+        {
+          "id": "b",
+          "text": "2,25"
+        },
+        {
+          "id": "c",
+          "text": "1,25"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le coefficient est de 2,25 à partir de sept ans.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comprendre l’amortissement dégressif",
+        "url": "cours.html?id=uc4-degressif-conditions"
+      }
+    },
+    {
+      "id": "uc4c-drill-mise-en-service",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Deux points de départ",
+      "type": "single-choice",
+      "prompt": "Un équipement est acquis en septembre et mis en service en novembre. Quel mois ouvre le décompte dégressif fiscal du cas ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Novembre"
+        },
+        {
+          "id": "b",
+          "text": "Janvier suivant"
+        },
+        {
+          "id": "c",
+          "text": "Septembre"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le dégressif fiscal retient le mois d’achat. Le linéaire comparatif retient la mise en service.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comprendre l’amortissement dégressif",
+        "url": "cours.html?id=uc4-degressif-conditions"
+      }
+    },
+    {
+      "id": "uc4c-drill-premier-calcul",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Première annuité",
+      "type": "single-choice",
+      "prompt": "Équipement neuf éligible de 18 000 €, durée cinq ans, acheté en octobre. Quel montant dégressif pour la première clôture civile ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 575 €"
+        },
+        {
+          "id": "b",
+          "text": "6 300 €"
+        },
+        {
+          "id": "c",
+          "text": "2 100 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "18 000 × 35 % × 3/12 = 1 575 €.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Construire les plans linéaire et dégressif",
+        "url": "cours.html?id=uc4-degressif-tableau"
+      }
+    },
+    {
+      "id": "uc4c-drill-duree-restante",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Bascule",
+      "type": "single-choice",
+      "prompt": "Reliquat de 2 400 €, trois exercices restant à courir, taux dégressif 31,25 %. Quelle annuité retenir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "750 € au dégressif"
+        },
+        {
+          "id": "b",
+          "text": "800 € au linéaire sur le reliquat"
+        },
+        {
+          "id": "c",
+          "text": "2 400 € au linéaire"
+        }
+      ],
+      "answer": "b",
+      "explanation": "2 400 ÷ 3 = 800 €, supérieur à 2 400 × 31,25 % = 750 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire les plans linéaire et dégressif",
+        "url": "cours.html?id=uc4-degressif-tableau"
+      }
+    },
+    {
+      "id": "uc4c-drill-ecart-cumule",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Minimum cumulé",
+      "type": "single-choice",
+      "prompt": "Minimum cumulé de 9 250 € et 8 370 € déjà pratiqués avant cette clôture. Quelle annuité minimale ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 370 €"
+        },
+        {
+          "id": "b",
+          "text": "9 250 €"
+        },
+        {
+          "id": "c",
+          "text": "880 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le cumul manque de 9 250 − 8 370 = 880 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Vérifier le minimum linéaire cumulé",
+        "url": "cours.html?id=uc4-degressif-minimum"
+      }
+    },
+    {
+      "id": "uc4c-drill-plafond",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les immobilisations et amortissements linéaires",
+      "concept": "Modulation fiscale",
+      "type": "single-choice",
+      "prompt": "Minimum annuel 1 040 €, plafond théorique 2 600 €. Une annuité de 2 710 € respecte-t-elle l’intervalle du cas ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non, le plafond est dépassé"
+        },
+        {
+          "id": "b",
+          "text": "Oui, car elle dépasse le minimum"
+        },
+        {
+          "id": "c",
+          "text": "Non, le minimum est insuffisant"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Deux bornes s’appliquent à l’annuité proposée. Elle dépasse le plafond du cas de 110 €.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Vérifier le minimum linéaire cumulé",
+        "url": "cours.html?id=uc4-degressif-minimum"
+      }
+    },
+    {
+      "id": "uc4c-drill-pret-direct",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Financement direct",
+      "type": "single-choice",
+      "prompt": "Achat TTC 32 500 €, reprise TTC 8 400 €, prêt versé au concessionnaire 19 000 €. Quel paiement de l’exploitation reste à réaliser ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13 500 €"
+        },
+        {
+          "id": "b",
+          "text": "5 100 €"
+        },
+        {
+          "id": "c",
+          "text": "24 100 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "32 500 − 8 400 − 19 000 = 5 100 €.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Remboursement du capital et paiement des intérêts",
+        "url": "cours.html?id=uc4-capital-interets"
+      }
+    },
+    {
+      "id": "uc4c-drill-interet-sur-encours",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Investissements et financement",
+      "concept": "Échéancier",
+      "type": "single-choice",
+      "prompt": "Capital restant avant échéance 12 300 €, taux 4 %, principal à payer 3 000 €. Quels intérêts pour l’année pleine ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "120 €"
+        },
+        {
+          "id": "b",
+          "text": "372 €"
+        },
+        {
+          "id": "c",
+          "text": "492 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "L’intérêt de 492 € est calculé sur l’encours avant paiement.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Remboursement du capital et paiement des intérêts",
+        "url": "cours.html?id=uc4-capital-interets"
+      }
+    },
+    {
+      "id": "uc4c-drill-acomptes-tva",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "TVA et régularisation",
+      "concept": "Régularisation annuelle",
+      "type": "single-choice",
+      "prompt": "TVA collectée 4 200 €, TVA déductible 3 100 €, crédit antérieur 250 € et acomptes 500 €. Quel solde ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "350 € à payer"
+        },
+        {
+          "id": "b",
+          "text": "1 100 € à payer"
+        },
+        {
+          "id": "c",
+          "text": "350 € de crédit"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La taxe nette de 1 100 € est diminuée des 250 € de crédit et des 500 € déjà versés.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comptabilisation de la liquidation de TVA",
+        "url": "cours.html?id=uc4-ecriture-liquidation"
+      }
+    },
+    {
+      "id": "uc4c-drill-achats-si-sf",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Variation de charges",
+      "type": "single-choice",
+      "prompt": "Achats de semences 2 150 €, stock initial 260 € et stock final 140 €. Quelle charge consommée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 030 €"
+        },
+        {
+          "id": "b",
+          "text": "2 270 €"
+        },
+        {
+          "id": "c",
+          "text": "1 750 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "2 150 + 260 − 140 = 2 270 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "De la balance au compte de résultat",
+        "url": "cours.html?id=uc4-balance-resultat"
+      }
+    },
+    {
+      "id": "uc4c-drill-produit-debiteur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Signe des produits",
+      "type": "single-choice",
+      "prompt": "Un compte de ventes présente exceptionnellement 375 € de solde débiteur. Quel montant contribue au total des produits ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+375 €"
+        },
+        {
+          "id": "b",
+          "text": "Aucun montant"
+        },
+        {
+          "id": "c",
+          "text": "−375 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Un produit débiteur réduit les produits de la période.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "De la balance au compte de résultat",
+        "url": "cours.html?id=uc4-balance-resultat"
+      }
+    },
+    {
+      "id": "uc4c-drill-services-poste",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Postes du compte de résultat",
+      "type": "single-choice",
+      "prompt": "Une facture de location de matériel est comptabilisée en 6135. Dans quel poste pédagogique entre-t-elle ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B · Services extérieurs"
+        },
+        {
+          "id": "b",
+          "text": "A · Achats et stocks"
+        },
+        {
+          "id": "c",
+          "text": "E · Dotations"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La location est un service consommé durant la période.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "De la balance au compte de résultat",
+        "url": "cours.html?id=uc4-balance-resultat"
+      }
+    },
+    {
+      "id": "uc4c-drill-perte",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Résultat signé",
+      "type": "single-choice",
+      "prompt": "Produits 28 630 € et charges 30 180 €. Quel résultat ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bénéfice de 1 550 €"
+        },
+        {
+          "id": "b",
+          "text": "Perte de 1 550 €"
+        },
+        {
+          "id": "c",
+          "text": "Perte de 30 180 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "28 630 − 30 180 = −1 550 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer et interpréter le résultat de l’exercice",
+        "url": "cours.html?id=uc4-resultat-exercice"
+      }
+    },
+    {
+      "id": "uc4c-drill-resultat-nul",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Résultat nul",
+      "type": "single-choice",
+      "prompt": "Les produits et les charges valent chacun 8 200 €. Quel montant est reporté en résultat ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 200 €"
+        },
+        {
+          "id": "b",
+          "text": "16 400 €"
+        },
+        {
+          "id": "c",
+          "text": "0 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les produits couvrent exactement les charges.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer et interpréter le résultat de l’exercice",
+        "url": "cours.html?id=uc4-resultat-exercice"
+      }
+    },
+    {
+      "id": "uc4c-drill-capital-inconnu",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Capital manquant",
+      "type": "single-choice",
+      "prompt": "Actif net 41 000 €, dettes 15 000 €, perte 1 000 €, compte 108 soldé, aucun autre poste. Quel capital ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "27 000 €"
+        },
+        {
+          "id": "b",
+          "text": "25 000 €"
+        },
+        {
+          "id": "c",
+          "text": "26 000 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le capital et la perte doivent produire 26 000 € de capitaux propres.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Construire le bilan de clôture",
+        "url": "cours.html?id=uc4-bilan-synthese"
+      }
+    },
+    {
+      "id": "uc4c-drill-108-debiteur",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Compte de l’exploitant",
+      "type": "single-choice",
+      "prompt": "Capital 24 000 €, 108 débiteur de 850 € encore ouvert, résultat bénéficiaire de 2 300 €. Quels capitaux propres ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "27 150 €"
+        },
+        {
+          "id": "b",
+          "text": "25 450 €"
+        },
+        {
+          "id": "c",
+          "text": "26 300 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "24 000 − 850 + 2 300 = 25 450 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire le bilan de clôture",
+        "url": "cours.html?id=uc4-bilan-synthese"
+      }
+    },
+    {
+      "id": "uc4c-drill-equilibre-ecart",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Contrôle du bilan",
+      "type": "single-choice",
+      "prompt": "Actif net 31 200 € et passif 30 100 €. Quelle première action est pertinente ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ajouter 1 100 € à la banque"
+        },
+        {
+          "id": "b",
+          "text": "Ajouter 1 100 € au résultat"
+        },
+        {
+          "id": "c",
+          "text": "Rechercher la cause des 1 100 € d’écart dans les soldes et les reports"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Un écart doit être ramené à une pièce, un solde ou un calcul justifié.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire le bilan de clôture",
+        "url": "cours.html?id=uc4-bilan-synthese"
+      }
+    },
+    {
+      "id": "uc4c-drill-patrimoine-evolution",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Évolution patrimoniale",
+      "type": "single-choice",
+      "prompt": "Le matériel brut reste à 17 200 € et le cumul d’amortissements augmente de 1 900 €. Quel effet sur le net ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−1 900 €"
+        },
+        {
+          "id": "b",
+          "text": "+1 900 €"
+        },
+        {
+          "id": "c",
+          "text": "Aucun"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le brut étant stable, la variation du net est l’opposé de celle du cumul.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comparer l’ouverture et la clôture",
+        "url": "cours.html?id=uc4-bilans-comparaison"
+      }
+    },
+    {
+      "id": "uc4c-drill-reprise-init",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Les documents de synthèse",
+      "concept": "Reprise N+1",
+      "type": "single-choice",
+      "prompt": "Le bénéfice est déjà repris dans les capitaux propres à la clôture. Quel effet son affectation au capital a-t-elle sur le total du passif à la date de reprise ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le total augmente du bénéfice"
+        },
+        {
+          "id": "b",
+          "text": "Le total reste identique"
+        },
+        {
+          "id": "c",
+          "text": "Le total baisse du bénéfice"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le transfert change les postes au sein des capitaux propres.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Comparer l’ouverture et la clôture",
+        "url": "cours.html?id=uc4-bilans-comparaison"
+      }
+    },
+    {
+      "id": "uc4c-drill-stocks-recoltes",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Production stockée",
+      "type": "single-choice",
+      "prompt": "Le coût des récoltes conservées passe de 1 100 € à 1 420 €. Quelle contribution à la production de l’exercice ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−320 €"
+        },
+        {
+          "id": "b",
+          "text": "+1 420 €"
+        },
+        {
+          "id": "c",
+          "text": "+320 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La production stockée vaut 1 420 − 1 100 = 320 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "La production de l’exercice",
+        "url": "cours.html?id=uc4-production-exercice"
+      }
+    },
+    {
+      "id": "uc4c-drill-autoconsommation",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Production autoconsommée",
+      "type": "single-choice",
+      "prompt": "Une quantité de légumes est autoconsommée et enregistrée en 73 au coût fourni. Dans quel agrégat pédagogique intervient-elle ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La production de l’exercice"
+        },
+        {
+          "id": "b",
+          "text": "Les produits financiers"
+        },
+        {
+          "id": "c",
+          "text": "Les achats de marchandises"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le modèle agricole inclut l’autoconsommation dans les produits liés à la production.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "La production de l’exercice",
+        "url": "cours.html?id=uc4-production-exercice"
+      }
+    },
+    {
+      "id": "uc4c-drill-marge-revente",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Marge commerciale",
+      "type": "single-choice",
+      "prompt": "Ventes de marchandises 4 780 €, coût consommé 3 040 €. Quelle marge commerciale ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 820 €"
+        },
+        {
+          "id": "b",
+          "text": "1 740 €"
+        },
+        {
+          "id": "c",
+          "text": "3 040 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La marge commerciale correspond à 4 780 − 3 040.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer la valeur ajoutée",
+        "url": "cours.html?id=uc4-valeur-ajoutee"
+      }
+    },
+    {
+      "id": "uc4c-drill-external-calcul",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Consommations de tiers",
+      "type": "single-choice",
+      "prompt": "Intrants consommés 2 500 €, entretien externalisé 620 €, cotisations personnelles 1 100 €. Quel total de consommations de tiers ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 220 €"
+        },
+        {
+          "id": "b",
+          "text": "3 600 €"
+        },
+        {
+          "id": "c",
+          "text": "3 120 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les cotisations de l’exploitant figurent dans les charges de personnel du modèle.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Calculer la valeur ajoutée",
+        "url": "cours.html?id=uc4-valeur-ajoutee"
+      }
+    },
+    {
+      "id": "uc4c-drill-ebe-aide",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Subvention d’exploitation",
+      "type": "single-choice",
+      "prompt": "Une aide de fonctionnement de 560 € est comptabilisée en 741. Son effet sur l’EBE à autres postes fixes ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+560 €"
+        },
+        {
+          "id": "b",
+          "text": "−560 €"
+        },
+        {
+          "id": "c",
+          "text": "Aucun"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’aide d’exploitation s’ajoute à la VA pour calculer l’EBE.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Calculer et interpréter l’excédent brut d’exploitation",
+        "url": "cours.html?id=uc4-excedent-brut"
+      }
+    },
+    {
+      "id": "uc4c-drill-dotation-ebe",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Dotation et résultat",
+      "type": "single-choice",
+      "prompt": "La dotation augmente de 630 €, sans autre évolution. Quel effet sur l’EBE ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−630 €"
+        },
+        {
+          "id": "b",
+          "text": "Aucun"
+        },
+        {
+          "id": "c",
+          "text": "+630 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La dotation intervient après le calcul de l’EBE dans le résultat d’exploitation.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer et interpréter l’excédent brut d’exploitation",
+        "url": "cours.html?id=uc4-excedent-brut"
+      }
+    },
+    {
+      "id": "uc4c-drill-ibe-exercice",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Insuffisance brute",
+      "type": "single-choice",
+      "prompt": "VA 3 600 €, aides d’exploitation 400 €, taxes 540 € et personnel 4 210 €. Quel EBE ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+750 €"
+        },
+        {
+          "id": "b",
+          "text": "+4 000 €"
+        },
+        {
+          "id": "c",
+          "text": "−750 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "3 600 + 400 − 540 − 4 210 = −750 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer et interpréter l’excédent brut d’exploitation",
+        "url": "cours.html?id=uc4-excedent-brut"
+      }
+    },
+    {
+      "id": "uc4c-drill-resultat-financier",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Résultat financier",
+      "type": "single-choice",
+      "prompt": "Les produits financiers valent 180 € et les charges financières 540 €. Quel résultat financier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−360 €"
+        },
+        {
+          "id": "b",
+          "text": "+360 €"
+        },
+        {
+          "id": "c",
+          "text": "+720 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "180 − 540 = −360 €.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "De l’EBE au résultat et à la CAF",
+        "url": "cours.html?id=uc4-sig-resultat-caf"
+      }
+    },
+    {
+      "id": "uc4c-drill-quote-part-caf",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "CAF et subventions",
+      "type": "single-choice",
+      "prompt": "Résultat 3 700 €, dotations 1 100 €, quote-part de subvention d’investissement 700 €, aucun autre retraitement. Quelle CAF ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 500 €"
+        },
+        {
+          "id": "b",
+          "text": "4 100 €"
+        },
+        {
+          "id": "c",
+          "text": "3 000 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "3 700 + 1 100 − 700 = 4 100 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "De l’EBE au résultat et à la CAF",
+        "url": "cours.html?id=uc4-sig-resultat-caf"
+      }
+    },
+    {
+      "id": "uc4c-drill-cessions-sig",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Soldes intermédiaires de gestion",
+      "concept": "Cession ordinaire",
+      "type": "single-choice",
+      "prompt": "Selon le PCG actuel du cours, où apparaît une cession ordinaire de matériel agricole ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dans le chiffre d’affaires des cultures"
+        },
+        {
+          "id": "b",
+          "text": "Toujours en exceptionnel"
+        },
+        {
+          "id": "c",
+          "text": "Dans le résultat d’exploitation"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le modèle classe la cession ordinaire en comptes 657 et 757 d’exploitation.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "De l’EBE au résultat et à la CAF",
+        "url": "cours.html?id=uc4-sig-resultat-caf"
+      }
+    },
+    {
+      "id": "uc4c-drill-cout-fixe-direct",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Deux classements",
+      "type": "single-choice",
+      "prompt": "Un abri loué uniquement pour un atelier coûte le même montant même si la production augmente. Quel classement ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Direct et fixe dans ce périmètre"
+        },
+        {
+          "id": "b",
+          "text": "Indirect et variable"
+        },
+        {
+          "id": "c",
+          "text": "Direct et nécessairement variable"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’affectation est directe, tandis que le montant reste fixe dans la plage étudiée.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Charges opérationnelles et charges de structure",
+        "url": "cours.html?id=uc4-charges-ateliers"
+      }
+    },
+    {
+      "id": "uc4c-drill-salaires-communs",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Charges communes",
+      "type": "single-choice",
+      "prompt": "Un salarié entretient toutes les parcelles sans relevé de temps par atelier. Que faire de son coût dans ce dossier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le partager automatiquement à parts égales"
+        },
+        {
+          "id": "b",
+          "text": "Le garder commun, avec son justificatif"
+        },
+        {
+          "id": "c",
+          "text": "L’affecter uniquement à la culture la plus rentable"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La ventilation demande une mesure ou une hypothèse annoncée et justifiée.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Charges opérationnelles et charges de structure",
+        "url": "cours.html?id=uc4-charges-ateliers"
+      }
+    },
+    {
+      "id": "uc4c-drill-structure-somme",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Tableau de structure",
+      "type": "single-choice",
+      "prompt": "Mécanisation 960 €, bâtiments 600 €, administration 540 €, charges financières 250 €. Quel total de structure ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 100 €"
+        },
+        {
+          "id": "b",
+          "text": "1 560 €"
+        },
+        {
+          "id": "c",
+          "text": "2 350 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "960 + 600 + 540 + 250 = 2 350 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Charges opérationnelles et charges de structure",
+        "url": "cours.html?id=uc4-charges-ateliers"
+      }
+    },
+    {
+      "id": "uc4c-drill-stock-et-aide",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Produit d’activité",
+      "type": "single-choice",
+      "prompt": "Ventes 2 600 €, stockage de produits 400 €, aide affectable 240 €, indemnité générale 200 € hors périmètre. Quel produit d’activité ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 240 €"
+        },
+        {
+          "id": "b",
+          "text": "3 440 €"
+        },
+        {
+          "id": "c",
+          "text": "2 600 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les ventes, le stockage et l’aide affectable forment 3 240 €.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Calculer la marge brute d’une production",
+        "url": "cours.html?id=uc4-marge-brute"
+      }
+    },
+    {
+      "id": "uc4c-drill-marge-commune",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Marge globale",
+      "type": "single-choice",
+      "prompt": "Les marges affectées valent 6 000 € et 4 700 €. Une charge opérationnelle commune non affectée vaut 1 050 €, sans autres postes. Quelle marge globale ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 700 €"
+        },
+        {
+          "id": "b",
+          "text": "9 650 €"
+        },
+        {
+          "id": "c",
+          "text": "11 750 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La charge opérationnelle commune est retenue une seule fois dans le périmètre global.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer la marge brute d’une production",
+        "url": "cours.html?id=uc4-marge-brute"
+      }
+    },
+    {
+      "id": "uc4c-drill-marge-par-ha",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Marge surfacique",
+      "type": "single-choice",
+      "prompt": "Marge 2 700 € sur 0,6 ha. Quel montant par hectare ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 620 €/ha"
+        },
+        {
+          "id": "b",
+          "text": "450 €/ha"
+        },
+        {
+          "id": "c",
+          "text": "4 500 €/ha"
+        }
+      ],
+      "answer": "c",
+      "explanation": "2 700 ÷ 0,6 = 4 500 €/ha.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Comparer deux ateliers agricoles",
+        "url": "cours.html?id=uc4-ateliers-comparaison"
+      }
+    },
+    {
+      "id": "uc4c-drill-marge-par-lot",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Marge par volume",
+      "type": "single-choice",
+      "prompt": "Un atelier dégage 3 150 € de marge sur 450 lots vendus. Quelle marge par lot ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 €"
+        },
+        {
+          "id": "b",
+          "text": "0,14 €"
+        },
+        {
+          "id": "c",
+          "text": "70 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "3 150 ÷ 450 = 7 € par lot.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comparer deux ateliers agricoles",
+        "url": "cours.html?id=uc4-ateliers-comparaison"
+      }
+    },
+    {
+      "id": "uc4c-drill-marches-et-travail",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Interprétation des marges",
+      "type": "single-choice",
+      "prompt": "Un atelier dégage la meilleure marge au m² avec davantage d’heures en juillet. Quelle donnée aide à décider s’il peut être agrandi ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le nombre de comptes du grand livre"
+        },
+        {
+          "id": "b",
+          "text": "Les heures de travail disponibles en juillet"
+        },
+        {
+          "id": "c",
+          "text": "Le total des amortissements des parcelles seules"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La période de travail supplémentaire peut devenir la contrainte du projet.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Comparer deux ateliers agricoles",
+        "url": "cours.html?id=uc4-ateliers-comparaison"
+      }
+    },
+    {
+      "id": "uc4c-drill-contribution",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Contribution variable",
+      "type": "single-choice",
+      "prompt": "Ventes 8 400 € et coûts variables 5 460 €. Quel taux de contribution ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "65 %"
+        },
+        {
+          "id": "b",
+          "text": "54,6 %"
+        },
+        {
+          "id": "c",
+          "text": "35 %"
+        }
+      ],
+      "answer": "c",
+      "explanation": "(8 400 − 5 460) ÷ 8 400 = 35 %.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Coût de production et seuil de rentabilité",
+        "url": "cours.html?id=uc4-cout-seuil"
+      }
+    },
+    {
+      "id": "uc4c-drill-seuil-ca",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Marges et comptabilité analytique",
+      "concept": "Seuil de rentabilité",
+      "type": "single-choice",
+      "prompt": "Frais fixes de 1 920 € et taux de contribution de 32 %. Quel seuil de ventes ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 000 €"
+        },
+        {
+          "id": "b",
+          "text": "614,40 €"
+        },
+        {
+          "id": "c",
+          "text": "2 240 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "1 920 ÷ 0,32 = 6 000 €.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Coût de production et seuil de rentabilité",
+        "url": "cours.html?id=uc4-cout-seuil"
+      }
+    },
+    {
+      "id": "uc4c-drill-amort-reclassement",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Reclassement fonctionnel",
+      "type": "single-choice",
+      "prompt": "Le matériel est brut de 29 000 € et amorti de 9 600 €. Quel montant passe en ressources stables au titre du cumul ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "19 400 €"
+        },
+        {
+          "id": "b",
+          "text": "9 600 €"
+        },
+        {
+          "id": "c",
+          "text": "29 000 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le cumul rejoint les ressources stables. Le brut reste aux emplois stables.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Lire le bilan fonctionnel",
+        "url": "cours.html?id=uc4-bilan-fonctionnel"
+      }
+    },
+    {
+      "id": "uc4c-drill-creance-client",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Cycle d’exploitation",
+      "type": "single-choice",
+      "prompt": "Dans quel bloc entre une créance sur une livraison de plants ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trésorerie active"
+        },
+        {
+          "id": "b",
+          "text": "Emplois stables"
+        },
+        {
+          "id": "c",
+          "text": "Actif circulant d’exploitation"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une livraison à terme crée un emploi du cycle d’exploitation jusqu’au paiement.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Lire le bilan fonctionnel",
+        "url": "cours.html?id=uc4-bilan-fonctionnel"
+      }
+    },
+    {
+      "id": "uc4c-drill-fr-negatif",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Fonds de roulement",
+      "type": "single-choice",
+      "prompt": "Les ressources stables sont 52 000 €, les emplois stables 61 000 €. Quel FR ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−9 000 €"
+        },
+        {
+          "id": "b",
+          "text": "+9 000 €"
+        },
+        {
+          "id": "c",
+          "text": "+113 000 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les ressources stables couvrent 9 000 € de moins que les emplois stables.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Calculer le fonds de roulement",
+        "url": "cours.html?id=uc4-fonds-roulement"
+      }
+    },
+    {
+      "id": "uc4c-drill-emprunt-stable",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Emprunt durable",
+      "type": "single-choice",
+      "prompt": "Une ferme emprunte 8 500 € à sept ans, sans acquisition ni autre changement à cette date. Quel effet sur le FR ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−8 500 €"
+        },
+        {
+          "id": "b",
+          "text": "+8 500 €"
+        },
+        {
+          "id": "c",
+          "text": "Aucun"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le prêt augmente les ressources stables dès le versement.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Calculer le fonds de roulement",
+        "url": "cours.html?id=uc4-fonds-roulement"
+      }
+    },
+    {
+      "id": "uc4c-drill-bfr-negatif",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "BFR négatif",
+      "type": "single-choice",
+      "prompt": "Stocks 1 000 €, créances d’exploitation 700 €, dettes d’exploitation 2 280 €. Quel BFRE ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+580 €"
+        },
+        {
+          "id": "b",
+          "text": "+3 980 €"
+        },
+        {
+          "id": "c",
+          "text": "−580 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "1 000 + 700 − 2 280 = −580 €.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer le besoin en fonds de roulement",
+        "url": "cours.html?id=uc4-besoin-roulement"
+      }
+    },
+    {
+      "id": "uc4c-drill-hors-exploitation",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "BFR hors exploitation",
+      "type": "single-choice",
+      "prompt": "Une créance de cession de matériel vaut 1 600 € et 850 € restent dus à un fournisseur d’immobilisations. Quel BFRHE simple ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+750 €"
+        },
+        {
+          "id": "b",
+          "text": "−750 €"
+        },
+        {
+          "id": "c",
+          "text": "+2 450 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "1 600 − 850 = 750 €.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Calculer le besoin en fonds de roulement",
+        "url": "cours.html?id=uc4-besoin-roulement"
+      }
+    },
+    {
+      "id": "uc4c-drill-delais-fournisseurs",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Délais de paiement",
+      "type": "single-choice",
+      "prompt": "À créances et stocks constants, les dettes fournisseurs courants augmentent de 420 €. Comment varie le BFRE ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hausse de 420 €"
+        },
+        {
+          "id": "b",
+          "text": "Baisse de 420 €"
+        },
+        {
+          "id": "c",
+          "text": "Aucun changement"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Les dettes courantes financent une part plus importante du cycle du cas.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer le besoin en fonds de roulement",
+        "url": "cours.html?id=uc4-besoin-roulement"
+      }
+    },
+    {
+      "id": "uc4c-drill-tn-positive",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Trésorerie par les cycles",
+      "type": "single-choice",
+      "prompt": "FR −900 € et BFR −2 400 €. Quelle TN ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−3 300 €"
+        },
+        {
+          "id": "b",
+          "text": "−1 500 €"
+        },
+        {
+          "id": "c",
+          "text": "+1 500 €"
+        }
+      ],
+      "answer": "c",
+      "explanation": "−900 − (−2 400) = +1 500 €.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Calculer et interpréter la trésorerie nette",
+        "url": "cours.html?id=uc4-tresorerie-nette"
+      }
+    },
+    {
+      "id": "uc4c-drill-coherence-finance",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Contrôle indépendant",
+      "type": "single-choice",
+      "prompt": "FR − BFR donne 1 000 €, caisse moins découvert donne 950 €. Que faire ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Contrôler les reclassements pour expliquer 50 € d’écart"
+        },
+        {
+          "id": "b",
+          "text": "Retenir la moyenne des deux"
+        },
+        {
+          "id": "c",
+          "text": "Ajouter 50 € aux disponibilités sans pièce"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les deux voies doivent retrouver le même montant.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Calculer et interpréter la trésorerie nette",
+        "url": "cours.html?id=uc4-tresorerie-nette"
+      }
+    },
+    {
+      "id": "uc4c-drill-tresorerie-et-resultat",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Structure financière et trésorerie",
+      "concept": "Patrimoine et flux",
+      "type": "single-choice",
+      "prompt": "Avec une perte et une trésorerie positive, quelle pièce peut notamment expliquer l’entrée de liquidités ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une nouvelle dotation"
+        },
+        {
+          "id": "b",
+          "text": "Un avis de versement d’emprunt"
+        },
+        {
+          "id": "c",
+          "text": "Un stock de produits non vendu"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le versement de l’emprunt augmente le compte bancaire sans créer un produit.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer et interpréter la trésorerie nette",
+        "url": "cours.html?id=uc4-tresorerie-nette"
+      }
+    },
+    {
+      "id": "uc4c-drill-autonomie",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Autonomie financière",
+      "type": "single-choice",
+      "prompt": "Capitaux propres 36 000 €, ressources stables 60 000 €. Quel ratio selon la convention du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "166,67 %"
+        },
+        {
+          "id": "b",
+          "text": "40 %"
+        },
+        {
+          "id": "c",
+          "text": "60 %"
+        }
+      ],
+      "answer": "c",
+      "explanation": "36 000 ÷ 60 000 = 60 %.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Lire et interpréter les ratios financiers",
+        "url": "cours.html?id=uc4-ratios-financiers"
+      }
+    },
+    {
+      "id": "uc4c-drill-rentabilite-capital",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Dénominateur atypique",
+      "type": "single-choice",
+      "prompt": "Les capitaux propres sont négatifs. Comment traiter résultat net ÷ capitaux propres dans le modèle ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Signaler que le ratio financier est non calculable avec un dénominateur pertinent"
+        },
+        {
+          "id": "b",
+          "text": "Déclarer la rentabilité bonne si le quotient est positif"
+        },
+        {
+          "id": "c",
+          "text": "Remplacer les capitaux propres par leur valeur absolue"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’état du financement exige une analyse distincte de ce ratio.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Lire et interpréter les ratios financiers",
+        "url": "cours.html?id=uc4-ratios-financiers"
+      }
+    },
+    {
+      "id": "uc4c-drill-court-terme",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Endettement court terme",
+      "type": "single-choice",
+      "prompt": "Dette courante 4 000 €, découvert 1 200 €, principal à douze mois 3 600 €. Quel court terme ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 600 €"
+        },
+        {
+          "id": "b",
+          "text": "8 800 €"
+        },
+        {
+          "id": "c",
+          "text": "5 200 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le modèle additionne les trois montants.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Endettement et capacité de remboursement",
+        "url": "cours.html?id=uc4-endettement-remboursement"
+      }
+    },
+    {
+      "id": "uc4c-drill-caf-annuite",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Couverture des échéances",
+      "type": "single-choice",
+      "prompt": "CAF de 4 800 € et annuités de 6 000 €. Quel rapport CAF / annuités dans l’exercice ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "125 %"
+        },
+        {
+          "id": "b",
+          "text": "20 %"
+        },
+        {
+          "id": "c",
+          "text": "80 %"
+        }
+      ],
+      "answer": "c",
+      "explanation": "4 800 ÷ 6 000 = 80 %. La comparaison avec les dates de paiement reste utile.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Endettement et capacité de remboursement",
+        "url": "cours.html?id=uc4-endettement-remboursement"
+      }
+    },
+    {
+      "id": "uc4c-drill-dette-plus",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Financement du projet",
+      "type": "single-choice",
+      "prompt": "Un scénario ajoute un nouvel emprunt de 11 000 € et rembourse 2 200 € de son principal avant clôture. Quel encours additionnel ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 800 €"
+        },
+        {
+          "id": "b",
+          "text": "13 200 €"
+        },
+        {
+          "id": "c",
+          "text": "11 000 €"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’encours additionnel déduit le seul principal déjà remboursé.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Comparer deux situations d’exploitation",
+        "url": "cours.html?id=uc4-comparaison-scenarios"
+      }
+    },
+    {
+      "id": "uc4c-drill-paiement-retarde",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Sensibilité du projet",
+      "type": "single-choice",
+      "prompt": "Un délai supplémentaire reporte 950 € d’encaissement après la clôture. Quel effet immédiat sur le résultat si la vente reste livrée en N ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Résultat plus bas de 950 €, trésorerie inchangée"
+        },
+        {
+          "id": "b",
+          "text": "Résultat inchangé, trésorerie plus basse de 950 €"
+        },
+        {
+          "id": "c",
+          "text": "Résultat et trésorerie plus bas de 950 €"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le décalage modifie la banque et la créance, la vente reste rattachée à N.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Comparer deux situations d’exploitation",
+        "url": "cours.html?id=uc4-comparaison-scenarios"
+      }
+    },
+    {
+      "id": "uc4c-drill-preuve-fragilite",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Diagnostic argumenté",
+      "type": "single-choice",
+      "prompt": "Quelle fragilité est étayée par un indicateur et une échéance ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le chiffre d’affaires a augmenté de 6 % sur la campagne"
+        },
+        {
+          "id": "b",
+          "text": "Les parts sociales représentent 1 800 € à la clôture"
+        },
+        {
+          "id": "c",
+          "text": "Le découvert atteint 2 800 € à la clôture et le fournisseur doit être réglé en janvier avant le principal encaissement"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Ces sommes et dates décrivent un décalage de trésorerie concret.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire un diagnostic et justifier une décision",
+        "url": "cours.html?id=uc4-diagnostic-gestion"
+      }
+    },
+    {
+      "id": "uc4c-drill-solvabilite-centre",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Indicateur à qualifier",
+      "type": "single-choice",
+      "prompt": "Le centre demande un ratio de solvabilité bancaire sans formule dans la pièce fournie. Quel élément faut-il obtenir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La convention exacte et les postes servant de base"
+        },
+        {
+          "id": "b",
+          "text": "Le total des ventes TTC uniquement"
+        },
+        {
+          "id": "c",
+          "text": "Un seuil choisi au hasard"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Plusieurs rapports peuvent être employés. La convention du centre doit être établie avant correction.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Construire un diagnostic et justifier une décision",
+        "url": "cours.html?id=uc4-diagnostic-gestion"
+      }
+    },
+    {
+      "id": "uc4c-drill-seuil-reel-normal",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Régime BA 2026",
+      "type": "single-choice",
+      "prompt": "Année 2026. Recettes moyennes retenues 423 000 €, exploitation individuelle établie et sans option. Quel régime ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Réel simplifié"
+        },
+        {
+          "id": "b",
+          "text": "Réel normal"
+        },
+        {
+          "id": "c",
+          "text": "Micro-BA"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La moyenne excède le seuil de 421 000 € applicable en 2026 dans ce cas.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Identifier le régime fiscal des bénéfices agricoles",
+        "url": "cours.html?id=uc4-regime-fiscal-ba"
+      }
+    },
+    {
+      "id": "uc4c-drill-pieces-fiscales",
+      "version": 1,
+      "unit": "uc4",
+      "chapter": "Diagnostic économique et financier",
+      "concept": "Recettes fiscales",
+      "type": "single-choice",
+      "prompt": "L’énoncé donne 98 000 € de ventes pour l’année en cours. Quelle information manque pour apprécier le régime BA du cas individuel établi ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uniquement le total des stocks à la clôture"
+        },
+        {
+          "id": "b",
+          "text": "Uniquement le dernier prix de vente"
+        },
+        {
+          "id": "c",
+          "text": "Les recettes fiscales des trois années précédentes et les éventuelles options"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le chiffre d’affaires d’un exercice ne suffit pas à établir la moyenne fiscale requise.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Identifier le régime fiscal des bénéfices agricoles",
+        "url": "cours.html?id=uc4-regime-fiscal-ba"
+      }
     }
   ]
 }

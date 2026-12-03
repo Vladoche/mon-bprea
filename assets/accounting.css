@@ -91,7 +91,7 @@
   font-size: var(--font-size-label);
   font-weight: 650;
 }
-.accounting-layout :is(input, select) {
+.accounting-layout :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -102,7 +102,9 @@
   padding: var(--space-2);
   font: inherit;
 }
-.accounting-layout :is(button, a, input, select, h2, [role="status"]):focus-visible {
+.accounting-reflection { display: grid; gap: var(--space-2); margin-block: var(--space-4); font-weight: 650; }
+.accounting-reflection textarea { resize: vertical; font-weight: 400; }
+.accounting-layout :is(button, a, input, select, textarea, h2, h3, [role="status"]):focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
@@ -134,7 +136,9 @@
 }
 .accounting-table th { background: var(--color-surface-soft); font-size: var(--font-size-label); }
 .accounting-table td { font-size: var(--font-size-label); }
-.accounting-grid-panel td .accounting-field > span { display: none; }
+:is(.accounting-grid-panel, .accounting-wide-panel) td .accounting-field > span { display: none; }
+.accounting-wide-panel { margin-block: var(--space-4); }
+.accounting-wide-panel table { min-width: 39rem; }
 .accounting-balance-panel thead th:first-child { width: 5.5rem; }
 .accounting-balance-panel thead th:nth-child(2) { width: 23%; }
 [data-journal] tr > :first-child { width: 4.5rem; }
@@ -165,4 +169,5 @@
   [data-journal] [data-line] :is(th, td:nth-child(2), td:nth-child(3), td:last-child) { grid-column: 1 / -1; }
   .accounting-table :is(th, td, caption) { padding: var(--space-2); }
   .accounting-scroll table { min-width: 26rem; }
+  .accounting-wide-panel .accounting-scroll table { min-width: 39rem; }
 }
