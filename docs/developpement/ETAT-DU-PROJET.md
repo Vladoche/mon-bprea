@@ -32,9 +32,11 @@ La recette du 3 décembre retrouve le SHA de #72 dans un navigateur neuf
 et après rechargement d’un onglet UC4-B. Sur le SHA de fusion, 927 tests
 Vitest et 301 scénarios Chromium ont réussi. Les huit migrations et les
 douze tables applicatives concordent avec le schéma présent en PROD.
-La recette hébergée a été réalisée en visiteur. Les accès par compte, la
-récupération avec lien et les écritures synchronisées ont été exercés sur
-une stack Supabase de CI avec des comptes fictifs.
+La recette hébergée en visiteur a été complétée par la lecture de la
+progression, du Drill, du Calendrier et du Parcours dans la session de
+l’exploitant. [Résultat de la recette connectée](../deploiement/EXPLOITATION-PRIVEE.md#recette-connectée-du-3-décembre-2026).
+La récupération avec lien, les écritures et l’isolation entre comptes ont
+été exercées sur une stack Supabase de CI avec des comptes fictifs.
 
 Après #68, la lecture HTTP du 22/11 a retrouvé le SHA publié dans les ressources
 des 19 pages HTML. Elle a confirmé la notice V1.4, le callback, l’entrée
