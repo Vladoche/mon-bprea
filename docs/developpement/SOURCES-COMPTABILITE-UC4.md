@@ -165,7 +165,7 @@ avec rapprochement normatif lorsque nécessaire. Tous les exemples sont fictifs.
 | `degressif-tableau` | U4-33 et U4-34, page unique selon l’addendum | Corpus signalé et qualification normative. Deux plans pour le même bien, bascule et reliquat. | A07 |
 | `degressif-minimum` | U4-34, graphique de modulation selon l’addendum | Corpus signalé et qualification normative. Minimum cumulé, annuité minimale et plafond pour une clôture donnée. | A08 |
 | `regime-fiscal-ba` | U4-30, p. 1 ; U2-01, C4.2 | Complément. Année 2026, statut, recettes des trois exercices précédents et absence d’option. | FIN04 |
-| `capital-interets` et prolongement ciblé | U4-22, p. 1 et tableau | Corpus. Échéancier à principal constant annoncé, reprise, prêt direct, facturation, frais et écritures. | I05 |
+| `capital-interets` et prolongement ciblé | U4-22, p. 1–2, tableaux d’échéances et d’amortissement | Corpus. Annuité constante fournie comme dans le support ou calculée. Variante à principal constant annoncée. Reprise, prêt direct, facturation, frais et écritures au PCG actuel. | I05 |
 | `ecriture-liquidation` et prolongement ciblé | U4-27, consigne § 3.6 après le bilan | Corpus et complément. Tableau pédagogique de régularisation par taux, avec crédit antérieur et acomptes. | T03 |
 
 ### Règles et conventions UC4-C
@@ -301,3 +301,10 @@ vaut 0,014 ms en médiane et 0,029 ms au 95e centile. La projection de
 l’étape des indicateurs vaut 0,099 ms et 0,183 ms. Le module du cas passe
 d’environ 26 à 29 kB en source locale et la banque Drill de 94 à 149 kB,
 hors compression et selon les fins de ligne du checkout.
+
+Dans Chromium de bureau, sur sept répétitions par opération et une
+variante approfondie, la médiane action et rendu de la balance vaut
+26,2 ms en v1 et 30,0 ms en v2. La saisie d’un solde jusqu’au statut
+d’enregistrement vaut 35,3 ms et 43,4 ms respectivement. Pour le compte
+de résultat v2, les deux mesures sont 15,4 ms et 32,5 ms. Ces mesures
+de laboratoire incluent le coût du navigateur et de l’automatisation.

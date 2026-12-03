@@ -14,7 +14,8 @@ La version de l’application Windows reste propre à cet outil.
   des comptes annuels, des SIG, des ateliers, du financement et du dégressif.
   Le cas annuel v2 va jusqu’au diagnostic et accepte la prolongation d’une
   copie des cas v1. [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4) ·
-  [Couverture et conventions](docs/developpement/SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c).
+  [Couverture et conventions](docs/developpement/SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c) ·
+  [PR #100](https://github.com/Vladoche/mon-bprea/pull/100).
 
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes

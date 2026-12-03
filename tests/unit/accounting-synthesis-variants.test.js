@@ -6,7 +6,7 @@ import { families } from '../../assets/accounting-catalog.js';
 import { annualDepreciationMinimum, decliningSchedule } from '../../assets/accounting-declining.js';
 import { evaluateFields, exerciseFields } from '../../assets/accounting-evaluation.js';
 import { generateExercise } from '../../assets/accounting-exercises.js';
-import { baRegime, breakEven, loanSchedule } from '../../assets/accounting-financial-methods.js';
+import { baRegime, breakEven, constantLoanPayment, loanSchedule } from '../../assets/accounting-financial-methods.js';
 import { buildPeriod } from '../../assets/accounting-period.js';
 import { farmTypes, generateAnnualCase, projectScenario } from '../../assets/accounting-scenarios.js';
 import { accountingStatements, sum } from '../../assets/accounting-synthesis.js';
@@ -75,6 +75,12 @@ it('vérifie les échéances au centime, un seuil sans contribution et le millé
     [300_000, 36_000, 600_001], [300_000, 24_000, 300_001], [300_001, 12_000, 0],
   ]);
   assert.equal(loan.interests, 72_000);
+  const terms = { principal: 300_000, years: 3, rate: 1000 };
+  assert.equal(constantLoanPayment(terms), 120_634);
+  const constant = loanSchedule({ ...terms, payment: 120_634 });
+  assert.deepEqual(constant.rows.map(row => [row.payment, row.principal, row.interest, row.remaining]), [
+    [120_634, 90_634, 30_000, 209_366], [120_634, 99_697, 20_937, 109_669], [120_636, 109_669, 10_967, 0],
+  ]);
   assert.equal(breakEven({ volume: 100, sales: 30_000, variable: 30_000, fixed: 4_000 }).breakEvenSales, null);
   const input = { year: 2026, soleTrader: true, noSpecialRule: true, noOption: true };
   assert.equal(baRegime({ ...input, receipts: [12_920_000, 12_920_000, 12_920_000] }).regime, 'micro');
@@ -118,6 +124,11 @@ function checkVariant(exercise, id) {
     }
     assert.equal(remaining, 0);
     assert.equal(amounts['i-total'], interest);
+    if (data.regular !== null) {
+      const rate = data.rate / 10_000;
+      assert.equal(data.regular, Math.round(data.input.principal * rate / (1 - (1 + rate) ** -data.years)));
+      assert.ok(data.plan.rows.slice(0, -1).every(row => row.payment === data.regular));
+    }
     assert.equal(data.depreciation.rows.at(-1).cumulative, data.input.price);
     assert.equal(amounts['i-credit-cost'], interest + data.fee + data.annualInsurance * data.plan.rows.length);
     assert.equal(data.result.cash + data.result.sale.total + data.input.principal, data.result.purchase.total);

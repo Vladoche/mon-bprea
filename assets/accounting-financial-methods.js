@@ -1,16 +1,39 @@
 import { invoiceAmounts, roundRatio, validAmount } from './accounting-model.js';
 import { perUnit, sum } from './accounting-synthesis.js';
 
-export function loanSchedule({ principal, rate, years }) {
+function validateLoan({ principal, rate, years }) {
   if (!validAmount(principal) || !principal || !validAmount(rate) || rate > 10_000 || !Number.isInteger(years) || years < 1 || years > 30) {
     throw new RangeError('Prêt invalide.');
   }
-  // Capital constant en centimes. La dernière échéance absorbe le reliquat de principal.
+}
+
+export function constantLoanPayment(terms) {
+  validateLoan(terms);
+  const { principal, rate, years } = terms;
+  if (!rate) return roundRatio(principal, 1, years);
+  const scale = 10_000n;
+  const rateBasisPoints = BigInt(rate);
+  const power = (scale + rateBasisPoints) ** BigInt(years);
+  const numerator = BigInt(principal) * rateBasisPoints * power;
+  const denominator = scale * (power - scale ** BigInt(years));
+  const result = Number((numerator * 2n + denominator) / (denominator * 2n));
+  if (!validAmount(result)) throw new RangeError('Annuité de prêt hors limites.');
+  return result;
+}
+
+export function loanSchedule(terms) {
+  validateLoan(terms);
+  const { principal, rate, years, payment = null } = terms;
+  if (payment !== null && (!validAmount(payment) || payment <= roundRatio(principal, rate, 10_000))) {
+    throw new RangeError('L’annuité doit permettre d’amortir le capital.');
+  }
+  // La dernière échéance absorbe le reliquat, quel que soit le type de remboursement.
   const standardPrincipal = Math.floor(principal / years);
   let remaining = principal;
   const rows = Array.from({ length: years }, (_, index) => {
     const interest = roundRatio(remaining, rate, 10_000);
-    const repaid = index === years - 1 ? remaining : standardPrincipal;
+    const plannedPrincipal = payment === null ? standardPrincipal : payment - interest;
+    const repaid = index === years - 1 ? remaining : Math.min(remaining, plannedPrincipal);
     remaining -= repaid;
     return { year: index + 1, opening: remaining + repaid, payment: repaid + interest, principal: repaid, interest, remaining };
   });

@@ -1,6 +1,6 @@
 import { analyseBook } from './accounting-analytic.js';
 import { annualDepreciationMinimum, decliningSchedule } from './accounting-declining.js';
-import { baRegime, breakEven, loanSchedule, renewal, vatReconciliation } from './accounting-financial-methods.js';
+import { baRegime, breakEven, constantLoanPayment, loanSchedule, renewal, vatReconciliation } from './accounting-financial-methods.js';
 import { accounts, creditLine, debitLine, firstPeriod, money, straightLine } from './accounting-model.js';
 import { buildPeriod, deriveBalance, deriveLedger } from './accounting-period.js';
 import { amount, choice, facts, group, options } from './accounting-practice.js';
@@ -94,7 +94,14 @@ function investmentExercise(random, level) {
     oldGross: euros(random.int(7500, 11000)), oldDepreciation: euros(random.int(3800, 7100)), principal: euros(random.int(9800, 15900)) + random.int(0, 99) };
   const years = random.int(3, 5 + level);
   const rate = random.int(265, 530);
-  const plan = loanSchedule({ principal: input.principal, years, rate });
+  const terms = { principal: input.principal, years, rate };
+  const regular = level === 1 ? null : constantLoanPayment(terms);
+  const plan = loanSchedule({ ...terms, payment: regular });
+  const loanMethod = [
+    'L’annuité contractuelle hors assurance est fournie. Calcule le principal par différence avec les intérêts de chaque échéance.',
+    'Le prêt amortit un principal constant, obtenu par division par la durée.',
+    'Calcule l’annuité constante hors assurance. Utilise capital × t ÷ [1 − (1 + t)⁻ⁿ], avec t en taux décimal et n en années.',
+  ][level];
   const result = renewal(input);
   const fee = level === 2 ? euros(random.int(180, 400)) : 0;
   const annualInsurance = level === 2 ? euros(random.int(118, 250)) : 0;
@@ -115,20 +122,26 @@ function investmentExercise(random, level) {
   journals.push({ ...entry('IM-D', 'Dotation du nouveau bien', [dr('68112', first), cr('2815', first)], 'Dotation linéaire à partir de la date de mise en service.'), date: '2026-12-31' });
   if (fee) journals.push(entry('IM-F', 'Frais de dossier payés séparément', [dr('627', fee), cr('512', fee)],
     'Le cas enregistre les frais bancaires sans TVA le jour du renouvellement.'));
-  return { data: { input, plan, result, date, first, depreciation, fee, annualInsurance }, journals,
-    context: 'Le prêt est versé directement au concessionnaire. Il amortit un principal constant sur des périodes annuelles pleines. L’assurance et les frais sont suivis séparément. TVA intégralement récupérable sur l’achat et collectée sur la cession. Les deux factures sont compensées par accord.',
+  return { data: { input, plan, result, date, first, depreciation, fee, annualInsurance, regular, rate, years }, journals,
+    context: `Le prêt est versé directement au concessionnaire et sa première période est une année pleine. ${loanMethod} La dernière échéance solde le reliquat. L’assurance et les frais sont suivis séparément. TVA intégralement récupérable sur l’achat et collectée sur la cession. Les factures sont compensées par accord.`,
     hint: 'Calcule les intérêts sur le principal avant paiement. Compense ensuite la reprise TTC et déduis le prêt du montant TTC au concessionnaire.',
     tables: [displayFacts('Factures et conditions du prêt', [
       ['Date des factures et mise en service', date], ['Achat HT', money(input.price)], ['Reprise HT', money(input.tradeIn)],
       ['TVA sur les deux factures', formatRate(input.rate)], ['Ancien matériel brut', money(input.oldGross)], ['Amortissements avant la cession', money(input.oldDepreciation)],
       ['Principal du prêt', money(input.principal)], ['Taux du prêt', formatRate(rate)], ['Durée du prêt', `${years} ans`],
+      ...(level === 0 ? [['Annuité contractuelle hors assurance', money(regular)]] : []),
       ['Frais bancaires payés au départ', money(fee)], ['Assurance annuelle à payer à chaque échéance', money(annualInsurance)],
       ['Durée de vie du nouveau matériel', `${usage} ans, valeur résiduelle nulle, 30/360 inclusif`],
     ])],
-    groups: [table('Tableau du remboursement', ['Échéance', 'Annuité', 'Principal remboursé', 'Intérêts', 'Capital restant dû'],
-      plan.rows.map(row => ({ label: `Échéance ${row.year}`, cells: [
+    groups: [
+      ...(level === 2 ? [group('Annuité de référence', [amount('i-payment', 'Annuité constante hors assurance', regular,
+        'Calcule avec le taux décimal annuel et arrondis l’annuité au centime.')])] : []),
+      table('Tableau du remboursement', ['Échéance', 'Annuité', 'Principal remboursé', 'Intérêts', 'Capital restant dû'],
+      plan.rows.map(row => ({ label: `N+${row.year}`, cells: [
         amount(`i-ann-${row.year}`, 'Annuité', row.payment, 'Principal + intérêts.'),
-        amount(`i-cap-${row.year}`, 'Principal remboursé', row.principal, 'Principal initial ÷ durée, tronqué au centime. La dernière échéance solde le reliquat.'),
+        amount(`i-cap-${row.year}`, 'Principal remboursé', row.principal, row.year === years
+          ? 'Rembourse tout le capital encore dû avant la dernière échéance.' : regular === null
+            ? 'Principal initial ÷ durée, tronqué au centime.' : 'Annuité constante hors assurance − intérêts de l’échéance.'),
         amount(`i-int-${row.year}`, 'Intérêts', row.interest, 'Capital avant l’échéance × taux.'),
         amount(`i-res-${row.year}`, 'Capital restant dû', row.remaining, 'Capital avant l’échéance − principal remboursé.'),
       ] }))), group('Investissement et financement', [

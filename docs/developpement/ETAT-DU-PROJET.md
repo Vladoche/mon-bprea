@@ -25,7 +25,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 | État | Périmètre vérifié au 3 décembre 2026 |
 | --- | --- |
 | **Déployé** | [Pages UC4-B](https://github.com/Vladoche/mon-bprea/actions/runs/46974447579), exécution réussie le 2 décembre. Chaîne comptable jusqu’à la balance et notice V1.6. Le calendrier personnel est en service depuis #69. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
-| **Candidat UC4-C** | Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
+| **Candidat UC4-C** | [PR #100](https://github.com/Vladoche/mon-bprea/pull/100). Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
 | **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
