@@ -9,14 +9,6 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
-- **UC4-C — Synthèse et diagnostic agricoles**. Cinq chapitres, 24 leçons,
-  72 questions de QCM, 60 questions Drill et 23 familles ciblées autour
-  des comptes annuels, des SIG, des ateliers, du financement et du dégressif.
-  Le cas annuel v2 va jusqu’au diagnostic et accepte la prolongation d’une
-  copie des cas v1. [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4) ·
-  [Couverture et conventions](docs/developpement/SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c) ·
-  [PR #100](https://github.com/Vladoche/mon-bprea/pull/100).
-
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours
@@ -42,11 +34,7 @@ La version de l’application Windows reste propre à cet outil.
   2026, avec une place exploitant et neuf places participantes. Inventaire Auth
   complet exigé dans les circuits de création et places restantes affichées dans
   Admin. Cadrage, registre et notice V1.3 candidate mis à jour. [PR #84](https://github.com/Vladoche/mon-bprea/pull/84) · [Décision](docs/rgpd/CADRAGE-MON-BPREA.md#périmètre-acté).
-- **Comptabilité agricole UC4-B**. Cinq chapitres, vingt leçons, soixante
-  questions de QCM et cinquante questions Drill. Quinze familles ciblées et
-  un cas annuel interactif de l’inventaire d’ouverture à la balance de clôture,
-  avec correction des reports et sauvegarde des brouillons sur l’appareil.
-  La notice V1.6 documente ce stockage. [PR #99](https://github.com/Vladoche/mon-bprea/pull/99) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+
 - **Hygiène Git après livraison**. Inventaire au démarrage, isolation des tâches
   et contrôle du distant avant le nettoyage des builds et worktrees de la tâche.
   [PR #83](https://github.com/Vladoche/mon-bprea/pull/83).
@@ -54,6 +42,24 @@ La version de l’application Windows reste propre à cet outil.
 - **Assainissement documentaire**. Guides d’exploitation et de cadrage renommés,
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
+
+## Publication Pages du 3 décembre 2026 — #72
+
+- **UC4-C — Synthèse et diagnostic agricoles**. Cinq chapitres, 24 leçons,
+  72 questions de QCM, 60 questions Drill et 23 familles ciblées autour
+  des comptes annuels, des SIG, des ateliers, du financement et du dégressif.
+  Le cas annuel v2 va jusqu’au diagnostic et accepte la prolongation d’une
+  copie des cas v1. [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4) ·
+  [Couverture et conventions](docs/developpement/SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c) ·
+  [PR #100](https://github.com/Vladoche/mon-bprea/pull/100).
+
+## Publication Pages du 2 décembre 2026 — #71
+
+- **Comptabilité agricole UC4-B**. Cinq chapitres, vingt leçons, soixante
+  questions de QCM et cinquante questions Drill. Quinze familles ciblées et
+  un cas annuel interactif de l’inventaire d’ouverture à la balance de clôture,
+  avec correction des reports et sauvegarde des brouillons sur l’appareil.
+  La notice V1.6 documente ce stockage. [PR #99](https://github.com/Vladoche/mon-bprea/pull/99) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
 ## Publication Pages du 30 novembre 2026 — #70
 
