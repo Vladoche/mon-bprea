@@ -16,15 +16,16 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 | Repère | État vérifié |
 | --- | --- |
-| Référence du déploiement | `e799bd8d4a4515d6862c61d6a580336f9f8c5f55`, fusion de la [PR #97, comptabilité agricole UC4-A](https://github.com/Vladoche/mon-bprea/pull/97) sur `main`. |
+| Référence du déploiement UC4-B | `f1d8478c0a53e4016dd484783e76ea71e1b7ff63`, fusion de la [PR #99, chaîne comptable annuelle](https://github.com/Vladoche/mon-bprea/pull/99) sur `main). |
 | Fusion du correctif Admin | [#89, requalification des sauvegardes](https://github.com/Vladoche/mon-bprea/pull/89), 22/11/2026 à 16:36:31 UTC |
 | Fusions antérieures depuis Pages #67 | [#83, hygiène Git](https://github.com/Vladoche/mon-bprea/pull/83), [#84, Admin 2.3](https://github.com/Vladoche/mon-bprea/pull/84), [#85, audit technique du lot B](https://github.com/Vladoche/mon-bprea/pull/85), [#86, Mon parcours BPREA](https://github.com/Vladoche/mon-bprea/pull/86), [#87, assainissement documentaire](https://github.com/Vladoche/mon-bprea/pull/87) et [#88, contrôles documentaires automatiques](https://github.com/Vladoche/mon-bprea/pull/88). |
 
 ## C — Fusion, validation et publication
 
-| État | Périmètre vérifié le 30 novembre 2026 |
+| État | Périmètre vérifié au 3 décembre 2026 |
 | --- | --- |
-| **Déployé** | [Pages #70](https://github.com/Vladoche/mon-bprea/actions/runs/46520239240), job terminé à 21:46:56 UTC. Comptabilité agricole UC4-A, notice V1.5 et configuration publique Auth PROD. Le calendrier personnel est en service depuis #69. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Déployé** | [Pages UC4-B](https://github.com/Vladoche/mon-bprea/actions/runs/46974447579), exécution réussie le 2 décembre. Chaîne comptable jusqu’à la balance et notice V1.6. Le calendrier personnel est en service depuis #69. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Candidat UC4-C** | [PR #100](https://github.com/Vladoche/mon-bprea/pull/100). Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
 | **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
@@ -69,12 +70,12 @@ Pages #70 sert les rubriques pédagogiques et le calendrier de formation.
 | Module | État / dernier jalon majeur | Limites importantes | Référence |
 | --- | --- | --- | --- |
 | Navigation et accueil | Header/footer 2027, accueil panoramique ; #59–#61 | Reprise seulement depuis une activité datée fiable | [Navigation](../architecture/NAVIGATION.md) |
-| Mes cours | Sept UC/UCARE, progression réelle, anecdote après les UC ; #60 | Quatre cours UC3 et quinze cours UC4 sur Pages | [Architecture](../architecture/ARCHITECTURE.md) |
-| Pages UC | Quatre chapitres de comptabilité UC4 sur Pages #70 | Les autres unités hors UC3 attendent des contenus | [Sources et conventions](SOURCES-COMPTABILITE-UC4.md) |
+| Mes cours | Sept UC/UCARE, progression réelle, anecdote après les UC ; #60 | Quatre cours UC3 et 35 cours UC4 sur Pages | [Architecture](../architecture/ARCHITECTURE.md) |
+| Pages UC | Neuf chapitres de comptabilité UC4 sur Pages | Le candidat UC4-C porte l’UC4 à 14 chapitres et 59 leçons | [Sources et conventions](SOURCES-COMPTABILITE-UC4.md) |
 | Lecture des cours | Sommaire interne et mise en page de lecture ; #63 | Textes et QCM UC4 chargés à la demande, complétion et persistance existantes | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | QCM | Présentation 2027 PR3 lot 2 fusionnée #65, contrats historiques conservés | La reprise datée repose sur les tentatives historisées | [Cours/QCM](../architecture/COURSE-QUIZ-SYNCHRONISATION-CLIENT.md) |
-| Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | Douze questions UC3 et quarante questions UC4 sur Pages | [Mode Drill](../architecture/MODE-DRILL.md) |
-| Entraînement comptable | Quinze familles dont bilans, amortissements et écritures sur Pages #70 | Réponses conservées dans la page ouverte | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
+| Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | Douze questions UC3 et 90 questions UC4 sur Pages, 150 questions UC4 dans le candidat | [Mode Drill](../architecture/MODE-DRILL.md) |
+| Entraînement comptable | 30 familles ciblées et cas annuel v1 sur Pages | Le candidat ajoute 23 familles et le cas v2. Brouillons des cas dans le navigateur. | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | Tableau de bord | Présentation 2027 fusionnée en PR3 lot 4 (#69), statistiques Drill et synthèse partagée | Les indicateurs portent sur les premières réponses validées. [Validation du lot 4](../validations/VALIDATION-UI-2027-PR3-LOT4.md) | [Dashboard](../architecture/DASHBOARD.md) |
 | Calendrier | Quarante semaines publiées et personnalisation synchronisée depuis #69 | Les disponibilités UCARE et les sessions officielles restent à confirmer. Les écritures calendaires et les conflits sont qualifiés sur comptes fictifs. | [Architecture du calendrier](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel) |
 | Générateur ITK | Interface 2027 fusionnée dans #72, génération, CSV, impression et réglages personnels | Repère pédagogique sans prescription | [Validation du générateur](../validations/VALIDATION-UI-2027-PR4-LOT2.md) |
@@ -117,16 +118,12 @@ Pages #70 sert les rubriques pédagogiques et le calendrier de formation.
 
 ## F — Prochaines actions
 
-La [publication Pages #70](https://github.com/Vladoche/mon-bprea/actions/runs/46520239240)
-sert l’UC4-A depuis le 30 novembre 2026. La [PR documentaire #98](https://github.com/Vladoche/mon-bprea/pull/98)
-consigne cette recette et le SHA publié. Le [lot UC4-B en revue, PR #99](https://github.com/Vladoche/mon-bprea/pull/99)
-propose sur sa branche neuf chapitres, 35 leçons, 105 questions de QCM,
-90 questions Drill UC4 et 30 familles ciblées. Le cas annuel s’arrête à
-la balance avant résultat et ses brouillons restent dans le navigateur.
-La notice V1.6 accompagne le lot comme candidate.
-[Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+La publication UC4-B sert 35 leçons, 105 questions de QCM, 90 questions
+Drill et 30 familles ciblées. UC4-C porte le candidat à 177 questions de
+QCM et étend le cas annuel au diagnostic. La notice V1.6 documente déjà
+les réponses et brouillons locaux. [Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
-1. Examiner la livraison UC4-B. Compléter les référentiels UCARE et sessions
+1. Examiner la livraison UC4-C. Compléter les référentiels UCARE et sessions
    dès disponibilité de sources confirmées.
 2. Préparer le renouvellement de la sauvegarde dès le 6 décembre et obtenir
    un point restauré avant le 7 décembre à 16:54:47 UTC.

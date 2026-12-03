@@ -35,7 +35,7 @@ function control(field, row) {
   const common = `id="${id}" name="${id}" aria-label="${clean(label)}" aria-describedby="${id}-feedback"`;
   const markup = field.kind === 'choice'
     ? `<select ${common}><option value="">Choisir</option>${field.options.map(item => option(item.label, item.value)).join('')}</select>`
-    : `<input ${common} type="text" inputmode="${field.kind === 'integer' ? 'numeric' : 'decimal'}" maxlength="24" autocomplete="off">`;
+    : `<input ${common} type="text" inputmode="${{ integer: 'numeric', money: 'decimal', ratio: 'text' }[field.kind]}" maxlength="24" autocomplete="off">`;
   return input(id, label, markup, short);
 }
 
@@ -43,11 +43,12 @@ export function groupMarkup(group) {
   if (!group.rows) return `<fieldset class="accounting-panel"><legend>${clean(group.title)}</legend><div class="accounting-fields">${group.fields.map(field =>
     control(field)).join('')}</div></fieldset>`;
   const layout = group.layout === 'balance' ? ' accounting-balance-panel' : '';
-  return `<section class="accounting-panel accounting-grid-panel${layout}">${table(group.title, group.headers, group.rows.map(({ label, description, cells }) => {
+  const scroll = group.layout === 'statement' && group.headers.length > 3;
+  return `<section class="accounting-panel ${scroll ? 'accounting-wide-panel' : 'accounting-grid-panel'}${layout}">${table(group.title, group.headers, group.rows.map(({ label, description, cells }) => {
     const name = description ? `${label} · ${description}` : label;
     return `<tr role="row"><th scope="row" role="rowheader">${clean(label)}</th>${description !== undefined ? `<td role="cell">${clean(description)}</td>` : ''}
-      ${cells.map(field => `<td role="cell">${control(field, name)}</td>`).join('')}</tr>`;
-  }))}</section>`;
+      ${cells.map(field => `<td role="cell">${typeof field === 'string' ? clean(field) : control(field, name)}</td>`).join('')}</tr>`;
+  }), scroll)}</section>`;
 }
 
 const journalColumns = [['account', 'Compte'], ['label', 'Libellé'], ['debit', 'Débit (€)'], ['credit', 'Crédit (€)']];
@@ -81,12 +82,14 @@ export function journalMarkup(entry, index, level, plan, saved) {
 export function correction(exercise) {
   const fields = exercise.groups.map(group => {
     const rows = group.fields ? group.fields.map(field => [field.label, expectedText(field), field.why]) :
-      group.rows.flatMap(row => row.cells.map(field => [row.label === field.label ? row.label : `${row.label} · ${field.label}`, expectedText(field), field.why]));
+      group.rows.flatMap(row => row.cells.filter(field => typeof field !== 'string')
+        .map(field => [row.label === field.label ? row.label : `${row.label} · ${field.label}`, expectedText(field), field.why]));
     return readOnlyTable(group.title, ['Réponse', 'Solution', 'Méthode'], rows);
   });
   const entries = (exercise.journals ?? []).map(entry => `<p>${clean(entry.reference)} · ${clean(entry.date.split('-').reverse().join('/'))}. ${clean(entry.why)}</p>
     ${readOnlyTable(entry.title, ['Compte', 'Libellé', 'Débit', 'Crédit'], journalSolution(entry))}`);
-  return `<h3>Correction détaillée</h3>${fields.join('')}${entries.join('')}`;
+  const rubric = exercise.rubric ? `<h4>Grille d’autoévaluation</h4><ul>${exercise.rubric.map(item => `<li>${clean(item)}</li>`).join('')}</ul>` : '';
+  return `<h3>Correction détaillée</h3>${fields.join('')}${entries.join('')}${rubric}`;
 }
 
 export function setFeedback(form, id, status, message = '') {
@@ -251,9 +254,11 @@ export function initAccounting(root) {
     container.innerHTML = `<div class="accounting-work">
       <div class="accounting-work-heading"><h2 id="accounting-title" tabindex="-1">${clean(family.title)}</h2>
       <p>${clean(levels[level])} · Variante ${seed} · Générateur v${version}</p></div>
-      <p>${clean(exercise.context)}</p>${tables.map(item => readOnlyTable(item.caption, item.headers, item.rows)).join('')}
+      <p>${clean(exercise.context)}</p>${tables.map(item => readOnlyTable(item.caption, item.headers, item.rows, version >= 3 && item.headers.length > 4)).join('')}
       <form id="accounting-answers" novalidate aria-label="Réponses">
         ${groups.map(groupMarkup).join('')}${journals.map((entry, index) => journalMarkup(entry, index, level)).join('')}
+        ${exercise.reflection ? `<label class="accounting-reflection">${clean(exercise.reflection)}
+          <textarea rows="5" maxlength="1200"></textarea></label>` : ''}
         <div class="accounting-actions">
           <button class="btn btn-surface btn-surface--accent" type="submit">Vérifier mes réponses</button>
           <button class="btn btn-surface" type="button" data-command="hint" aria-expanded="false" aria-controls="accounting-hint">Afficher un indice</button>
@@ -308,7 +313,8 @@ export function initAccounting(root) {
     const score = form.querySelector('#accounting-status');
     score.textContent = defects || propagated
       ? `${defects} réponse(s) ou écriture(s) à vérifier.${propagated ? ` ${propagated} écart(s) propagé(s) à partir d’autres cellules.` : ''} Les indications figurent sous les champs.`
-      : 'Toutes les réponses sont correctes.';
+      : exercise.reflection ? 'Les calculs sont corrects.' : 'Toutes les réponses sont correctes.';
+    if (exercise.reflection) score.textContent += ' Relis ta justification avec la grille d’autoévaluation de la correction.';
     score.focus();
   });
   container.addEventListener('click', event => {

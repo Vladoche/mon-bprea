@@ -82,8 +82,8 @@ rapports au plus proche, à la hausse en cas de demi-centime. La qualification
 des conventions et des comptes figure dans le
 [registre des sources](../developpement/SOURCES-COMPTABILITE-UC4.md).
 
-Les 15 familles UC4-A utilisent le générateur v1. Les 15 familles UC4-B
-utilisent le générateur v2. Les deux ensembles de variantes restent
+Les 15 familles UC4-A utilisent le générateur v1, les 15 familles UC4-B
+le générateur v2 et les 23 familles UC4-C le générateur v3. Les variantes restent
 reproductibles par famille, seed, niveau et version. Les exercices ciblés
 conservent leurs réponses pendant l’ouverture de la page. Le journal contrôle
 les comptes, les montants, l’équilibre, la date et la référence indépendamment
@@ -94,7 +94,9 @@ de l’ordre des lignes. Le libellé libre est contrôlé pour sa présence.
 Le parcours annuel est chargé à l’ouverture du mode dans
 [`comptabilite.html?mode=cas`](../../comptabilite.html?mode=cas).
 `generateAnnualCase(seed, niveau, type, version)` identifie une variante
-`UC4B-ANNUEL` v1 dans l’un des quatre types d’exploitation. Le niveau
+`UC4B-ANNUEL` v1 par défaut pour les appels historiques ou `UC4C-ANNUEL` v2
+pour les nouveaux cas créés dans l’interface. Les deux versions utilisent
+les quatre mêmes types d’exploitation. Le niveau
 ajoute des pièces, des tiers ouverts, un prêt, des échéances et des
 ajustements. Les justificatifs, les inventaires et la période sont des
 données fictives conservées avec le cas.
@@ -112,7 +114,7 @@ centimes non négatifs et le solde d’un compte part de ses mouvements
 effectifs. Les signes de variation des deux types de stock sont donnés dans
 les énoncés.
 
-Les sept étapes couvrent inventaire initial, bilan et écriture d’ouverture,
+Les sept premières étapes couvrent inventaire initial, bilan et écriture d’ouverture,
 journal courant, grand livre, inventaire de clôture, opérations diverses et
 balance. Le corrigé reste disponible à chaque étape. Le mode « Continuer
 avec mes données » utilise les valeurs et écritures saisies en amont et
@@ -123,6 +125,28 @@ l’étape et conserve les réponses saisies. Le grand livre et la balance
 gardent le journal comme source. Ils font apparaître les erreurs de report
 sans injecter les reports erronés dans les mouvements comptables.
 
+La version annuelle v2 poursuit avec compte de résultat, bilan de clôture,
+indicateurs puis diagnostic. `accounting-synthesis.js` classe les soldes
+signés et dérive les deux documents ainsi que les SIG et le bilan fonctionnel.
+Une balance partielle de gestion peut produire un résultat. Le bilan
+nécessite tous ses postes ou des annexes exhaustives. Le capital peut être
+calculé s’il constitue la seule inconnue. Une immobilisation connue
+uniquement en net conserve son brut et ses amortissements indéterminés.
+
+`accounting-analytic.js` rapproche des lignes de journal identifiées et
+les soldes du périmètre analytique. Les montants communs et les pièces
+hors périmètre sont identifiés, avec une affectation par atelier explicite
+dans les données. Le projet d’évolution recalcule son journal en ajoutant
+des ventes, achats et encaissements fictifs à la même situation de départ.
+L’argumentation du diagnostic reste en texte local. Le corrigé propose une
+grille d’autoévaluation et les seules réponses structurées sont vérifiées.
+
+Une erreur de résultat peut être correctement reportée au bilan et produire
+un écart d’équilibre. L’étape de synthèse indique cet écart. La projection
+financière requiert un bilan et des reclassements cohérents avec la base choisie.
+Un ratio dont le dénominateur est inconnu, nul ou négatif est « Non calculable ».
+Les exercices annoncent le centime et deux décimales pour les pourcentages.
+
 ### Brouillons de comptabilité
 
 `mon-bprea-accounting-drafts-v1` réutilise la transaction IndexedDB
@@ -132,6 +156,14 @@ date et révision. La reprise vérifie l’instantané avec son modèle versionn
 Une incompatibilité conserve la copie existante. Les révisions empêchent
 un onglet obsolète d’écraser ou de recréer un brouillon. Le statut
 d’enregistrement est confirmé après validation de la transaction.
+
+Le format de stockage et d’export JSON reste v1. Le couple
+`annual.family` et `annual.version` définit le modèle et les étapes admises.
+Une copie explicite d’un ancien cas arrivé à la balance crée un brouillon
+v2 distinct avec son instantané historique et ses sept étapes enregistrées.
+La copie propose les quatre étapes suivantes à partir des données disponibles,
+avec un diagnostic limité lorsque les annexes par atelier ou le projet chiffré
+manquent. Le cas v1 peut toujours se rouvrir jusqu’à sa synthèse historique.
 
 Un espace personnel suit l’environnement, l’origine du projet et l’UUID
 Auth reconnu. Le visiteur utilise une portée distincte liée à l’origine et

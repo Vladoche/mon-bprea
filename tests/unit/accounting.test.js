@@ -234,7 +234,7 @@ function verifyJournal(exercise, answers, check) {
 }
 
 describe('45 000 variantes de référence', () => {
-  it.each(families.filter(family => family.chapter < 4).flatMap(({ id }) => [0, 1, 2].map(level => [id, level])))('%s niveau %i · 1 000 graines', (id, level) => {
+  it.each(families.filter(family => family.chapter < 4 && !family.version).flatMap(({ id }) => [0, 1, 2].map(level => [id, level])))('%s niveau %i · 1 000 graines', (id, level) => {
     const distinct = new Set();
     const checkers = { B: verifyBalance, A: verifyDepreciation, J: verifyJournal };
     for (let seed = 0; seed < 1000; seed++) {

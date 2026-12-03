@@ -34,10 +34,10 @@ test('accès UC4, lecture différée, QCM et progression, entraînement ciblé e
   const requests = [];
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.goto(prefix + 'mes-cours.html');
-  await expect(page.locator('[data-learning-unit="uc4"]')).toContainText('35 cours disponibles');
+  await expect(page.locator('[data-learning-unit="uc4"]')).toContainText('59 cours disponibles');
   await page.locator('[data-learning-unit="uc4"]').press('Enter');
-  await expect(page.locator('.course-chapter')).toHaveCount(9);
-  await expect(page.locator('.lesson-row')).toHaveCount(35);
+  await expect(page.locator('.course-chapter')).toHaveCount(14);
+  await expect(page.locator('.lesson-row')).toHaveCount(59);
   await expect(page.locator('main').getByRole('link', { name: 'Entraînement comptable', exact: true })).toBeVisible();
   expect(requests.some(path => /content-uc4-reading|accounting-ui|accounting-exercises/.test(path))).toBe(false);
   await page.getByRole('link', { name: 'Construire et vérifier un bilan d’ouverture', exact: true }).click();
@@ -155,10 +155,10 @@ test('depuis S’exercer, journal au clavier avec ajout et retrait, puis série 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await capture(page.locator('[data-journal]'), 'uc4-journal-mobile.png', info);
   await page.goto(prefix + 'drill.html?unit=uc4&week=2026-W49');
-  await expect(page.locator('.drill-unit-selected')).toContainText('90 questions disponibles');
+  await expect(page.locator('.drill-unit-selected')).toContainText('150 questions disponibles');
   await page.locator('[data-drill-start]').click();
   await expect(page.locator('.drill-question')).toHaveCount(10);
   const ids = await page.locator('.drill-question form[data-question]').evaluateAll(forms => forms.map(form => form.dataset.question));
   expect(new Set(ids).size).toBe(10);
-  expect(ids.every(id => /^(uc4|uc4b)-drill-/.test(id))).toBe(true);
+  expect(ids.every(id => /^uc4[bc]?-drill-/.test(id))).toBe(true);
 });

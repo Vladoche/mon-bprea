@@ -4,6 +4,8 @@ import { assetSchedule, depreciationPosting, deriveBalance, deriveLedger, ledger
 import { evaluateFields, evaluateJournal, exerciseFields, readField } from './accounting-evaluation.js';
 import { amount, balanceGroup, choice, facts, group, journalTable, ledgerGroups, ledgerTable, options, piecesTable } from './accounting-practice.js';
 import { dateText } from './accounting-scenarios.js';
+import { stepIdsFor, synthesisSteps } from './accounting-catalog.js';
+import { synthesisStage } from './accounting-case-synthesis.js';
 
 export const caseSteps = [
   { id: 'initial', title: 'Inventaire initial', skills: 'Classement et valorisation',
@@ -21,6 +23,15 @@ export const caseSteps = [
   { id: 'balance', title: 'Balance de clôture', skills: 'Construction et contrôle de la balance',
     hint: 'Pour chaque compte, compare les deux mouvements et présente le solde d’un seul côté. Vérifie les deux égalités dans la ligne des totaux.' },
 ];
+
+const laterSteps = [
+  ['Compte de résultat', 'Classement des soldes et résultat', 'Retrouve les charges et produits dans la balance. Garde le signe de chaque variation.'],
+  ['Bilan de clôture', 'Actif net, passif et résultat', 'Vérifie que le résultat figure une seule fois dans les capitaux propres.'],
+  ['Indicateurs économiques et financiers', 'SIG, marges et structure financière', 'Compare les ressources et emplois stables. Retrouve la trésorerie nette par deux calculs.'],
+  ['Diagnostic et préconisations', 'Analyse et choix de gestion', 'Compare les effets sur la marge, les paiements et le travail avant de retenir une option.'],
+].map(([title, skills, hint], index) => ({ id: synthesisSteps[index], title, skills, hint }));
+const allSteps = new Map([...caseSteps, ...laterSteps].map(step => [step.id, step]));
+export const stepsForCase = annual => stepIdsFor(annual).map(id => allSteps.get(id));
 
 const sectionOptions = options(Object.entries(balanceSections).filter(([id]) => id !== 'equity'));
 const openingFields = [
@@ -204,10 +215,28 @@ const ledgerRows = (reference, learner, codes) => new Map(codes.map(code => {
   return [code, [...new Map(all.map(line => [line.entryId, line])).values()].sort((a, b) => a.date.localeCompare(b.date))];
 }));
 
+function learnerClosingJournal(annual, draft) {
+  const { current, closing } = closingInputs(annual, draft);
+  const plan = annualPlan(annual.solution);
+  return [...current, ...closing.map(entry => currentPosting(entry, draft.journals[entry.id], plan))];
+}
+
+function learnerSynthesisBook(annual, draft) {
+  const journal = learnerClosingJournal(annual, draft);
+  const rows = deriveBalance(deriveLedger(journal, annual.solution.ledger.map(row => row.account))).rows.map(row => {
+    const values = ['debitBalance', 'creditBalance'].map(key => required(amount(`balance-${row.account}-${key}`),
+      draft.fields, `Renseigne les deux soldes du compte ${row.account} dans ta balance.`));
+    if (values.every(Boolean)) throw new RangeError(`Le compte ${row.account} ne peut pas avoir deux soldes non nuls.`);
+    return { ...row, debitBalance: values[0], creditBalance: values[1] };
+  });
+  return { journal, balance: { rows } };
+}
+
 /** Rebuild the learner projection from their actual entries. A missing dependency never becomes a zero by default. */
 export function caseStage(annual, draft, index) {
   const { solution: book, scenario } = annual;
-  const step = caseSteps[index];
+  const step = stepsForCase(annual)[index];
+  if (!step) throw new RangeError('Étape de cas inconnue.');
   const own = draft.basis === 'own';
   const stage = { ...step, index, groups: [], journals: [], tables: [], context: '' };
   const bookCurrent = book.journal.filter(entry => entry.phase !== 'closing');
@@ -256,17 +285,17 @@ export function caseStage(annual, draft, index) {
         break;
       case 'balance': {
         let ledger = book.ledger;
-        if (own) {
-          const { current, closing } = closingInputs(annual, draft);
-          const plan = annualPlan(book);
-          ledger = deriveLedger([...current, ...closing.map(entry => currentPosting(entry, draft.journals[entry.id], plan))]);
-        }
+        if (own) ledger = deriveLedger(learnerClosingJournal(annual, draft));
         const codes = mergedCodes(book.ledger, ledger);
         const balance = own ? deriveBalance(ledger) : book.balance;
         reference = { groups: [balanceGroup(book.balance, codes)], journals: [] };
         working = { tables: [ledgerTable(ledger)], groups: [balanceGroup(balance, codes)],
           context: 'Le grand livre inclut les écritures de clôture. Pour chaque compte, saisis les mouvements puis le solde sur le côté correspondant.' };
         break;
+      }
+      default: {
+        const synthesis = synthesisStage(annual, draft, step.id, own ? learnerSynthesisBook(annual, draft) : null);
+        ({ working, reference } = synthesis);
       }
     }
   } catch (issue) {
@@ -298,6 +327,7 @@ export function checkCaseStage(stage, draft, annual) {
   const reference = stage.reference ?? stage;
   const checks = new Map(evaluateFields(reference, draft.fields).map(item => [item.id, item]));
   const fields = new Map(exerciseFields(reference).map(field => [field.id, field]));
+  const currentFields = new Map(exerciseFields(stage).map(field => [field.id, field]));
   const reports = ['ledger', 'balance'].includes(stage.id);
   const results = evaluateFields(stage, draft.fields).map(item => {
     if (item.status === 'empty' || item.status === 'invalid' || !own) {
@@ -307,8 +337,9 @@ export function checkCaseStage(stage, draft, annual) {
     if (['correct', 'propagated'].includes(item.status)) {
       if (authoritative?.status === 'correct') return authoritative;
       const field = fields.get(item.id);
-      const entered = readField(field, draft.fields[item.id]).value;
-      const delta = field.kind === 'money' ? ` Écart avec la référence ${money(entered - field.answer)}.` : '';
+      const current = currentFields.get(item.id);
+      const entered = readField(current, draft.fields[item.id]).value;
+      const delta = field?.kind === 'money' && current.kind === 'money' && !field.unit ? ` Écart avec la référence ${money(entered - field.answer)}.` : '';
       return { id: item.id, status: 'propagated', message: `Réponse cohérente avec tes données précédentes.${delta}` };
     }
     return reports ? { ...item, message: 'Vérifie le report et le calcul à partir du tableau fourni.' } :
@@ -340,7 +371,7 @@ export function checkCaseStage(stage, draft, annual) {
       if (totals.every(item => item.status === 'entered') && totals[0].value !== totals[1].value) warnings.push(message);
     }
   }
-  return { fields: results, journals, warnings,
+  return { fields: results, journals, warnings, reflection: Boolean(stage.reflection),
     errors: results.filter(item => !['correct', 'propagated'].includes(item.status)).length + journals.filter(item => !item.correct).length,
     propagated: results.filter(item => item.status === 'propagated').length + journals.filter(item => item.propagated).length + missingAdjustments.length,
     missingAdjustments,

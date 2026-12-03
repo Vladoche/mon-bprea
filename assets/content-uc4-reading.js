@@ -1,3 +1,5 @@
+import { synthesisReadings } from './content-uc4-c-reading.js';
+
 const table = (caption, headers, rows) => `<table><caption>${caption}</caption><thead><tr>${headers.map(title => `<th scope="col">${title}</th>`).join('')}</tr></thead>
   <tbody>${rows.map(([row, ...values]) => `<tr><th scope="row">${row}</th>${values.map(value => `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const steps = (...items) => `<ol>${items.map(item => `<li>${item}</li>`).join('')}</ol>`;
@@ -8,6 +10,7 @@ const body = (objective, notions, method, example, errors) => `<p><strong>Object
   <h2>Erreurs fréquentes</h2><p>${errors}</p>`;
 
 export const accountingReadings = {
+  ...synthesisReadings,
   'uc4-achats-ventes-credit': body(
     'Saisir une facture à terme et son règlement dans deux écritures datées.',
     '<p>La <strong>facture à crédit</strong> établit le prix et la somme due. Dans ce cours, le bien est livré et facturé le même jour. Le montant HT alimente la charge ou le produit, la TVA figure dans son compte et le montant TTC est porté au compte du tiers. L’avis bancaire documente ensuite le paiement ou l’encaissement.</p>',

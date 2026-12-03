@@ -256,7 +256,7 @@ function assertBook(input, book) {
 }
 
 describe('45 000 variantes UC4-B', () => {
-  const parameters = families.filter(item => item.chapter >= 4).flatMap(({ id }) => [0, 1, 2].map(level => [id, level]));
+  const parameters = families.filter(item => item.chapter >= 4 && !item.version).flatMap(({ id }) => [0, 1, 2].map(level => [id, level]));
   it.each(parameters)('%s niveau %i · 1 000 graines', (id, level) => {
     for (let seed = 0; seed < 1000; seed++) {
       try {

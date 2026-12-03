@@ -119,4 +119,192 @@ corrections du site ont été créées pour le lot.
   [PCG, compte 108](https://www.anc.gouv.fr/plan-comptable-general-0) ·
   [Règlement ANC 2020-04, art. 132-3](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020).
 
-U4-19 à U4-21 et U4-29 à U4-31 restent des références pour UC4-C.
+## Qualification du lot UC4-C
+
+Le cours original U4-01, § 1.9.2, § 1.9.2.1, § 1.9.2.2 et § 1.9.3
+établit les conventions de présentation et de signes. L’OCR individuel
+des PDF U4-11, U4-17 à U4-22, U4-27, U4-29 à U4-31 et U2-01 permet de
+retrouver leurs consignes. Les copies locales ont permis de voir les
+grilles de synthèse, la ventilation des dettes et l’annexe d’investissement,
+avec vérification des postes et des colonnes indépendamment des montants
+manuscrits. Pour U4-32 à U4-34, le détail des pages et les écarts
+signalés viennent de la relecture visuelle consignée dans l’addendum du
+mandat. Les résultats du lot sont recalculés à partir des hypothèses des
+exercices et des textes officiels.
+
+### Registre des leçons et des exercices
+
+Les leçons portent le préfixe public `uc4-`. « Corpus » désigne une activité
+dont la méthode ou la structure figure dans les consignes ou tableaux.
+« Complément » désigne une méthode explicitement définie pour le module,
+avec rapprochement normatif lorsque nécessaire. Tous les exemples sont fictifs.
+
+| Leçon | Support, page ou section | Méthode, présentation et hypothèses | Famille |
+| --- | --- | --- | --- |
+| `balance-resultat` | U4-01 § 1.9.2 ; U4-19, p. 1 et annexe ; U4-20/21, p. 1 | Corpus. Classes 6 et 7, colonnes signées SD − SF et SF − SD, sous-totaux A à Q avec comptes actuels. | CR01, CR02 |
+| `resultat-exercice` | U4-01 § 1.9.2 ; U4-31, p. 1 | Corpus. Produits moins charges, signe et contrôle d’un brouillon d’annexe. | CR03 |
+| `bilan-synthese` | U4-01 § 1.9.3 ; U4-11, tableau ; U4-17/19/30, p. 1 et annexes | Corpus. Brut, cumul et net, résultat et capital, reconstitution si les annexes couvrent tous les postes. | BC01, BC03 |
+| `bilans-comparaison` | U4-18, p. 1 ; U4-29, p. 1 et bilans | Corpus. Écarts entre deux dates, reprise N+1 avec affectation intégrale si l’énoncé la demande. | BC02 |
+| `production-exercice` | U4-01 § 1.9.2.2 ; U4-19, tableau des produits ; U4-31, annexe | Corpus et complément. Production vendue, stockée, immobilisée et autoconsommée. Marge commerciale séparée. | SIG01 |
+| `valeur-ajoutee` | U4-19/29, p. 1 et SIG | Corpus. Marge commerciale + production − consommations de tiers hors coût déjà déduit des marchandises. | SIG01 |
+| `excedent-brut` | U4-19/29/30, p. 1 et SIG | Corpus. VA + aides de fonctionnement − taxes − personnel. Quote-part d’aide à l’investissement après l’EBE. | SIG02 |
+| `sig-resultat-caf` | U4-19/30, p. 1 et annexes | Corpus et complément. Résultat courant et résultat net, CAF additive sur le périmètre des comptes documentés. CAF/CREN reste à qualifier. | SIG03 |
+| `charges-ateliers` | U4-19/29/30, p. 1 et récapitulatifs | Corpus. Tableau de structure par fonction. Ventilation directe par pièce ou maintien en commun. | M04 |
+| `marge-brute` | U4-20/21/30, p. 1 | Corpus et complément. Produit d’activité incluant stocks, autoconsommation au coût et aides attribuables dans les cas. | M01, M04 |
+| `ateliers-comparaison` | U4-29, p. 1 et annexes | Corpus. Marges globales, au m², à l’hectare et par lot selon le volume. Contrainte de travail explicite. | M02 |
+| `cout-seuil` | U4-29, analyse demandée p. 1 | Complément. Coût par lot et seuil sur prix et coût variable unitaire constants. | M03 |
+| `bilan-fonctionnel` | U4-17/18/29/30, p. 1 et bilans | Complément. Reclassement aux valeurs brutes, amortissements dans les ressources stables. | FIN01, FIN02 |
+| `fonds-roulement` | U4-17/18/29/30, p. 1 | Corpus et complément. Ressources stables moins emplois stables. | FIN01 |
+| `besoin-roulement` | U4-17/18/29/30, p. 1 | Corpus et complément. Stocks et tiers, distinction exploitation et hors exploitation. | FIN02 |
+| `tresorerie-nette` | U4-17/29/30, p. 1 | Corpus. FR − BFR et disponibilités − trésorerie passive. | FIN02 |
+| `ratios-financiers` | U4-29/30, p. 1 | Complément. Ratios définis dans l’énoncé et dénominateurs pertinents. Pas de seuil universel. | FIN03, FIN04 |
+| `endettement-remboursement` | U4-22, p. 1 et échéancier ; U4-30, p. 1 | Corpus et complément. Séparer principal, intérêts, encours et dettes sous douze mois. | FIN03 |
+| `comparaison-scenarios` | U2-01, critères C4.1 et projet d’évolution | Corpus. Comparaison avec volumes, coûts, délais et travail explicites. | D01 |
+| `diagnostic-gestion` | U2-01, C4.1 ; U4-29/30, p. 1 | Corpus. Constats chiffrés, limites et décision conditionnelle, grille d’autoévaluation. | D01, FIN04 |
+| `degressif-conditions` | U4-32 et U4-33, page unique selon l’addendum | Corpus signalé et qualification normative. Éligibilité posée, taux exact, prorata mensuel d’achat. | A06 |
+| `degressif-tableau` | U4-33 et U4-34, page unique selon l’addendum | Corpus signalé et qualification normative. Deux plans pour le même bien, bascule et reliquat. | A07 |
+| `degressif-minimum` | U4-34, graphique de modulation selon l’addendum | Corpus signalé et qualification normative. Minimum cumulé, annuité minimale et plafond pour une clôture donnée. | A08 |
+| `regime-fiscal-ba` | U4-30, p. 1 ; U2-01, C4.2 | Complément. Année 2026, statut, recettes des trois exercices précédents et absence d’option. | FIN04 |
+| `capital-interets` et prolongement ciblé | U4-22, p. 1–2, tableaux d’échéances et d’amortissement | Corpus. Annuité constante fournie comme dans le support ou calculée. Variante à principal constant annoncée. Reprise, prêt direct, facturation, frais et écritures au PCG actuel. | I05 |
+| `ecriture-liquidation` et prolongement ciblé | U4-27, consigne § 3.6 après le bilan | Corpus et complément. Tableau pédagogique de régularisation par taux, avec crédit antérieur et acomptes. | T03 |
+
+### Règles et conventions UC4-C
+
+- **Compte de résultat.** G = A + B + C + D + E + F et O = J + K + L + M + N.
+  Charges G + H + I, produits O + P + Q. Le résultat conserve les soldes
+  créditeurs en diminution des charges et les soldes débiteurs en diminution
+  des produits. Dans cette grille, L regroupe la gestion courante, M les
+  reprises d’exploitation et N les cessions ordinaires et quotes-parts
+  d’aides à l’investissement. Une cession ordinaire de matériel relève des
+  comptes 657 et 757 dans les cas. Le résultat exceptionnel se limite aux
+  opérations classées comme telles selon le PCG. Les anciennes présentations
+  en 675/775 et les transferts de charges ne constituent pas le cadre
+  de ces variantes. [PCG consolidé au 1er janvier 2026](https://www.anc.gouv.fr/plan-comptable-general-0) ·
+  [Plan de comptes officiel](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/Plan-de-comptes-2026.pdf).
+- **Bilan.** Le résultat se déduit des comptes 6/7 avant transfert et figure
+  une fois au passif. Un 108 encore ouvert contribue avec son signe.
+  Dans le cas annuel, le virement au 101 est déjà dans le journal.
+  Les en-cours végétaux du cas suivent 331 et 7133, les produits finis
+  35513 et 71355, les parts sociales 261. La reprise N+1 suppose une
+  affectation intégrale au capital lorsque l’énoncé la prévoit.
+  [Comptes annuels des exploitations agricoles, ANC 2020-04](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020) ·
+  [Recueil ANC 2026, art. 618-13 et 618-14](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/Recueils/PCG_janvier2026/Recueil-PCG-Janvier-2026.pdf#page=242).
+- **Aides, prélèvements et cessions.** La subvention d’exploitation du cas
+  relève de 741 et entre dans l’EBE. Une subvention d’investissement
+  inscrite en capitaux propres suit 131/139, avec quote-part 747. Le
+  prélèvement familial au coût est comptabilisé en 73 et 108 dans un cas
+  où l’incidence de TVA est donnée comme nulle. L’indemnité générale
+  retenue suit 7587 et reste hors produit des ateliers. La CAF réintègre
+  dotations et valeur comptable des immobilisations corporelles cédées
+  puis retire reprises, prix de cession et quote-part de subvention.
+  [PCG consolidé](https://www.anc.gouv.fr/plan-comptable-general-0) ·
+  [Règlement agricole ANC 2020-04, art. 132-3](https://www.anc.gouv.fr/reglement-ndeg-2020-04-du-03-juillet-2020).
+- **Analytique.** Les lignes sont affectées à un atelier par pièce et
+  compte, ou restent communes. Les variations d’approvisionnement du
+  scénario concernent l’atelier principal et les salaires saisonniers
+  documentés concernent la récolte de l’autre atelier. Les périmètres
+  d’activité, de structure et d’exclusion sont indiqués. Le solde après
+  structure peut différer du résultat comptable. La définition exacte du
+  produit d’activité employée au centre dans tous les cas reste à confirmer.
+- **Financement.** Le modèle fonctionnel utilise les immobilisations
+  brutes. TVA courante et liquidée en BFRE, TVA d’achat d’immobilisations
+  encore isolée et fournisseurs d’immobilisations en BFRHE. Découvert
+  en trésorerie passive. Le classement des dettes par échéance reprend
+  le principal sous douze mois à partir d’une annexe. L’autonomie
+  rapporte les capitaux propres aux ressources stables. L’endettement
+  global rapporte les dettes au passif. Les deux rentabilités utilisent
+  respectivement le résultat d’exploitation et l’actif économique net,
+  puis le résultat net et les capitaux propres. Les ratios sont arrondis
+  à deux décimales si leur dénominateur est positif et connu.
+- **Dégressif.** Le matériel fictif est neuf, éligible et utilisé dans
+  une exploitation agricole au réel. Valeur résiduelle finale nulle dans
+  les variantes. Coefficients 1,25, 1,75 et 2,25, avec la borne pédagogique
+  de quinze ans. Taux non arrondi et prorata mois d’achat inclus. Sur les
+  exercices suivants, comparaison du taux au quotient du reliquat par
+  les exercices restants. À égalité le cas garde la méthode dégressive.
+  En six ans, le taux exact est de 29,166666… %, au lieu des 29,15 % de
+  U4-33. Avec un prix de 20 000 €, une annuité de 7 000 € et un taux de
+  35 %, la deuxième annuité est de 4 550 € et non 4 450 € comme dans
+  l’exemple signalé de U4-34. Le linéaire comptable comparatif applique
+  le 30/360 inclusif du module dès la mise en service. Les cas de
+  minimum fiscal font coïncider achat et mise en service au 1er janvier,
+  avec exercices pleins et même durée. Le différé régulier dépend ensuite
+  de la situation de l’exercice et de l’historique. Il n’est pas calculé
+  dans le module. [CGI art. 39 A](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037987291) ·
+  [CGI art. 39 B](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006302320) ·
+  [Ann. II, art. 23](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006293690) ·
+  [BA, dégressif agricole](https://bofip.impots.gouv.fr/bofip/10527-PGP.html) ·
+  [BOI-BIC-AMT-20-20-30](https://bofip.impots.gouv.fr/bofip/4699-PGP.html) ·
+  [BOI-BIC-AMT-10-50-30](https://bofip.impots.gouv.fr/bofip/4711-PGP.html) ·
+  [BOI-BIC-AMT-10-50-40](https://bofip.impots.gouv.fr/bofip/4693-PGP.html).
+- **TVA et fiscalité.** L’exercice T03 assemble des bases et taxes par
+  taux, TVA sur immobilisations et exploitation, crédit et acomptes.
+  Il s’agit d’un tableau d’entraînement. Le régime BA de FIN04 est un
+  dossier fictif séparé, daté de 2026, avec comparaison des recettes
+  N−3 à N−1 aux bornes 129 200 € et 421 000 €. Les années ou statuts
+  hors hypothèses et les dossiers incomplets donnent un état non déterminé.
+  [Formulaire DGFiP de référence](https://www.impots.gouv.fr/formulaire/3517-agr-sd/tva-regime-simplifie-de-lagriculture) ·
+  [BOFiP, régime BA](https://bofip.impots.gouv.fr/bofip/1848-PGP.html) ·
+  [Barème BA 2026 à 2028](https://bofip.impots.gouv.fr/bofip/14069-PGP.html).
+
+### Matrice de couverture
+
+`synthèse` et `variantes` renvoient à
+[accounting-synthesis.test.js](../../tests/unit/accounting-synthesis.test.js)
+et [accounting-synthesis-variants.test.js](../../tests/unit/accounting-synthesis-variants.test.js).
+Le contrat pédagogique et les références sont vérifiés par
+[accounting-content.test.js](../../tests/integration/accounting-content.test.js).
+La recette navigateur du cas et des familles complémentaires se trouve dans
+[uc4-accounting-annual.spec.js](../../tests/e2e/uc4-accounting-annual.spec.js).
+
+| Compétence | État | Exercices et preuve |
+| --- | --- | --- |
+| Balance complète ou limitée à la gestion, charges et produits signés, résultat | COUVERT ET TESTÉ | U4-01, U4-11, U4-19 à U4-21, U4-31. CR01–CR03, synthèse et variantes. |
+| Présentation du bilan, annexes, net seul, capital inconnu, 108 présent ou viré, contrôle et reprise N+1 | COUVERT ET TESTÉ | U4-01, U4-17/18/19/29/30. BC01–BC03, synthèse et variantes. |
+| Variations des stocks achetés et produits, végétaux en terre, parts sociales, prélèvements en nature | COUVERT AVEC CONVENTION EXPLICITE | U4-17–U4-21, U4-27, U4-31. Cas annuel, CR02, BC01, variantes. |
+| Marges commerciales, production, VA, EBE, résultats et CAF | COUVERT AVEC CONVENTION EXPLICITE | U4-19/29/30. SIG01–SIG03, synthèse et variantes. |
+| Produit d’activité, paie affectée, charges communes, contrôle des marges et ratios d’atelier | COUVERT AVEC CONVENTION EXPLICITE | U4-19–U4-21, U4-29/30. M01, M02, M04, fixture indépendante et variantes. |
+| Coûts et seuil de rentabilité simple | COUVERT AVEC CONVENTION EXPLICITE | M03, complément de l’analyse U4-29, seuil sans contribution testé. |
+| FR, BFRE, BFRHE et TN, deux calculs et reclassements | COUVERT AVEC CONVENTION EXPLICITE | U4-17/18/29/30. FIN01, FIN02, FIN04, synthèse et variantes. |
+| Endettement global, LMT, CT et annuités, ratios courants | COUVERT AVEC CONVENTION EXPLICITE | U4-22, U4-30. FIN03, FIN04, contrôles des échéances et dénominateurs. |
+| Reprise, achat, TVA, financement, remboursement et écritures | COUVERT ET TESTÉ | U4-22. I05, échéancier indépendant, variantes et parcours Chromium. |
+| Régularisation annuelle de TVA | COUVERT AVEC CONVENTION EXPLICITE | U4-27 § 3.6. T03, calcul indépendant par facture, crédit et acomptes. |
+| Prorata dégressif, taux, bascule, comparaison linéaire et minimum cumulé | COUVERT AVEC CONVENTION EXPLICITE | U4-32–U4-34 selon l’addendum, textes fiscaux. A06–A08, fixtures et variantes. |
+| Statut fiscal de plein droit du cas individuel établi | COUVERT AVEC CONVENTION EXPLICITE | U4-30, barème 2026. FIN04, seuils et pièces manquantes testés. |
+| Diagnostic C4.1, projet chiffré, effets sur les résultats, la trésorerie et le travail | COUVERT ET TESTÉ | U2-01, U4-29/30. D01, cas annuel v2, différences calculées et autoévaluation. |
+| Comparaison N−1/N et colonnes de rappel | COUVERT AVEC CONVENTION EXPLICITE | CR02 présente un historique de gestion N−1 apporté par un exercice fictif distinct. BC02 rapproche le bilan d’ouverture repris de N−1 du bilan N. Les anciens cas continuent avec leurs données historiques. |
+| Rattrapage des amortissements régulièrement différés et autres dimensions C2/C4 | PARTIELLEMENT COUVERT | A08 contrôle la clôture étudiée. L’organisation du travail et les choix juridiques de l’épreuve restent hors de ce lot. |
+| CREN, CAF/CREN, ratio de solvabilité bancaire et revenu disponible selon le centre | NON QUALIFIÉ FAUTE DE SOURCE | U4-30, p. 1, identifie ces demandes. FIN04 indique les conventions à demander avant correction ou interprétation. |
+
+### Recette locale du 3 décembre 2026
+
+La suite Vitest a réussi avec 927 tests et un test ignoré. Le lot UC4-C
+ajoute 69 000 variantes ciblées, soit mille par famille et niveau, et
+3 000 nouveaux cas, soit mille par niveau en alternant les quatre
+exploitations. La qualification vérifie les signes, la chaîne comptable
+jusqu’à la clôture, la cohérence du projet, les onze étapes et la
+reproductibilité à paramètres identiques. Les fixtures indépendantes
+couvrent notamment le résultat, le bilan, les marges, le dégressif, la
+modulation et l’échéancier.
+
+Les 30 parcours Chromium comptables ont réussi sur l’artefact Pages local.
+Ils couvrent notamment les cours et QCM, le Drill, les documents et
+exercices ciblés, les onze étapes, la reprise des deux versions, les
+conflits, le quota, les espaces de comptes fictifs, le clavier et le
+mode sombre personnalisé sur mobile. Safari et le lecteur d’écran natif
+restent à vérifier. Le contrôle automatisé de la notice V1.6 a réussi.
+
+Sur Node.js 24 et mille essais mixtes, le temps médian de génération
+d’un cas est passé de 0,101 ms en v1 à 0,175 ms en v2. Le 95e centile
+vaut respectivement 0,224 ms et 0,367 ms. La synthèse depuis la balance
+vaut 0,014 ms en médiane et 0,029 ms au 95e centile. La projection de
+l’étape des indicateurs vaut 0,099 ms et 0,183 ms. Le module du cas passe
+d’environ 26 à 29 kB en source locale et la banque Drill de 94 à 149 kB,
+hors compression et selon les fins de ligne du checkout.
+
+Dans Chromium de bureau, sur sept répétitions par opération et une
+variante approfondie, la médiane action et rendu de la balance vaut
+26,2 ms en v1 et 30,0 ms en v2. La saisie d’un solde jusqu’au statut
+d’enregistrement vaut 35,3 ms et 43,4 ms respectivement. Pour le compte
+de résultat v2, les deux mesures sont 15,4 ms et 32,5 ms. Ces mesures
+de laboratoire incluent le coût du navigateur et de l’automatisation.

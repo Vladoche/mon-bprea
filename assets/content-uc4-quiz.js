@@ -1,6 +1,9 @@
+import { synthesisQuizzes } from './content-uc4-c-quiz.js';
+
 const questions = items => items.map(([q, options, answer, why]) => ({ q, options, answer, why }));
 
 export const accountingQuizzes = {
+  ...synthesisQuizzes,
   'uc4-achats-ventes-credit': questions([
     ['Une facture d’intrants livrés à terme indique 320 € HT et 64 € de TVA déductible. Quel compte est crédité à la facturation ?', ['512 pour 384 €', '401 pour 384 €', '401 pour 320 €'], 1, 'Une facture à crédit ouvre une dette TTC. La banque interviendra au paiement.'],
     ['Quel événement justifie l’entrée en banque pour une vente facturée à terme ?', ['La livraison', 'La date d’échéance imprimée', 'L’encaissement confirmé'], 2, 'Le justificatif bancaire établit le mouvement de banque et sa date.'],

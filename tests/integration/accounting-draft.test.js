@@ -1,6 +1,6 @@
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { expect, it, vi } from 'vitest';
-import { ACCOUNTING_DRAFTS_DB, accountingScope, createDraftStore, draftArchive, draftLimit, newDraft, readDraftArchive } from '../../assets/accounting-draft-store.js';
+import { ACCOUNTING_DRAFTS_DB, accountingScope, createDraftStore, draftArchive, draftLimit, extendDraft, newDraft, readDraftArchive } from '../../assets/accounting-draft-store.js';
 import { createScopedRepository } from '../../assets/personal-idb.js';
 import { generateAnnualCase } from '../../assets/accounting-scenarios.js';
 
@@ -62,6 +62,31 @@ it('isole compte, environnement, projet, visiteur, déconnexion et identité hor
   expect(Object.keys((await store(visitor).read()).drafts)).toEqual([visitorDraft.id]);
   await first.clear({ [draft.id]: 1 });
   expect(Object.keys((await store(visitor).read()).drafts)).toEqual([visitorDraft.id]);
+});
+
+it('conserve les instantanés v1, les copies prolongées et le nouveau cas dans le même espace', async () => {
+  const { first, store, draft } = fixtures();
+  Object.assign(draft, { step: 6, reached: 6 });
+  draft.fields['balance-512-debitBalance'] = '5210,16';
+  await first.save(draft, null);
+  const original = (await first.read()).drafts[draft.id];
+  const copy = extendDraft(original);
+  const current = newDraft(generateAnnualCase(580, 2, 'arboriculture', 2));
+  Object.assign(current, { step: 10, reached: 10 });
+  current.fields['diagnostic-argument'] = 'Comparer le paiement client et les remboursements. '.repeat(5);
+  await first.save(copy, null);
+  await first.save(current, null);
+  await first.close();
+  const stored = (await store(scopeA).read()).drafts;
+  expect(stored[draft.id]).toEqual(original);
+  expect(stored[copy.id].annual.solution).toEqual(original.annual.solution);
+  expect(stored[copy.id]).toMatchObject({ step: 7, reached: 7, fields: original.fields });
+  expect(stored[current.id]).toMatchObject({ step: 10, reached: 10, fields: current.fields });
+  const archive = draftArchive(stored[current.id], scopeA);
+  expect(archive.version).toBe(1);
+  expect(readDraftArchive(JSON.parse(JSON.stringify(archive)), scopeA).annual.version).toBe(2);
+  expect(() => readDraftArchive({ ...archive, draft: { ...stored[current.id], annual: { ...current.annual, version: 3 } } }, scopeA))
+    .toThrow(/version inconnue/);
 });
 
 it('sérialise deux onglets et refuse une révision devenue obsolète, y compris après suppression', async () => {

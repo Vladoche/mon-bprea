@@ -1,12 +1,11 @@
 import { createScopedRepository } from './personal-idb.js';
 import { personalScope, uuidPattern } from './drill-personal-store.js';
-import { annualFamily, annualVersion } from './accounting-catalog.js';
+import { annualFamily, annualVersion, currentAnnualFamily, currentAnnualVersion, stepIdsFor } from './accounting-catalog.js';
 
 export const ACCOUNTING_DRAFTS_DB = 'mon-bprea-accounting-drafts-v1';
 export const draftLimit = 8;
 const draftVersion = 1;
 const types = ['maraichage', 'petits-fruits', 'arboriculture', 'vegetal-diversifie'];
-const steps = ['initial', 'opening', 'journal', 'ledger', 'inventory', 'adjustments', 'balance'];
 const keyPattern = /^[a-z][a-zA-Z0-9-]{0,80}$/;
 const isObject = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const text = (value, limit) => typeof value === 'string' && value.length <= limit;
@@ -51,19 +50,24 @@ function validAnswer(answer) {
 }
 
 function validSnapshot(data) {
-  if (!isObject(data) || data.family !== annualFamily || data.version !== annualVersion || !types.includes(data.type) ||
+  if (!isObject(data) || !((data.family === annualFamily && data.version === annualVersion) ||
+      (data.family === currentAnnualFamily && data.version === currentAnnualVersion)) || !types.includes(data.type) ||
       ![0, 1, 2].includes(data.level) || !Number.isInteger(data.seed) || data.seed < 0 || data.seed > 0xffffffff) return false;
   const { scenario, solution } = data;
+  const synthesis = data.version === currentAnnualVersion;
+  if (data.extension !== undefined && (!synthesis || data.extension !== annualFamily)) return false;
+  if (synthesis && data.extension !== annualFamily && (!isObject(scenario?.analytic) || !isObject(scenario?.project))) return false;
+  if ((!synthesis || data.extension === annualFamily) && (scenario?.analytic || scenario?.project)) return false;
   if (!boundedPeriod(scenario?.period) || !boundedPeriod(solution?.period) || !short(scenario.farm?.name) ||
       !items(scenario.hypotheses, 10, value => text(value, 500))) return false;
-  return items(scenario.operations, 24, item => id(item?.id) && short(item.label) && text(item.reference, 24) && date(item.date)) &&
+  return items(scenario.operations, synthesis ? 32 : 24, item => id(item?.id) && short(item.label) && text(item.reference, 24) && date(item.date)) &&
     items(scenario.opening, 12, item => id(item?.id) && code(item.account)) &&
-    items(scenario.stocks, 4, item => id(item?.id) && ['supplies', 'products'].includes(item.kind)) &&
+    items(scenario.stocks, 4, item => id(item?.id) && (['supplies', 'products'].includes(item.kind) || synthesis && item.kind === 'growing')) &&
     items(scenario.existingAssets, 8, item => id(item?.id) && code(item.account)) &&
     items(solution.inventory, 24, item => id(item?.id) && code(item.account) && cents(item.amount)) &&
     items(solution.stocks, 4, item => id(item?.id) && cents(item.initial) && cents(item.final)) &&
     items(solution.assets, 8, item => id(item?.id) && code(item.account) && cents(item.gross)) &&
-    items(solution.journal, 40, entry => id(entry?.id) && date(entry.date) && text(entry.reference, 24) &&
+    items(solution.journal, synthesis ? 48 : 40, entry => id(entry?.id) && date(entry.date) && text(entry.reference, 24) &&
       items(entry.lines, 20, line => code(line?.account) && cents(line.debit) && cents(line.credit))) &&
     Array.isArray(solution.interim) && Array.isArray(solution.ledger) && Array.isArray(solution.balance?.rows) &&
     isObject(solution.plan) && isObject(solution.opening) && isObject(solution.tax);
@@ -71,11 +75,13 @@ function validSnapshot(data) {
 
 function validateDraft(draft, key = draft?.id) {
   if (!shape(draft, ['id', 'revision', 'modifiedAt', 'annual', 'step', 'reached', 'basis', 'status', 'fields', 'journals', 'checked']) ||
-      draft.id !== key || !uuidPattern.test(key) || !revisions(draft.revision) || !stamp(draft.modifiedAt) || !validSnapshot(draft.annual) ||
-      !steps.includes(steps[draft.step]) || !steps.includes(steps[draft.reached]) ||
+      draft.id !== key || !uuidPattern.test(key) || !revisions(draft.revision) || !stamp(draft.modifiedAt) || !validSnapshot(draft.annual)) throw documentError();
+  const steps = stepIdsFor(draft.annual);
+  if (!steps[draft.step] || !steps[draft.reached] ||
       !Number.isInteger(draft.step) || !Number.isInteger(draft.reached) || draft.reached < draft.step ||
       !['own', 'corrected'].includes(draft.basis) || !['active', 'abandoned', 'finished'].includes(draft.status) ||
-      !record(draft.fields, 2000, input => validPart(input, 24)) || !record(draft.journals, 40, validAnswer) ||
+      !record(draft.fields, 2000, (input, field) => validPart(input, draft.annual.version === currentAnnualVersion && field === 'diagnostic-argument' ? 1200 : 24)) ||
+      !record(draft.journals, draft.annual.version === currentAnnualVersion ? 48 : 40, validAnswer) ||
       !record(draft.checked, steps.length, (value, step) => steps.includes(step) && value === true)) throw documentError();
   return draft;
 }
@@ -100,6 +106,14 @@ export function accountingScope(state, configuration, { origin, path }) {
 export function newDraft(annual, id = crypto.randomUUID()) {
   return { id, revision: 1, modifiedAt: new Date().toISOString(), annual, step: 0, reached: 0, basis: 'own', status: 'active',
     fields: {}, journals: {}, checked: {} };
+}
+
+export function extendDraft(original, id = crypto.randomUUID()) {
+  validateDraft(original);
+  if (original.annual.version !== annualVersion || original.reached !== 6) throw documentError();
+  const draft = structuredClone(original);
+  return validateDraft({ ...draft, id, revision: 1, modifiedAt: new Date().toISOString(), status: 'active', step: 7, reached: 7,
+    annual: { ...draft.annual, family: currentAnnualFamily, version: currentAnnualVersion, extension: annualFamily } });
 }
 
 export function draftArchive(draft, scope) {
