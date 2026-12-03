@@ -140,6 +140,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ui-performance-lab-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
           path: |
             .tmp/ui-2027-foundations/performance*.json
             .tmp/ui-2027-foundations/quiz-review/
@@ -161,6 +162,7 @@ jobs:
           path: .tmp/ui-2027-foundations/harmonisation/
           retention-days: 14
           if-no-files-found: ignore
+          include-hidden-files: true
 
   docker-recipe:
     name: docker-recipe
@@ -189,6 +191,10 @@ jobs:
         run: |
           npm run recipe:docker -- frontend -- tests/unit/retention-plan.test.js
           npm run recipe:docker -- navigateur -- tests/e2e/contact.spec.js
+          warm_tree="$RUNNER_TEMP/mon-bprea-recipe-worktree"
+          git worktree add --detach "$warm_tree" HEAD
+          (cd "$warm_tree" && npm run recipe:docker -- frontend -- tests/unit/retention-plan.test.js)
+          git worktree remove --force -- "$warm_tree"
           if npm run recipe:docker -- frontend -- tests/unit/absent-docker-recipe.test.js; then
             echo 'Le filtre vide aurait dû échouer.' >&2
             exit 1
@@ -214,6 +220,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: docker-recipe-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
           path: |
             .tmp/docker-recipe-*/summary.json
             .tmp/docker-recipe-*/build-*.log

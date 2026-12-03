@@ -19,7 +19,7 @@ export async function runAuthRecipe({ src, stage, output, report, command, launc
   const config = join(stack, 'supabase', 'config.toml');
   const content = await readFile(config, 'utf8');
   if (!content.includes(originalId)) throw new Error('Configuration dédiée Supabase introuvable.');
-  const project = `bprea-recipe-${randomUUID().replaceAll('-', '').slice(0, 16)}`;
+  const project = `mon-bprea-recette-${randomUUID().replaceAll('-', '').slice(0, 16)}`;
   await writeFile(config, content.replace(originalId, `project_id = "${project}"`));
   report.environment.supabase = { cli: version, project, driver: 'Node natif, services Docker dédiés' };
   const cli = [npm, 'exec', '--yes', `--package=supabase@${version}`, '--', 'supabase'];
@@ -34,7 +34,8 @@ export async function runAuthRecipe({ src, stage, output, report, command, launc
     let local;
     try { local = getLocalSupabaseStatus(JSON.parse(raw)); }
     catch { throw new Error('Statut Supabase local invalide.'); }
-    const env = { ...baseEnv, ...local, CI: '1', PYTHON: process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
+    const env = { ...baseEnv, ...local, SUPABASE_TEST_DOCKER_PROJECT: project,
+      CI: '1', PYTHON: process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
       BPREA_RECIPE_REPORTS: output };
     await supabase('pgTAP', ['test', 'db'], { logfile: 'auth-pgtap.log' });
     await node('Configuration locale de la clôture', ['scripts/prepare-closure-local.mjs'], { env });
@@ -46,7 +47,7 @@ export async function runAuthRecipe({ src, stage, output, report, command, launc
     failure = error;
   } finally {
     if (functions) {
-      stop(functions.child, true);
+      stop(functions.child);
       await functions.result;
     }
     try { await supabase('Arrêt Supabase dédié', ['stop', '--project-id', project, '--no-backup'], { cleanup: true, sensitive: true }); }

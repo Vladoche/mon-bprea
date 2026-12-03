@@ -54,7 +54,16 @@ async function counts(file, kind) {
   if (!result) return { passed: null, failed: null, skipped: null };
   if (kind === 'vitest') return { passed: result.numPassedTests, failed: result.numFailedTests,
     skipped: result.numPendingTests + (result.numTodoTests ?? 0) };
-  return { passed: result.stats.expected, failed: result.stats.unexpected + result.stats.flaky, skipped: result.stats.skipped };
+  const failureLocations = [];
+  function collect(suite) {
+    for (const spec of suite.specs ?? []) {
+      if (!spec.ok) failureLocations.push(`${spec.file}:${spec.line}`);
+    }
+    for (const child of suite.suites ?? []) collect(child);
+  }
+  for (const suite of result.suites) collect(suite);
+  return { passed: result.stats.expected, failed: result.stats.unexpected + result.stats.flaky,
+    skipped: result.stats.skipped, failureLocations };
 }
 
 async function main(args) {
@@ -76,14 +85,14 @@ async function main(args) {
   const stage = await mkdtemp(join(tmpdir(), 'bprea-recipe-'));
   const src = join(stage, 'src');
   const reports = [];
-  const running = new Set();
+  const running = new Map();
   let interrupted;
   let failure;
 
   function launch(program, parameters, { cwd = src, env = process.env, logfile, raw = false, detached = false } = {}) {
     const child = spawn(program, parameters, { cwd, env, windowsHide: true,
       detached: detached && process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
-    running.add(child);
+    running.set(child, detached);
     const stdout = [];
     const stderr = [];
     const log = logfile && createWriteStream(join(output, logfile), { mode: 0o600 });
@@ -104,18 +113,18 @@ async function main(args) {
     return { child, result };
   }
 
-  function stop(child, group = false) {
+  function stop(child) {
     if (!child.pid || !running.has(child)) return;
     try {
       if (process.platform === 'win32') execFileSync('taskkill.exe', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' });
-      else if (group) process.kill(-child.pid, 'SIGTERM');
+      else if (running.get(child)) process.kill(-child.pid, 'SIGTERM');
       else child.kill();
     } catch { child.kill(); }
   }
 
   const onSignal = signal => {
     interrupted = signal;
-    for (const child of running) stop(child);
+    for (const child of running.keys()) stop(child);
   };
   process.on('SIGINT', onSignal);
   process.on('SIGTERM', onSignal);
