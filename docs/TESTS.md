@@ -23,6 +23,45 @@ npm run test:e2e
 
 ## Choisir le bon niveau
 
+Partir du changement et des preuves disponibles. Pour un calcul, une fixture
+ou un contrat local, lancer les tests natifs ciblés. Pour un contenu de cours,
+contrôler les sources pédagogiques, les exercices et les liens affectés. Pour
+une interface ou une persistance, qualifier les parcours, la reprise et les
+conditions d'affichage concernées. Pour Auth/RLS ou une migration, utiliser
+les essais réels et le runbook applicable. Réserver la qualification complète
+aux changements dont les risques la justifient.
+
+### Recette locale Docker
+
+| Besoin | Commande |
+| --- | --- |
+| Vitest ciblé | `npm run recipe:docker -- frontend -- tests/unit/retention-plan.test.js` |
+| Chromium ciblé | `npm run recipe:docker -- navigateur -- tests/e2e/contact.spec.js` |
+| Auth, RLS, pgTAP et Chromium réels | `npm run recipe:docker -- auth` |
+| Qualification locale étendue | `npm run recipe:docker -- etendue` |
+
+Les profils frontend et navigateur acceptent un ou plusieurs chemins après
+`--`. Ils utilisent Node 24, `npm ci`, Python et les versions du verrou, ainsi
+que Chromium installé par Playwright pour le profil navigateur. Le serveur et
+la préparation Pages existants tournent dans le même conteneur. Le contexte de
+construction contient uniquement la recette et les manifestes npm. Le snapshot
+monté en lecture seule prend les fichiers utiles suivis par Git, avec leurs
+modifications locales. Indexer les nouveaux fichiers à qualifier. Le rapport
+indique le SHA, l'arbre de `HEAD`, l'état des modifications et l'empreinte du
+snapshot. Un snapshot modifié prouve les tests de son contenu identifié.
+
+Le profil Auth pilote la stack Supabase Docker depuis Node natif pour conserver
+les mêmes ports loopback, garde-fous et suites qu'en CI. Il exige Python et les
+dépendances système de Chromium sur le poste, ainsi que les ports locaux libres.
+Le projet éphémère possède son propre identifiant Docker et ses comptes fictifs.
+L'arrêt vise cet identifiant et ses seules ressources jetables. Une stack
+existante sur ces ports doit être gérée par son propriétaire.
+
+Le résumé et les rapports détaillés sont dans `.tmp/docker-recipe-*/`. Ouvrir
+les journaux en cas de besoin. Un Docker absent ou inaccessible laisse la
+recette locale non exécutée. Les preuves CI valides restent utilisables. Voir
+la [maintenance](developpement/MAINTENANCE-DOSSIER-TMP.md#ressources-des-recettes-docker).
+
 Pendant le développement, exécuter la suite liée au risque modifié. Réserver les contrôles complets aux changements transversaux, de sécurité, de publication ou à la qualification finale d’une release. Une modification documentaire seule appelle une relecture, le contrôle des liens et `git diff --check`.
 
 | Besoin | Commande |
@@ -139,6 +178,44 @@ sont ceux de leurs suites de référence. [Validation PR5 lot 1](validations/VAL
 Conserver les noms des trois checks. Vérifier leur résultat sur le dernier commit de la PR ; une réussite historique ne valide pas la tête courante. Le [registre des Actions](architecture/ACTIONS-NODE24.md) décrit les versions utilisées. Ne modifier ni protection de `main` ni fusion automatique sans autorisation.
 
 Le workflow [Publier le site BPREA](../.github/workflows/deploy.yml) reste distinct : seul un `workflow_dispatch` autorisé sur `main`, avec `publish_auth_production=true`, peut publier après les contrôles automatiques de la notice et du préflight PROD. Le SHA-256 LF est calculé par le contrôle de notice. Push et fusion ne le déclenchent pas. Les tests locaux, unités/intégration, E2E, Auth/RLS, captures et mesures de laboratoire ne prouvent pas une publication. Le [registre Pages](deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) et l’[état du projet](developpement/ETAT-DU-PROJET.md) distinguent SHA publié et recette hébergée. Fusion et déploiement exigent l’accord applicable. La préparation Pages exclut documentation, outils, tests, rapports, caches et configurations locales.
+
+### Réutiliser les preuves avant publication
+
+Avec un `GH_TOKEN` en lecture des contenus et d'Actions, utiliser
+`npm run release:qualification -- --candidate <SHA complet>`. Par défaut la
+commande prend `HEAD`. Elle consulte les 20 dernières exécutions terminées de
+chaque workflow applicable. `--run <ID>` (répétable) ajoute une preuve plus
+ancienne. `--admin` inclut la qualification native et la distribution Windows
+pour une livraison qui les concerne. Pages évalue les quatre contrôles de son
+périmètre et bloque la publication si le verdict est partiel ou insuffisant.
+
+Le titre de chaque run enregistre le SHA récupéré par checkout. Pour une PR,
+c'est le commit de fusion de test et le deuxième parent doit correspondre à la
+tête de la PR associée au run. Pour un lancement manuel, le SHA doit correspondre
+à la tête du run. Le garde-fou compare les arbres du run et du candidat, puis
+les fichiers pertinents lorsque les arbres diffèrent. Les documents internes
+peuvent évoluer indépendamment. Les entrées partagées, le verrou npm, les
+fixtures, les migrations et la configuration en lien avec le contrôle restent
+dans la comparaison. Étendre cette sélection si un nouveau test dépend d'un
+chemin actuellement exclu.
+
+Les étapes obligatoires doivent avoir réussi lors de la tentative contrôlée.
+En cas d'artefact obligatoire, vérifier aussi qu'il existe et appartient à cette
+tentative. Les verdicts distinguent validation CI, preuve réutilisée, complément
+requis et échec. La recette locale produit son propre résultat. La CLI Pages
+prend ses preuves bloquantes dans Actions, où elles peuvent être vérifiées
+indépendamment. Utiliser le lancement manuel de Qualité pour un seul des trois
+jobs, Sécurité Auth et RLS pour le contrôle réel, ou Admin Windows pour sa
+qualification native. Relancer uniquement les compléments applicables au SHA
+candidat. Les runs historiques sans SHA de checkout identifiable restent hors
+de la décision automatique.
+
+Avant la publication, vérifier les écarts et l'applicabilité réelle de la
+preuve, en particulier les besoins de revue visuelle et les dépendances PROD.
+Après la publication, vérifier le SHA servi, les routes et fonctions touchées,
+les ressources, les erreurs bloquantes et l'actualisation des caches et du
+service worker si applicable. Appliquer le
+[plan de publication](deploiement/PLAN-PUBLICATION-2027.md).
 
 ## Avant une pull request
 

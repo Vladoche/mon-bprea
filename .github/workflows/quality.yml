@@ -1,8 +1,17 @@
 name: Qualité
+run-name: Qualification ${{ github.sha }}
 
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Contrôle complémentaire à exécuter
+        type: choice
+        required: true
+        default: unit-integration
+        options: [unit-integration, e2e, ui-performance]
 
 permissions:
   contents: read
@@ -14,6 +23,7 @@ concurrency:
 jobs:
   unit-integration:
     name: unit-integration
+    if: github.event_name == 'pull_request' || inputs.suite == 'unit-integration'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,6 +40,8 @@ jobs:
         run: npm ci
       - name: Vérifier les tests unitaires et d’intégration
         run: npm test
+      - name: Vérifier la réutilisation des preuves de publication
+        run: node --test tests/operations/release-qualification.test.mjs
       - name: Vérifier le SDK navigateur verrouillé
         run: |
           npm run build:auth-sdk
@@ -39,6 +51,7 @@ jobs:
 
   e2e:
     name: e2e
+    if: github.event_name == 'pull_request' || inputs.suite == 'e2e'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -72,6 +85,7 @@ jobs:
 
   ui-performance:
     name: ui-performance-lab
+    if: github.event_name == 'pull_request' || inputs.suite == 'ui-performance'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -91,13 +105,13 @@ jobs:
         run: node scripts/install-chromium.mjs
       - name: Préparer la référence publique de main
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          BASE_SHA=${PR_BASE_SHA:-$(git rev-parse HEAD^)}
+          echo "BASE_SHA=$BASE_SHA" >> "$GITHUB_ENV"
           mkdir -p .tmp/ui-2027-foundations/baseline
           git archive "$BASE_SHA" assets documents ':(top,glob)*.html' | tar -xf - -C .tmp/ui-2027-foundations/baseline
       - name: Capturer la comparaison transversale pour revue
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           node scripts/ui-harmonisation-lab.mjs .tmp/ui-2027-foundations/baseline "$BASE_SHA" .tmp/ui-2027-foundations/harmonisation
       - name: Comparer les mesures de laboratoire
@@ -112,7 +126,7 @@ jobs:
           for id in matiere-organique rapport-cn; do
             node scripts/measure-ui-foundations.mjs --page "cours.html?id=$id" --output ".tmp/ui-2027-foundations/performance-$id.json"
           done
-          node scripts/measure-ui-foundations.mjs --page 'exercices.html?id=matiere-organique' --baseline-ref '${{ github.event.pull_request.base.sha }}' --output .tmp/ui-2027-foundations/performance-quiz.json
+          node scripts/measure-ui-foundations.mjs --page 'exercices.html?id=matiere-organique' --baseline-ref "$BASE_SHA" --output .tmp/ui-2027-foundations/performance-quiz.json
           node scripts/measure-ui-foundations.mjs --page 'drill.html?unit=uc3&week=2026-W47' --baseline-ref '${{ github.event.pull_request.base.sha }}' --output .tmp/ui-2027-foundations/performance-drill.json
           node scripts/measure-ui-foundations.mjs --page 'tableau-de-bord.html?period=all' --baseline-ref '${{ github.event.pull_request.base.sha }}' --output .tmp/ui-2027-foundations/performance-dashboard.json
           node scripts/measure-ui-foundations.mjs --page 'calendrier.html?month=2027-06' --baseline-ref '${{ github.event.pull_request.base.sha }}' --output .tmp/ui-2027-foundations/performance-calendar.json
@@ -125,7 +139,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ui-performance-lab-${{ github.run_id }}
+          name: ui-performance-lab-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             .tmp/ui-2027-foundations/performance*.json
             .tmp/ui-2027-foundations/quiz-review/
@@ -143,7 +157,65 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: harmonisation-ui-${{ github.run_id }}
+          name: harmonisation-ui-${{ github.run_id }}-${{ github.run_attempt }}
           path: .tmp/ui-2027-foundations/harmonisation/
           retention-days: 14
           if-no-files-found: ignore
+
+  docker-recipe:
+    name: docker-recipe
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt et son parent de référence
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Détecter un changement de la recette Docker
+        id: scope
+        run: |
+          if [[ -n $(git diff --name-only HEAD^ HEAD -- scripts/docker-recipe scripts/local-supabase-status.mjs) ]]; then
+            echo 'docker=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Installer Node.js 24
+        if: steps.scope.outputs.docker == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Qualifier les profils Docker et l'arrêt après échec
+        if: steps.scope.outputs.docker == 'true'
+        run: |
+          npm run recipe:docker -- frontend -- tests/unit/retention-plan.test.js
+          npm run recipe:docker -- navigateur -- tests/e2e/contact.spec.js
+          if npm run recipe:docker -- frontend -- tests/unit/absent-docker-recipe.test.js; then
+            echo 'Le filtre vide aurait dû échouer.' >&2
+            exit 1
+          fi
+          node --input-type=module -e '
+            import {readFileSync, readdirSync} from "node:fs";
+            import assert from "node:assert/strict";
+            const reports = readdirSync(".tmp").filter(name => name.startsWith("docker-recipe-"))
+              .map(name => JSON.parse(readFileSync(`.tmp/${name}/summary.json`)));
+            assert(reports.some(report => report.profile === "frontend" && report.exitCode && report.controlsReused.length));
+          '
+          test -z "$(docker ps -a --filter name=bprea-recipe- -q)"
+      - name: Qualifier le profil Auth sur sa stack Docker isolée
+        if: steps.scope.outputs.docker == 'true'
+        run: |
+          volume="bprea-recipe-fixture-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          docker volume create "$volume"
+          trap 'docker volume rm "$volume"' EXIT
+          npm run recipe:docker -- auth
+          docker volume inspect "$volume" >/dev/null
+      - name: Conserver les résumés et diagnostics locaux
+        if: always() && steps.scope.outputs.docker == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: docker-recipe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .tmp/docker-recipe-*/summary.json
+            .tmp/docker-recipe-*/build-*.log
+            .tmp/docker-recipe-*/frontend.log
+            .tmp/docker-recipe-*/navigateur.log

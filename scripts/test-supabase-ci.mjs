@@ -1,4 +1,5 @@
 import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
 import { playwrightCLI, runNode } from './ci-command.mjs';
 
 // One ephemeral stack, UUID/email fixtures private to each process. The browser
@@ -12,7 +13,10 @@ export async function runSupabaseSuites(run = runNode) {
       await run('Backend Drill réel', ['scripts/test-drill-supabase.mjs']);
       await run('Backend personnel réel', ['scripts/test-personal-data-supabase.mjs']);
       await run('Préparation Chromium Supabase', ['scripts/install-chromium.mjs']);
-      await run('Chromium Supabase réel', [playwrightCLI, 'test', '--config=tests/playwright.supabase.config.js']);
+      const report = process.env.BPREA_RECIPE_REPORTS;
+      if (report) process.env.PLAYWRIGHT_JSON_OUTPUT_NAME = join(report, 'auth-chromium.json');
+      await run('Chromium Supabase réel', [playwrightCLI, 'test', '--config=tests/playwright.supabase.config.js',
+        ...(report ? ['--reporter=json'] : [])]);
     })(),
   ]);
   // Always join BOTH branches, including their targeted cleanup, before failure

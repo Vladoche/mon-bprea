@@ -68,6 +68,17 @@ Chercher dans les archives à partir d’une référence précise.
   risques transversaux et aux livraisons majeures. Tester localement avec des
   données synthétiques et un navigateur isolé. Pour toute interface modifiée,
   vérifier ordinateur, mobile, clavier, mode sombre et préférences.
+- Réutiliser en priorité les preuves GitHub Actions et les recettes antérieures
+  encore valides. Avant publication, comparer le contenu réellement testé au
+  candidat, avec ses dépendances, sa configuration, ses fixtures et son
+  environnement. Un SHA différent peut couvrir le même contenu. Qualifier les
+  écarts et les risques restants. Un test ignoré ou simulé ne vaut pas preuve
+  d'un contrôle réel. Garder les contrôles requis même s'ils coûtent du temps.
+- Utiliser Docker pour les recettes locales compatibles qui restent nécessaires.
+  Garder les tests natifs rapides et ciblés, ainsi que la qualification native
+  Admin Windows. Maintenir les contrôles propres à PROD et la recette du site
+  effectivement servi. Regrouper les commandes et résumer les résultats en
+  conservant les codes de sortie, les diagnostics et les références aux preuves.
 - Pour la documentation seule, vérifier les liens, ancres et commandes concernés
   et lancer `git diff --check`. En cas de livraison significative, suivre les
   [mises à jour documentaires](docs/developpement/REPRISE-CODEX.md#suivi-documentaire-dune-livraison).

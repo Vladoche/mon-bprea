@@ -166,3 +166,18 @@ Les trois anciens clusters supprimés étaient synthétiques et vides, indépend
 Aucune preuve de recette n'a été compressée, déplacée ou supprimée dans ce lot. Avant tout archivage futur : identifier campagne terminée, références et dépendances ; choisir une destination locale au moins aussi protégée ; conserver provenance et empreintes de tous les fichiers ainsi que les ACL à réappliquer. Produire une archive sans perte, puis l'ouvrir et l'extraire dans un dossier privé neuf ; comparer liste, tailles et SHA de **chaque fichier**. Refuser toute entrée absolue, `..`, lien ou jonction à l'extraction.
 
 Documenter la restauration à l'emplacement original, tester les outils hors ligne qui le référencent et vérifier qu'aucun outil actif/contrôle ouvert ne dépend du dossier décompressé. Conserver l'original tant que ces contrôles ne sont pas tous satisfaits ; supprimer seulement la copie devenue redondante. Restaurer dans un emplacement neuf contrôlé, réappliquer les ACL avant données privées et ne jamais écraser un run existant. Une archive simplement créée n'est pas une preuve relisible.
+## Ressources des recettes Docker
+
+Les recettes [`recipe:docker`](../TESTS.md#recette-locale-docker) utilisent un
+snapshot jetable hors du dépôt, un conteneur éphémère ou une stack Supabase
+identifiée par exécution. La commande retire ces ressources ciblées après usage.
+Les résumés, journaux non sensibles et rapports utiles restent sous
+`.tmp/docker-recipe-*/` pour pouvoir justifier le résultat. Appliquer la
+procédure de clôture et vérifier l'origine des rapports avant tout retrait.
+
+Les images `mon-bprea-recette-*`, les couches de construction, le cache npm et
+Chromium servent aux recettes suivantes. Leur mesure est distincte du suivi de
+`.tmp/`. Examiner les ressources devenues inutiles par identifiant avant leur
+retrait. Les volumes existants et les stacks d'autres chantiers restent sous
+la responsabilité de leur propriétaire. Utiliser uniquement des suppressions
+ciblées.
