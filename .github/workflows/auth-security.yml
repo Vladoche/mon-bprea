@@ -1,4 +1,5 @@
 name: Sécurité Auth et RLS
+run-name: Qualification ${{ github.sha }}
 
 on:
   pull_request:

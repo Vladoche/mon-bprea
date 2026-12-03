@@ -10,6 +10,7 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -41,6 +42,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Vérifier les preuves CI applicables au candidat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-qualification.mjs --candidate "$GITHUB_SHA"
       - name: Vérifier le contenu, les liens et le rendu de la notice
         run: node scripts/build-privacy-notice.mjs --check
       - name: Valider les paramètres publics et Auth PROD en lecture seule

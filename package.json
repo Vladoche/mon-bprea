@@ -18,6 +18,8 @@
     "maintenance:tmp:clean": "node scripts/maintenance/tmp-prune.mjs --apply",
     "git:preflight": "node scripts/maintenance/git-delivery.mjs --preflight",
     "delivery:complete": "node scripts/maintenance/git-delivery.mjs",
+    "release:qualification": "node scripts/release-qualification.mjs",
+    "recipe:docker": "node scripts/docker-recipe/run.mjs",
     "preopening": "node scripts/preopening/operator.mjs",
     "preopening:notice": "node scripts/preopening/notice-preview.mjs",
     "preopening:exercise": "node scripts/preopening/exercise-local.mjs",

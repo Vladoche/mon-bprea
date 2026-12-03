@@ -136,7 +136,8 @@ check('let access_token=provider_response.access_token;')
     expect(workflow).not.toMatch(/secrets\./);
     expect(workflow).toContain('--production');
     expect(workflow.match(/^ {6}(\w+):$/gm)).toEqual(['      publish_auth_production:']);
-    const steps = ['test "$PUBLICATION_APPROVED" = true', 'node scripts/build-privacy-notice.mjs --check',
+    const steps = ['test "$PUBLICATION_APPROVED" = true', 'node scripts/release-qualification.mjs --candidate',
+      'node scripts/build-privacy-notice.mjs --check',
       'python3 scripts/pages_release.py', 'python3 scripts/prepare-pages.py --production', 'actions/deploy-pages@'];
     const positions = steps.map(step => workflow.indexOf(step));
     expect(positions).not.toContain(-1);

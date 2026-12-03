@@ -1,4 +1,5 @@
 name: Mon BPREA Admin Windows
+run-name: Qualification ${{ github.sha }}
 
 on:
   pull_request:
