@@ -203,7 +203,9 @@ n’entrent pas dans les scores de QCM et de Drill.
 ### Brouillons du diagnostic agronomique
 
 La base IndexedDB `mon-bprea-agronomy-drafts-v1` réutilise la transaction
-locale partagée. Le document v1 contient une portée et huit brouillons au
+locale partagée. L’ouverture de la page consulte la bibliothèque en lecture
+seule. La première écriture suit l’ouverture volontaire d’un diagnostic.
+Le document v1 contient une portée et huit brouillons au
 maximum. Chacun enregistre un UUID, une révision, une date de modification,
 un statut, l’étape active, les réponses, les retours obtenus et l’instantané
 du scénario avec son identifiant, sa graine et sa version de générateur

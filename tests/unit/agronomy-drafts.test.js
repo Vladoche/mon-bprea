@@ -9,6 +9,14 @@ const identity = (suffix, status = 'authenticated') => ({ status, user: { id: '0
 const fresh = () => newAgronomyDraft(generateAgronomy('DIA02', 'fundamentals', 42));
 
 describe('stockage local du diagnostic agronomique', () => {
+  it('ne crée pas de base à la simple lecture de la bibliothèque ni à sa fermeture', async () => {
+    const indexedDB = new IDBFactory();
+    const store = createAgronomyDraftStore('visitor', { indexedDB });
+    expect((await store.read()).drafts).toEqual({});
+    await store.close();
+    expect(await indexedDB.databases()).toEqual([]);
+  });
+
   it('isole compte, projet, environnement, visiteur et chemin', async () => {
     const indexedDB = new IDBFactory();
     const keys = [

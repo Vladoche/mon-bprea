@@ -1,4 +1,4 @@
-import { createScopedRepository } from '../personal-idb.js';
+import { createScopedRepository, readScopedSnapshot } from '../personal-idb.js';
 import { personalScope, uuidPattern } from '../drill-personal-store.js';
 
 export const AGRONOMY_DRAFTS_DB = 'mon-bprea-agronomy-drafts-v1';
@@ -94,20 +94,35 @@ export function newAgronomyDraft(snapshot, id = crypto.randomUUID()) {
 }
 
 export function createAgronomyDraftStore(scope, options = {}) {
-  const repository = createScopedRepository(scope, { ...options, databaseName: AGRONOMY_DRAFTS_DB, ErrorType: DraftError,
-    empty: () => ({ version: 1, scope, drafts: {} }),
-    validate(document) {
-      if (document?.version !== 1 || document.scope !== scope || !object(document.drafts) ||
-          Object.keys(document.drafts).length > draftLimit) throw invalidDraft();
-      for (const [key, draft] of Object.entries(document.drafts)) validateDraft(draft, key);
-      return document;
-    },
-  });
+  const empty = () => ({ version: 1, scope, drafts: {} });
+  function validate(document) {
+    if (document?.version !== 1 || document.scope !== scope || !object(document.drafts) ||
+        Object.keys(document.drafts).length > draftLimit) throw invalidDraft();
+    for (const [key, draft] of Object.entries(document.drafts)) validateDraft(draft, key);
+    return document;
+  }
+  const repository = createScopedRepository(scope, { ...options,
+    databaseName: AGRONOMY_DRAFTS_DB, ErrorType: DraftError, empty, validate });
+  let writeOpened = false;
+  function change(action, active) {
+    writeOpened = true;
+    return repository.change(action, active);
+  }
   return {
-    read: repository.read,
-    close: repository.close,
+    async read() {
+      // Reading the library must leave a fresh browser without a database.
+      const { document, privacy } = await readScopedSnapshot(AGRONOMY_DRAFTS_DB, scope, options)
+        .catch(() => { throw new DraftError('Impossible de lire les diagnostics de ce navigateur.'); });
+      if (privacy && (privacy.version !== 1 || typeof privacy.epoch !== 'string' || privacy.blocked !== false)) {
+        throw new DraftError('Les brouillons de cet espace ont été retirés sur cet appareil.', 'local_erased');
+      }
+      return validate(document ?? empty());
+    },
+    async close() {
+      if (writeOpened) await repository.close();
+    },
     save(draft, revision, active) {
-      return repository.change(document => {
+      return change(document => {
         const previous = document.drafts[draft.id];
         checkRevision(previous, revision);
         if (!previous && Object.keys(document.drafts).length >= draftLimit) {
@@ -119,7 +134,7 @@ export function createAgronomyDraftStore(scope, options = {}) {
       }, active);
     },
     remove(id, revision, active) {
-      return repository.change(document => {
+      return change(document => {
         checkRevision(document.drafts[id], revision);
         delete document.drafts[id];
       }, active);
