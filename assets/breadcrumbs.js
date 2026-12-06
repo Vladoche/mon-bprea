@@ -31,6 +31,7 @@ export function renderBreadcrumbs(page, { unit, lesson } = {}) {
       courses: [home, courses],
       practice: [home, courses, practice],
       accounting: [home, courses, practice, { label: 'Entraînement comptable' }],
+      agronomy: [home, courses, practice, { label: 'Entraînement agronomique' }],
       drill: [home, courses, practice, { label: 'Exercices hebdomadaires' }],
       dashboard: [home, courses, practice, { label: 'Tableau de bord' }],
       calendar: [home, courses, practice, { label: 'Calendrier' }],

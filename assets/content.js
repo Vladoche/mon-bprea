@@ -1,3 +1,4 @@
+import { agronomyLessons } from './content-uc3.js';
 import { accountingLessons } from './content-uc4.js';
 
 /** Contenus de démonstration : à adapter à la progression et aux supports du centre. */
@@ -13,7 +14,7 @@ export const units = [
 
 export const lessons = [
   {
-    id: 'matiere-organique', unit: 'uc3', chapter: 'Le sol vivant', order: 1,
+    id: 'matiere-organique', unit: 'uc3', chapter: 'Le sol vivant', order: 7, practice: ['BIO02', 'BIO06'],
     title: 'Le cycle de la matière organique', minutes: 8, level: 'Fondamentaux',
     summary: 'Comprendre ce que deviennent les résidus végétaux, le rôle des décomposeurs et la formation de l’humus.',
     essentials: ['La matière organique fraîche peut être décomposée, minéralisée et partiellement stabilisée.', 'Les microorganismes sont des acteurs majeurs des transformations.', 'K1 estime la part humifiée d’un apport ; K2 la part du stock humique minéralisée annuellement.'],
@@ -33,6 +34,8 @@ export const lessons = [
       <div class="note"><strong>À retenir :</strong> K1 et K2 servent à des bilans simplifiés. Ils varient selon la matière apportée, le sol, le climat et le modèle utilisé : ce ne sont pas des constantes universelles.</div>
       <h2>4. Application en maraîchage</h2>
       <p>Après la récolte, restituer des résidus sains et implanter des couverts peut soutenir l’activité biologique. Mais la décomposition dépend de la température, de l’humidité, de l’aération et de la qualité des matières.</p>
+      <h2>5. Suivre la décomposition au champ</h2>
+      <p>La faune fragmente et déplace des résidus. Bactéries et champignons transforment les molécules, incorporent du carbone à leur biomasse et rejettent du CO₂. Les produits microbiens et débris peuvent ensuite s’associer aux minéraux. En planche de choux, compare la dégradation d’un même résidu à humidité et température proches. Un résidu encore visible et un stock de MO mesuré décrivent des objets différents.</p>
     `,
     quiz: [
       {q:'Que décrit le coefficient K2 ?', options:['La proportion d’un apport immédiatement assimilable','La fraction du stock humique minéralisée annuellement','La densité de vers de terre'], answer:1, why:'K2 correspond à une fraction annuelle du stock humique minéralisé dans les modèles de bilan.'},
@@ -41,7 +44,7 @@ export const lessons = [
     ],
   },
   {
-    id: 'rapport-cn', unit: 'uc3', chapter: 'Le sol vivant', order: 2,
+    id: 'rapport-cn', unit: 'uc3', chapter: 'Le sol vivant', order: 8, practice: ['BIO01'],
     title: 'Le rapport carbone / azote (C/N)', minutes: 6, level: 'Fondamentaux',
     summary: 'Interpréter le rapport C/N des matières organiques sans le confondre avec un diagnostic complet du sol.',
     essentials:['Le rapport C/N compare des quantités de carbone et d’azote.','Un matériau très carboné peut provoquer une immobilisation temporaire de l’azote minéral.','Le C/N seul ne suffit pas : lignine, cellulose, finesse et conditions du sol comptent aussi.'],
@@ -55,6 +58,10 @@ export const lessons = [
       <h2>3. Cas pratique</h2>
       <p>Un apport abondant de paille fraîche juste avant une culture exigeante peut rendre l’azote moins disponible pendant une période. On anticipe donc la date d’incorporation et les autres apports.</p>
       <div class="note"><strong>Piège d’examen :</strong> un C/N élevé ne signifie pas automatiquement « mauvais » ; il décrit une caractéristique du matériau, pas son intérêt agronomique global.</div>
+      <h2>4. Comparer des rapports sur la même base</h2>
+      <p>Si un couvert produit 20 kg de carbone pour 1 kg d’azote, son C/N est de 20. Si une paille apporte en plus 40 kg de carbone et 0,5 kg d’azote, le mélange a un C/N de (20 + 40) ÷ (1 + 0,5) = 40. Utilise les masses, plutôt que la moyenne simple des rapports.</p>
+      <p>Précise si le C/N décrit un résidu récent ou la matière organique mesurée dans un échantillon de sol. Le rapport d’un résidu aide à formuler une hypothèse sur l’immobilisation. Pour la vérifier sur une culture, examine la période d’apport, les symptômes et les conditions du sol.</p>
+      <p>Le support du bilan humique utilise un C/N supérieur à 20 comme repère de vigilance pour certains apports. La vitesse de dégradation et le risque pour la culture dépendent aussi du substrat et des conditions d’incorporation.</p>
     `,
     quiz:[
       {q:'Un rapport C/N de 40 signifie…',options:['40 unités de carbone pour 1 unité d’azote','40 % de matière organique','40 kg d’azote disponibles'],answer:0,why:'Le rapport exprime une proportion massique de carbone et d’azote.'},
@@ -63,7 +70,7 @@ export const lessons = [
     ],
   },
   {
-    id: 'pedofaune', unit:'uc3', chapter:'Le sol vivant', order:3,
+    id: 'pedofaune', unit:'uc3', chapter:'Le sol vivant', order:9, practice: ['BIO02', 'BIO03'],
     title:'La pédofaune et les vers de terre', minutes:7, level:'Compréhension',
     summary:'Identifier les rôles des organismes animaux du sol et comprendre pourquoi les vers de terre sont dits « ingénieurs ».',
     essentials:['La pédofaune fragmente et transforme les matières organiques.','Les vers de terre contribuent à la porosité et à l’organisation du sol.','La biodiversité du sol ne se résume pas au comptage des vers.'],
@@ -77,6 +84,9 @@ export const lessons = [
       <h2>3. Ce qui favorise leur activité</h2>
       <p>Une alimentation organique régulière, un sol non asphyxié, une humidité suffisante et la limitation des perturbations profondes peuvent favoriser les communautés. Attention : leur abondance dépend aussi de la saison et des conditions de mesure.</p>
       <div class="note"><strong>Observation de terrain :</strong> le nombre de turricules ou de galeries donne des indices, pas une mesure exhaustive de la santé du sol.</div>
+      <h2>4. Relier une observation au rôle d’un groupe</h2>
+      <p>Des débris fragmentés dans la litière sont compatibles avec une activité d’épigés et d’autres organismes de surface. Une galerie verticale profonde avec des débris tirés à l’entrée oriente vers les anéciques. Les endogés travaillent surtout dans la terre minérale. Les galeries de racines mortes et les fissures peuvent ressembler à des biopores. Vérifie le contexte de la trace.</p>
+      <p>Compare planche et passage sur des volumes de terre, une profondeur, une date et un état d’humidité comparables. Note les groupes observés et conserve les conditions de comptage avec le résultat.</p>
     `,
     quiz:[
       {q:'Pourquoi dit-on que les vers de terre sont des « ingénieurs de l’écosystème » ?',options:['Ils construisent des serres','Ils modifient physiquement le milieu par leurs galeries et leurs activités','Ils produisent directement de l’engrais chimique'],answer:1,why:'Leur activité transforme la structure et les flux d’eau, d’air et de matière.'},
@@ -85,7 +95,7 @@ export const lessons = [
     ],
   },
   {
-    id:'pedoflore',unit:'uc3',chapter:'Le sol vivant',order:4,
+    id:'pedoflore',unit:'uc3',chapter:'Le sol vivant',order:10, practice: ['BIO04'],
     title:'Pédoflore et indicateurs biologiques',minutes:9,level:'Approfondissement',
     summary:'Comprendre le rôle des bactéries et champignons et choisir de bons indicateurs d’activité biologique.',
     essentials:['Bactéries et champignons assurent des transformations essentielles.','Biomasse, respiration et activités enzymatiques sont des indicateurs complémentaires.','Aucun indicateur isolé ne caractérise tout le fonctionnement biologique du sol.'],
@@ -98,6 +108,9 @@ export const lessons = [
       <h2>3. Interpréter correctement</h2>
       <p>On interprète les mesures à partir de plusieurs indicateurs, du type de sol, de l’usage agricole et de l’évolution dans le temps. L’objectif n’est pas d’obtenir « le plus grand chiffre » pour tout, mais de comprendre un fonctionnement.</p>
       <div class="note"><strong>Approche BPREA :</strong> comparer plusieurs observations à des conditions de prélèvement semblables est souvent plus utile qu’un chiffre isolé.</div>
+      <h2>4. Comparer des mesures et formuler une hypothèse</h2>
+      <p>Après réhumectation, une respiration accrue peut traduire une reprise d’activité et une libération temporaire de CO₂. Sur deux planches, compare le protocole et les conditions avant d’attribuer un écart aux pratiques.</p>
+      <p>Une phosphatase mesurée sous protocole renseigne sur un potentiel de transformation de composés phosphorés. Croise-la avec la biomasse et le phosphore extrait pour distinguer activité potentielle, quantité d’organismes et disponibilité estimée.</p>
     `,
     quiz:[
       {q:'La biomasse microbienne mesure principalement…',options:['La quantité estimée de microorganismes','La réserve facilement utilisable','Le pH exact du sol'],answer:0,why:'Il s’agit d’un indicateur de quantité de microorganismes, pas d’un diagnostic complet.'},
@@ -105,10 +118,11 @@ export const lessons = [
       {q:'Le meilleur diagnostic biologique repose sur…',options:['Un seul indicateur','Une combinaison d’indicateurs et le contexte du sol','Uniquement la couleur de la terre'],answer:1,why:'L’activité et la diversité biologiques ne se résument pas à une seule mesure.'},
     ],
   },
+  ...agronomyLessons,
   ...accountingLessons,
 ];
 
-// UC4 quiz payloads are loaded only from their quiz route.
+// QCM reportés dans un module dédié sur les nouveaux cours.
 export const quizQuestionCount = lesson => Array.isArray(lesson.quiz) ? lesson.quiz.length :
   Number.isSafeInteger(lesson.quizSize) && lesson.quizSize > 0 ? lesson.quizSize : 0;
 

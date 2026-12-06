@@ -60,7 +60,7 @@ test('accès UC4, lecture différée, QCM et progression, entraînement ciblé e
   await page.getByRole('link', { name: 'Revenir au cours' }).click();
   await expect(page.locator('h1')).toHaveText('Construire et vérifier un bilan d’ouverture');
   await page.goto(prefix + 'uc.html?id=uc3');
-  await expect(page.locator('.lesson-row')).toHaveCount(4);
+  await expect(page.locator('.lesson-row')).toHaveCount(19);
   await page.getByRole('link', { name: 'Le cycle de la matière organique', exact: true }).click();
   await expect(page.locator('h1')).toHaveText('Le cycle de la matière organique');
 });

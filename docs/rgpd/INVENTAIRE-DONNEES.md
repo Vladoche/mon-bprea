@@ -74,6 +74,12 @@ Les noms des tables internes Auth ne sont pas un contrat d'export applicatif. **
 | --- | --- | --- |
 | Q06 — brouillons UC4 | IndexedDB `mon-bprea-accounting-drafts-v1/accounts`. Instantané fictif, saisies, écritures, étapes vérifiées, choix de base, date et révision. Portée par environnement/projet/UUID ou visiteur. | Reprise après fermeture et sauvegarde confirmée par transaction. Huit cas par espace, sans purge automatique. Copie JSON volontaire et retrait depuis l’entraînement. [Contrat](../architecture/ARCHITECTURE.md#brouillons-de-comptabilité). |
 
+## Entraînement agronomique
+
+| Repère | Stockage et données | Usage et contrôle |
+| --- | --- | --- |
+| Q07 — brouillons UC3 | IndexedDB `mon-bprea-agronomy-drafts-v1/accounts`. Instantané fictif, graine et version du générateur, étape, réponses, corrections, statut, date et révision. Portée par environnement/projet/UUID ou espace visiteur. | Reprise après fermeture et sauvegarde confirmée par transaction. Huit diagnostics par espace. Abandon et retrait individuels depuis l’entraînement. [Contrat](../architecture/ARCHITECTURE.md#brouillons-du-diagnostic-agronomique). |
+
 ## Reconnaissance botanique
 
 | ID / catégorie | Emplacement exact et champs | Collecte, finalité, mode | Lectures/écritures et preuve | Régime / durée spécifique |

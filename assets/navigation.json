@@ -11,7 +11,7 @@
       "id": "courses",
       "label": "Mes cours",
       "href": "mes-cours.html",
-      "pages": ["courses", "uc", "course", "quiz", "practice", "drill", "dashboard", "calendar", "accounting"],
+      "pages": ["courses", "uc", "course", "quiz", "practice", "drill", "dashboard", "calendar", "accounting", "agronomy"],
       "groups": [
         {
           "id": "course-units",
@@ -23,9 +23,10 @@
           "id": "practice",
           "label": "S’exercer",
           "href": "s-exercer.html",
-          "pages": ["practice", "drill", "dashboard", "calendar", "accounting"],
+          "pages": ["practice", "drill", "dashboard", "calendar", "accounting", "agronomy"],
           "children": [
             { "id": "drill", "label": "Exercices hebdomadaires", "href": "drill.html", "pages": ["drill"] },
+            { "id": "agronomy", "label": "Entraînement agronomique", "href": "agronomie.html", "pages": ["agronomy"] },
             { "id": "accounting", "label": "Entraînement comptable", "href": "comptabilite.html", "pages": ["accounting"] },
             { "id": "dashboard", "label": "Tableau de bord", "href": "tableau-de-bord.html", "pages": ["dashboard"] },
             { "id": "calendar", "label": "Calendrier", "href": "calendrier.html", "pages": ["calendar"] }

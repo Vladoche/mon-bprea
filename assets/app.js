@@ -15,6 +15,7 @@ const pageLoaders = {
   resources: () => import('./resource-library.js').then(module => module.initResources),
   calendar: () => import('./calendar.js').then(module => module.initCalendar),
   accounting: () => import('./accounting-ui.js').then(module => module.initAccounting),
+  agronomy: () => import('./agronomy/ui.js').then(module => module.initAgronomy),
   drill: () => import('./drill.js').then(module => module.initDrill),
   dashboard: () => import('./dashboard.js').then(module => module.initDashboard),
   botanical: () => import('./botanical.js').then(module => module.initBotanical),
@@ -83,9 +84,12 @@ function unit() {
 async function course() {
   const l = lessons.find(item => item.id === params.get('id')) || lessons[0];
   const u = units.find(item => item.id === l.unit);
-  const reading = l.unit === 'uc4' ? (await import('./content-uc4-reading.js')).accountingReadings[l.id] : l.body;
+  const reading = l.body ?? (l.unit === 'uc4'
+    ? (await import('./content-uc4-reading.js')).accountingReadings[l.id]
+    : (await import('./content-uc3-reading.js')).agronomyReadings[l.id]);
   if (!reading) throw new Error('Leçon indisponible');
-  $('#app-main').innerHTML = renderCourse(l, u, lessons, icon, reading);
+  const agronomyCatalog = l.unit === 'uc3' ? (await import('./agronomy/catalog.js')).AGRONOMY_FAMILIES : undefined;
+  $('#app-main').innerHTML = renderCourse(l, u, lessons, icon, reading, agronomyCatalog);
   initCourseReading($('#app-main'));
   const resources = $('#course-resources');
   import('./resource-library.js').then(({ initCourseResources }) => initCourseResources(resources, l))
@@ -118,7 +122,9 @@ async function course() {
 }
 async function quizzes() {
   const lesson = lessons.find(x => x.id === params.get('id')) || lessons[0];
-  const quiz = lesson.unit === 'uc4' ? (await import('./content-uc4-quiz.js')).accountingQuizzes[lesson.id] : lesson.quiz;
+  const quiz = lesson.quiz ?? (lesson.unit === 'uc4'
+    ? (await import('./content-uc4-quiz.js')).accountingQuizzes[lesson.id]
+    : (await import('./content-uc3-quiz.js')).agronomyQuizzes[lesson.id]);
   if (!quiz) throw new Error('QCM indisponible');
   const l = { ...lesson, quiz };
   let answers = {}, submitted = false, saving = false, attempt = null, savedLocally = false;

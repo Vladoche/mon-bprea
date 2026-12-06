@@ -10,6 +10,7 @@ version en service ou d’une preuve antérieure. Les règles communes sont dans
 | Besoin | Référence |
 | --- | --- |
 | Organisation et navigation | [Architecture](../architecture/ARCHITECTURE.md), [navigation](../architecture/NAVIGATION.md) |
+| Agronomie UC3 | [Sources et méthodes](SOURCES-AGRONOMIE-UC3.md), [moteur et brouillons](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3) |
 | Apparence | [Thèmes](../architecture/THEMES.md) |
 | Code et contrôles | [Conventions de test](../TESTS.md) |
 | Auth et persistance | [Auth](../architecture/AUTHENTIFICATION.md), contrats de domaine liés depuis l’architecture |

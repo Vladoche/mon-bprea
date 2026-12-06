@@ -175,6 +175,57 @@ se restaure comme nouveau brouillon dans l’espace indiqué par le fichier.
 Les exercices et cas comptables utilisent des résultats locaux, hors
 historique de QCM et de Drill. [Procédure d’export](EXPORT-DONNEES-PERSONNELLES.md#copies-des-cas-comptables).
 
+## Entraînement agronomique UC3
+
+[Entraînement agronomique](../../agronomie.html) charge son interface et son
+moteur à la demande. Les cours et QCM restent dans le parcours pédagogique
+commun et le Drill initialise ses nouvelles séries à partir de la banque
+enrichie. Les identifiants historiques et les instantanés Drill restent
+utilisables. Le [registre des sources](../developpement/SOURCES-AGRONOMIE-UC3.md)
+relie les 19 leçons, les méthodes du CFPPA et les exercices.
+
+Le moteur propose 19 familles ciblées et le diagnostic complet DIA02. La
+graine, le niveau, la famille et la version du générateur déterminent la
+variante. Son contrat agronomique expose un instantané JSON sérialisable
+avec des données sources, des groupes de bulletin et des étapes. Chaque
+étape décrit ses champs, les unités, les indices et le corrigé. Les valeurs
+déduites de la granulométrie, du bilan humique et du complexe d’échange
+proviennent de la même situation fictive. Les étapes du diagnostic vont de
+la lecture du bulletin à la synthèse. Le bulletin présente les entrées de
+l’exercice. Les résultats à calculer apparaissent dans le retour après
+vérification. Une copie de réponse attendue ou la détection d’un report
+d’erreur ne modifie jamais la saisie.
+
+Les travaux qui mobilisent une rédaction libre proposent un corrigé
+argumenté et des critères d’autoévaluation. Les résultats de ce module
+n’entrent pas dans les scores de QCM et de Drill.
+
+### Brouillons du diagnostic agronomique
+
+La base IndexedDB `mon-bprea-agronomy-drafts-v1` réutilise la transaction
+locale partagée. Le document v1 contient une portée et huit brouillons au
+maximum. Chacun enregistre un UUID, une révision, une date de modification,
+un statut, l’étape active, les réponses, les retours obtenus et l’instantané
+du scénario avec son identifiant, sa graine et sa version de générateur
+`uc3a-1`. Reprendre un diagnostic utilise l’instantané enregistré. Un
+format inconnu laisse la copie existante intacte. Toute version ultérieure
+doit conserver le lecteur et le correcteur des instantanés encore repris.
+
+La portée du compte repose sur l’environnement, l’origine du projet et
+l’UUID Auth reconnu. Le visiteur dispose d’un espace distinct par origine
+et chemin. Un changement de compte ferme l’éditeur de l’ancienne portée.
+Une transaction confirme la sauvegarde et vérifie la révision. Si un autre
+onglet a modifié ou supprimé le brouillon, une copie explicite permet de
+conserver le travail courant. L’abandon met de côté un diagnostic. La
+suppression est confirmée par diagnostic, dans l’espace ouvert. Les
+brouillons et leurs corrections restent dans ce navigateur.
+
+Le contrat de scénario sépare données de terrain, paramètres du modèle et
+données analytiques. UC3-B pourra étendre ce contrat aux amendements, à la
+fertilisation et à l’irrigation avec sa propre version. UC3-C approfondira
+le diagnostic global, la durabilité, la fermoscopie et la préparation de
+l’évaluation UC3.
+
 ## Modifier les événements et les examens
 
 Les flèches, Aujourd’hui, Voir tout le mois, Réessayer et la fermeture du

@@ -47,7 +47,7 @@ test('Drill 2027 : UC, banque honnête, semaines, liens directs et retour naviga
   await page.locator('.drill-unit-picker>summary').press('Enter');
   await expect(page.locator('.drill-unit-card')).toHaveCount(7);
   await expect(page.locator('.drill-unit-selected')).toContainText('UC 03');
-  await expect(page.locator('.drill-unit-selected')).toContainText('12 questions disponibles');
+  await expect(page.locator('.drill-unit-selected')).toContainText('72 questions disponibles');
   await capture(page.locator('.drill-overview'), 'drill-units-desktop.png', info);
   await page.locator('.drill-unit-card').first().click();
   await expect(page).toHaveURL(/unit=uc1&week=2026-W47/);
@@ -68,7 +68,14 @@ test('Drill 2027 : UC, banque honnête, semaines, liens directs et retour naviga
   await expect(page.locator('#drill-week-select option[value="2027-W01"]')).toHaveCount(0);
 });
 
-test('Drill 2027 : snapshot, brouillons, correction et score 3/4 sans compter les entraînements', async ({ page }, info) => {
+test('Drill 2027 : brouillons, score 3/4 et instantané historique conservé avec la banque enrichie', async ({ page }, info) => {
+  let published = false;
+  const bank = bankQuestions();
+  await page.route('**/assets/drill-bank.json*', route => route.fulfill({
+    json: { version: 1, questions: published
+      ? bank.map(q => ({ ...q, version: 2, prompt: 'Banque modifiée pour le test' }))
+      : bank.filter(q => !q.id.startsWith('uc3a-drill-')) },
+  }));
   await open(page); await capture(page.locator('.drill-preview'), 'drill-preparation.png', info); await start(page);
   const initial = (await saved(page)).series['uc3__2026-W47'];
   expect(initial.questions).toHaveLength(10); expect(new Set(initial.questions.map(q => q.id)).size).toBe(10);
@@ -109,7 +116,7 @@ test('Drill 2027 : snapshot, brouillons, correction et score 3/4 sans compter le
   await expect(metric(page, 'Taux de réussite')).toHaveText('75 %'); await expect(page.locator('#drill-progress')).toHaveAttribute('value', '4');
   await expect(page.locator('.drill-progress')).toContainText('2 entraînements supplémentaires');
   await expect(page.locator('.drill-training-last')).toContainText('bonne réponse');
-  await page.route('**/assets/drill-bank.json*', route => route.fulfill({ json: { version: 1, questions: bankQuestions().map(q => ({ ...q, version: 2, prompt: 'Banque modifiée pour le test' })) } }));
+  published = true;
   await page.reload(); await expect(page.locator('.drill-question').first().locator('h3')).toHaveText(initial.questions[0].prompt);
   expect((await saved(page)).series[initial.id].questions).toEqual(initial.questions);
 });

@@ -3,7 +3,7 @@ import { initAuthHeader } from './auth-header.js';
 
 const fallbackItems = [
   { id: 'home', label: 'Accueil', href: 'index.html', pages: ['home'] },
-  { id: 'courses', label: 'Mes cours', href: 'mes-cours.html', pages: ['courses', 'uc', 'course', 'quiz', 'practice', 'drill', 'dashboard', 'calendar', 'accounting'] },
+  { id: 'courses', label: 'Mes cours', href: 'mes-cours.html', pages: ['courses', 'uc', 'course', 'quiz', 'practice', 'drill', 'dashboard', 'calendar', 'accounting', 'agronomy'] },
   { id: 'tools', label: 'Outils', href: 'outils.html', pages: ['tools', 'itk', 'resources'] },
 ];
 const instances = new WeakMap();

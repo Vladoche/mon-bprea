@@ -7,9 +7,9 @@ const unit = model => model.units.find(item => item.unit.id === 'uc3');
 
 describe('Présentation fiable des cours, sans nouvelle collecte', () => {
   test('distingue un historique neuf, les cours terminés et les UC sans contenu', () => {
-    expect(unit(learningOverview(state(), now))).toMatchObject({ count: 4, done: 0, percent: 0 });
+    expect(unit(learningOverview(state(), now))).toMatchObject({ count: 19, done: 0, percent: 0 });
     const model = learningOverview(state({ 'matiere-organique': { done: true }, 'rapport-cn': { done: false, score: 3 } }), now);
-    expect(unit(model)).toMatchObject({ done: 1, percent: 25 });
+    expect(unit(model)).toMatchObject({ done: 1, percent: 5 });
     expect(model.units.find(item => item.unit.id === 'uc1')).toMatchObject({ count: 0, done: null, percent: null });
     expect(model.resume).toBeNull(); // no inferred activity date or completion from a best score
   });

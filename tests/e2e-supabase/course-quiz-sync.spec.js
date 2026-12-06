@@ -203,16 +203,16 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await page.locator('#mark-done').check(); await synced(page);
     await page.goto(quizUrl); await synced(page); await answerQuiz(page, 2); await synced(page);
     await page.goto(LOCAL_SITE); await synced(page);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('25 % des cours terminés');
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
     await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
     await expect(page.locator('.course-quiz-panel, .daily-fact, #exam-preparation')).toHaveCount(0);
     await page.goto(`${LOCAL_SITE}mes-cours.html`); await synced(page);
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toContainText('1 / 4 cours terminés · 25 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 19 cours terminés · 5 %');
     await expect(page.locator('main .daily-fact')).toBeVisible();
     stage = 'relecture personnelle pendant une panne API';
     const pattern = `${a.environment.url}/**`, outage = route => route.abort('failed');
     await page.route(pattern, outage); await page.reload();
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toContainText('25 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 19 cours terminés · 5 %');
     await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
     await expect(page.locator('.course-quiz-notice')).toBeVisible();
     await page.unroute(pattern, outage); await authIdentity(page, { retry: true }); await refresh(page);
@@ -221,7 +221,7 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await expect(page.locator('[data-unit-progress-label="uc3"]')).toContainText('0 %');
     expect(await sqlRows(b, 'course_states')).toEqual([]);
     await signOut(page); await signIn(page, a, LOCAL_SITE);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('25 % des cours terminés');
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
     await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
     expect(await sqlRows(a, 'quiz_attempts')).toHaveLength(1);
   } catch { failure = new Error(`Hubs Supabase locaux non validés : ${stage}. Aucune réponse Auth brute publiée.`); }
