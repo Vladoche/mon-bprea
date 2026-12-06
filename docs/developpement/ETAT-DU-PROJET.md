@@ -25,7 +25,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 | État | Périmètre vérifié au 3 décembre 2026 |
 | --- | --- |
 | **Déployé** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
-| **Candidat UC3-A** | Agronomie et diagnostic de sol. 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7 candidate. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
+| **Candidat UC3-A** | Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7 candidate. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
 | **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 

@@ -13,7 +13,7 @@ La version de l’application Windows reste propre à cet outil.
   quatre leçons historiques enrichies, 45 questions de QCM et 60 questions
   Drill supplémentaires. L’entraînement comporte un triangle des textures,
   19 familles ciblées et des diagnostics complets de parcelles fictives. Les
-  brouillons restent dans le navigateur. La notice V1.7 décrit leur reprise.
+  brouillons restent dans le navigateur. La notice V1.7 décrit leur reprise. [PR #104](https://github.com/Vladoche/mon-bprea/pull/104).
   [Sources](docs/developpement/SOURCES-AGRONOMIE-UC3.md) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-agronomique-uc3).
 
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
