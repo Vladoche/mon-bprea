@@ -7,7 +7,7 @@ Il associe un frontend statique sans Node.js à l’exécution, Supabase Auth et
 PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/WinForms.
 
 - [Dépôt GitHub](https://github.com/Vladoche/mon-bprea) et [site Pages](https://vladoche.github.io/mon-bprea/).
-- Git, Supabase PROD en lecture seule et recette Pages vérifiés le **3 décembre 2026**. Admin Windows requalifié le **30 novembre 2026**.
+- Git, Supabase PROD en lecture seule et recette Pages vérifiés le **7 décembre 2026**. Admin Windows requalifié le **30 novembre 2026**.
 - Le [changelog](../../CHANGELOG.md) conserve les changements et le
   [registre Pages](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages)
   les déploiements. Les validations conservent leurs dates, périmètres et limites.
@@ -16,16 +16,17 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 | Repère | État vérifié |
 | --- | --- |
+| Référence du déploiement UC3-A | `e55b44f327d8dfd1a5924818fe814ab5584b5138`, fusion de la [PR #104](https://github.com/Vladoche/mon-bprea/pull/104) sur main le 7 décembre à 06:59:29 UTC. |
 | Référence du déploiement UC4-C | `a52ecb729f78ea3bb19f180160efc2d3d3c19903`, fusion de la [PR #100](https://github.com/Vladoche/mon-bprea/pull/100) sur `main` le 3 décembre à 10:23:39 UTC. |
 | Fusion du correctif Admin | [#89, requalification des sauvegardes](https://github.com/Vladoche/mon-bprea/pull/89), 22/11/2026 à 16:36:31 UTC |
 | Fusions antérieures depuis Pages #67 | [#83, hygiène Git](https://github.com/Vladoche/mon-bprea/pull/83), [#84, Admin 2.3](https://github.com/Vladoche/mon-bprea/pull/84), [#85, audit technique du lot B](https://github.com/Vladoche/mon-bprea/pull/85), [#86, Mon parcours BPREA](https://github.com/Vladoche/mon-bprea/pull/86), [#87, assainissement documentaire](https://github.com/Vladoche/mon-bprea/pull/87) et [#88, contrôles documentaires automatiques](https://github.com/Vladoche/mon-bprea/pull/88). |
 
 ## C — Fusion, validation et publication
 
-| État | Périmètre vérifié au 3 décembre 2026 |
+| État | Périmètre vérifié au 7 décembre 2026 |
 | --- | --- |
-| **Déployé** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
-| **Candidat UC3-A** | Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7 candidate. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
+| **Publication du 3 décembre** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
+| **Déployé** | [Pages #73](https://github.com/Vladoche/mon-bprea/actions/runs/47768900180), le 7 décembre. Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
 | **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
@@ -75,16 +76,17 @@ fixe les vérifications avant lancement et la recette hébergée.
 
 ## D — Modules
 
-Pages #72 sert les rubriques pédagogiques, le calendrier de formation et le Parcours.
+Pages #73 sert les rubriques pédagogiques, le calendrier de formation et le Parcours.
 
 | Module | État / dernier jalon majeur | Limites importantes | Référence |
 | --- | --- | --- | --- |
 | Navigation et accueil | Header/footer 2027, accueil panoramique ; #59–#61 | Reprise seulement depuis une activité datée fiable | [Navigation](../architecture/NAVIGATION.md) |
-| Mes cours | Sept UC/UCARE, progression réelle, anecdote après les UC ; #60 | Quatre cours UC3 et 59 cours UC4 sur Pages | [Architecture](../architecture/ARCHITECTURE.md) |
+| Mes cours | Sept UC/UCARE, progression réelle, anecdote après les UC ; #60 | 19 cours UC3 et 59 cours UC4 sur Pages | [Architecture](../architecture/ARCHITECTURE.md) |
 | Pages UC | Quatorze chapitres de comptabilité UC4 sur Pages | Les 59 leçons sont accessibles sans compte | [Sources et conventions](SOURCES-COMPTABILITE-UC4.md) |
 | Lecture des cours | Sommaire interne et mise en page de lecture ; #63 | Textes et QCM UC4 chargés à la demande, complétion et persistance existantes | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | QCM | Présentation 2027 PR3 lot 2 fusionnée #65, contrats historiques conservés | La reprise datée repose sur les tentatives historisées | [Cours/QCM](../architecture/COURSE-QUIZ-SYNCHRONISATION-CLIENT.md) |
-| Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | Douze questions UC3 et 150 questions UC4 sur Pages | [Mode Drill](../architecture/MODE-DRILL.md) |
+| Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | 72 questions UC3 et 150 questions UC4 sur Pages | [Mode Drill](../architecture/MODE-DRILL.md) |
+| Entraînement agronomique | 19 familles et diagnostic de sol complet | Huit brouillons locaux par espace, sur le navigateur utilisé | [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3) |
 | Entraînement comptable | 53 familles ciblées et cas annuel v2 sur Pages | Brouillons dans le navigateur. Le cas v1 reste lisible et peut être prolongé sur une copie. | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | Tableau de bord | Présentation 2027 fusionnée en PR3 lot 4 (#69), statistiques Drill et synthèse partagée | Les indicateurs portent sur les premières réponses validées. [Validation du lot 4](../validations/VALIDATION-UI-2027-PR3-LOT4.md) | [Dashboard](../architecture/DASHBOARD.md) |
 | Calendrier | Quarante semaines publiées et personnalisation synchronisée depuis #69 | Les disponibilités UCARE et les sessions officielles restent à confirmer. Les écritures calendaires et les conflits sont qualifiés sur comptes fictifs. | [Architecture du calendrier](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel) |
