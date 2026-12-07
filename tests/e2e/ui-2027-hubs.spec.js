@@ -78,8 +78,8 @@ test('Mes cours : sept UC exactes, progression réelle, anecdote unique et sourc
       await expect(cards.nth(index).locator('progress')).toHaveCount(0);
     }
   }
-  await expect(unitProgress(page)).toHaveText('1 / 4 cours terminés · 25 %');
-  await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 25);
+  await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
+  await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 5);
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression locale sur cet appareil');
   const fact = page.getByRole('region', { name: 'Tu savais que… ?' });
   await expect(fact).toHaveCount(1);
@@ -127,12 +127,12 @@ test('compte A/B : reprise datée, cache hors ligne et historique visiteur prés
   await page.locator('#check-quiz').click(); await synced(page);
   await page.goto(prefix); await synced(page);
   await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', 'cours.html?id=rapport-cn');
-  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('25 % des cours terminés');
+  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
   await page.goto(prefix + 'mes-cours.html'); await synced(page);
-  await expect(unitProgress(page)).toContainText('25 %');
+  await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
   api.authOffline = true; api.restOffline = true;
   await page.reload();
-  await expect(unitProgress(page)).toContainText('25 %');
+  await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
   await expect(page.locator('.course-quiz-notice')).toBeVisible();
   api.authOffline = false; api.restOffline = false;
   await page.evaluate(async email => { const app = new URL(document.querySelector('script[type="module"][src]').src); const url = new URL('./auth-service.js', app); url.search = app.search; const auth = await (await import(url.href)).getAuthService(); await auth.signOut(); await auth.signIn(email, 'synthetic-password'); }, accounts.B.email);
@@ -140,7 +140,7 @@ test('compte A/B : reprise datée, cache hors ligne et historique visiteur prés
   await expect(unitProgress(page)).toContainText('0 %');
   await expect(page.locator('[data-course-resume-label]')).toHaveText('Découvrir ce cours');
   await page.evaluate(async email => { const app = new URL(document.querySelector('script[type="module"][src]').src); const url = new URL('./auth-service.js', app); url.search = app.search; const auth = await (await import(url.href)).getAuthService(); await auth.signOut(); await auth.signIn(email, 'synthetic-password'); }, accounts.A.email);
-  await synced(page); await expect(unitProgress(page)).toContainText('25 %');
+  await synced(page); await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
   await expect(page.locator('[data-course-resume-label]')).toHaveText('Reprendre ce cours');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBe(raw);
 });
@@ -202,7 +202,7 @@ for (const [file, label] of [['s-exercer.html', 'practice'], ['outils.html', 'to
   const requests = []; page.on('request', request => requests.push(request.url()));
   await page.goto(prefix + file);
   const links = page.locator('main .hub-link-card');
-  const hrefs = label === 'tools' ? ['itk.html', 'ressources.html', 'reconnaissance-plantes.html'] : ['drill.html', 'comptabilite.html', 'tableau-de-bord.html', 'calendrier.html'];
+  const hrefs = label === 'tools' ? ['itk.html', 'ressources.html', 'reconnaissance-plantes.html'] : ['drill.html', 'agronomie.html', 'comptabilite.html', 'tableau-de-bord.html', 'calendrier.html'];
   await expect(links).toHaveCount(hrefs.length);
   for (const [index, href] of hrefs.entries()) await expect(links.nth(index)).toHaveAttribute('href', href);
   if (label === 'practice') {

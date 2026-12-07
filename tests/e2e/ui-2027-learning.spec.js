@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { copyFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { lessons, units } from '../../assets/content.js';
+import { lessons, units, quizQuestionCount } from '../../assets/content.js';
+import { agronomyReadings } from '../../assets/content-uc3-reading.js';
+import { agronomyQuizzes } from '../../assets/content-uc3-quiz.js';
+import { unitLessons } from '../../assets/learning-pages.js';
 import { capture, textContrasts } from '../helpers/ui-review.js';
 import { accounts, createCourseQuizAPI } from './course-quiz-api.js';
 
 const prefix = '/mon-bprea/';
 const course = `${prefix}cours.html?id=matiere-organique`;
-const uc3Lessons = lessons.filter(lesson => lesson.unit === 'uc3');
+const uc3Lessons = unitLessons(lessons, 'uc3');
 const appearanceKey = 'bprea-demo-appearance-device-v1';
 async function scene(page, url = course) {
   await page.goto(url);
@@ -64,13 +67,13 @@ test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et cinq états vid
 test('PR3 : progression locale fiable et ouverture seule sans complétion', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'rapport-cn': { done: true } })));
   await scene(page, `${prefix}uc.html?id=uc3`);
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 4 cours terminés · 25 %');
-  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 25);
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 19 cours terminés · 5 %');
+  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 5);
   await expect(page.locator('[data-course-card-state="rapport-cn"]')).toHaveText('Terminé');
   await page.getByRole('link', { name: lessons[0].title, exact: true }).click();
   await expect(page.locator('#mark-done')).not.toBeChecked();
   await page.goBack();
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 4 cours terminés · 25 %');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 19 cours terminés · 5 %');
 });
 
 test('PR3 : progression indisponible explicite et contrôle désactivé avec raison', async ({ page }) => {
@@ -102,29 +105,45 @@ test('PR3 : un historique ambigu ne produit ni zéro certain ni fausse compléti
   await expect(page.locator('#done-state')).toHaveText('Progression indisponible');
 });
 
-test('PR3 : quatre cours intacts, sommaires dérivés, ressources, QCM et ordre pédagogique', async ({ page }) => {
+test('UC3 : lecture des dix-neuf cours, ressources, QCM et ordre pédagogique', async ({ page }) => {
   for (const [index, lesson] of uc3Lessons.entries()) {
     await scene(page, `${prefix}cours.html?id=${lesson.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title);
     await expect(page.locator('.learning-cover')).toContainText(lesson.summary);
     const original = await page.evaluate(body => {
       const template = document.createElement('template'); template.innerHTML = body;
-      return { text: template.content.textContent, headings: [...template.content.querySelectorAll('h2,h3')].map(h => h.textContent) };
-    }, lesson.body);
+      return {
+        text: template.content.textContent,
+        headings: [...template.content.querySelectorAll('h2,h3')].map(h => h.textContent),
+        tables: template.content.querySelectorAll('table').length,
+      };
+    }, lesson.body ?? agronomyReadings[lesson.id]);
     expect(await page.locator('.reading-body').textContent()).toBe(original.text);
     await expect(page.locator('.reading-toc a')).toHaveText(original.headings);
     await expect(page.locator('.essentials li')).toHaveText(lesson.essentials);
     await expect(page.getByRole('link', { name: 'Faire le QCM', exact: true })).toHaveAttribute('href', `exercices.html?id=${lesson.id}`);
-    await expect(page.locator('.finish-box')).toContainText(`${lesson.quiz.length} questions corrigées`);
+    await expect(page.locator('.finish-box').first()).toContainText(`${quizQuestionCount(lesson)} questions corrigées`);
     await expect(page.locator('.next-lesson')).toHaveAttribute('href', uc3Lessons[index + 1] ? `cours.html?id=${uc3Lessons[index + 1].id}` : 'uc.html?id=uc3');
     await expect(page.locator('#course-resources .library-associated-links')).toBeVisible();
-    await expect(page.locator('.reading-table')).toHaveCount(1);
+    await expect(page.locator('.reading-table')).toHaveCount(original.tables);
   }
   await scene(page);
   await expect(page.locator('#course-resources .library-card')).toHaveCount(1);
   await expect(page.locator('#course-resources a.library-open').first()).toHaveAttribute('href', 'documents/fiche-demo-matiere-organique.pdf');
   await page.getByRole('link', { name: 'Faire le QCM', exact: true }).click();
   await expect(page.locator('.question')).toHaveCount(lessons[0].quiz.length);
+  const agronomyId = 'uc3-battance-erosion';
+  await scene(page, `${prefix}cours.html?id=${agronomyId}`);
+  const training = page.locator('.course-finish a[href^="agronomie.html?famille=PHY06"]');
+  await expect(training).toHaveAttribute('href', `agronomie.html?famille=PHY06&cours=${agronomyId}`);
+  await page.getByRole('link', { name: 'Faire le QCM', exact: true }).click();
+  const quiz = agronomyQuizzes[agronomyId];
+  await expect(page.locator('.question')).toHaveCount(quiz.length);
+  for (const [index, q] of quiz.entries()) {
+    await page.locator('.question').nth(index).getByRole('radio', { name: q.options[q.answer], exact: true }).check();
+  }
+  await page.locator('#check-quiz').click();
+  await expect(page.locator('#quiz-result')).toContainText('3 / 3');
 });
 
 test('PR3 : ancres stables, clavier, focus et liens directs après rechargement', async ({ page }) => {
@@ -204,7 +223,7 @@ test('PR3 : compte connecté, sauvegarde en erreur puis reprise sans succès fic
   await page.locator('#mark-done').check(); await synced(page);
   expect(api.courses.get(`${accounts.A.id}:matiere-organique`).done).toBe(true);
   await scene(page, `${prefix}uc.html?id=uc3`); await synced(page);
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 4 cours terminés · 25 %');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 19 cours terminés · 5 %');
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
 });
 
@@ -262,12 +281,18 @@ test('PR3 : cinq largeurs, texte 200 %, tableaux isolés et ordre mobile', async
       for (const width of [320, 390, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 1000 }); await noOverflow(page);
         if (url.includes('cours.html')) {
-          const table = page.locator('.reading-table');
-          await expect(table).toBeAttached();
+          const tables = page.locator('.reading-table');
+          await expect(tables.first()).toBeAttached();
           if (width === 320) {
-            await table.focus(); const before = await table.evaluate(n => n.scrollLeft);
-            await page.keyboard.press('ArrowRight');
-            await expect.poll(() => table.evaluate(n => n.scrollLeft)).toBeGreaterThan(before);
+            for (const table of await tables.all()) {
+              await expect(table).toHaveAttribute('tabindex', '0');
+              if (await table.evaluate(node => node.scrollWidth > node.clientWidth)) {
+                await table.focus();
+                const before = await table.evaluate(node => node.scrollLeft);
+                await page.keyboard.press('ArrowRight');
+                await expect.poll(() => table.evaluate(node => node.scrollLeft)).toBeGreaterThan(before);
+              }
+            }
             const order = await page.locator('.reading-layout').evaluate(n => [...n.children].map(c => ({ top: c.getBoundingClientRect().top, class: c.className })));
             expect(order.map(n => n.top)).toEqual([...order.map(n => n.top)].sort((a, b) => a - b));
           }

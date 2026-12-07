@@ -4884,6 +4884,1866 @@
         "title": "Identifier le régime fiscal des bénéfices agricoles",
         "url": "cours.html?id=uc4-regime-fiscal-ba"
       }
+    },
+    {
+      "id": "uc3a-drill-pedogenese-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Description du profil",
+      "type": "single-choice",
+      "prompt": "Avant de classer un profil ouvert près d’une planche, que consigner au premier relevé ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Profondeur, transitions, racines et couleur de chaque couche"
+        },
+        {
+          "id": "b",
+          "text": "L’essence de la haie et la note de rendement seulement"
+        },
+        {
+          "id": "c",
+          "text": "Le nom supposé des horizons, sans observation"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une description structurée peut être vérifiée par une seconde coupe ou un autre observateur.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Pédogenèse, roche mère et horizons",
+        "url": "cours.html?id=uc3-pedogenese"
+      },
+      "sourceLesson": "uc3-pedogenese"
+    },
+    {
+      "id": "uc3a-drill-pedogenese-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Matériau parental",
+      "type": "single-choice",
+      "prompt": "La roche affleure en haut de pente. Plus bas, un dépôt vient de matériaux entraînés sur le versant. Quelle hypothèse évite un raccourci ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le sol du bas s’est forcément formé dans l’affleurement"
+        },
+        {
+          "id": "b",
+          "text": "Le sol du bas peut s’être formé sur un dépôt de pente"
+        },
+        {
+          "id": "c",
+          "text": "Les deux fosses auront les mêmes horizons"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le matériau parental peut être un dépôt transporté. Vérifie la stratification, la continuité et la nature des fragments.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Pédogenèse, roche mère et horizons",
+        "url": "cours.html?id=uc3-pedogenese"
+      },
+      "sourceLesson": "uc3-pedogenese"
+    },
+    {
+      "id": "uc3a-drill-pedogenese-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Hydromorphie",
+      "type": "single-choice",
+      "prompt": "Des marques grises et rouille apparaissent sous 30 cm. Quelle suite permet d’évaluer une influence de l’eau ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Déduire une nappe permanente de la seule couleur"
+        },
+        {
+          "id": "b",
+          "text": "Considérer la couche comme le résultat d’un labour certain"
+        },
+        {
+          "id": "c",
+          "text": "Vérifier drainage, humidité et évolution des traces en saison"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les couleurs peuvent orienter vers des variations de l’état d’oxydation. L’eau et la distribution des traces se vérifient en contexte.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Pédogenèse, roche mère et horizons",
+        "url": "cours.html?id=uc3-pedogenese"
+      },
+      "sourceLesson": "uc3-pedogenese"
+    },
+    {
+      "id": "uc3a-drill-constituants-phases-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Phase liquide",
+      "type": "single-choice",
+      "prompt": "Dans l’eau présente entre les agrégats, que désigne la solution du sol ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Les particules minérales supérieures à 2 mm"
+        },
+        {
+          "id": "b",
+          "text": "L’eau du sol et ses solutés"
+        },
+        {
+          "id": "c",
+          "text": "La fraction gazeuse à pression constante"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La solution du sol contient l’eau et des espèces dissoutes, dont des éléments utilisables par les racines.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les constituants et les phases du sol",
+        "url": "cours.html?id=uc3-constituants-phases"
+      },
+      "sourceLesson": "uc3-constituants-phases"
+    },
+    {
+      "id": "uc3a-drill-constituants-phases-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Phases du sol",
+      "type": "single-choice",
+      "prompt": "Une motte de 250 cm³ contient 110 cm³ de pores. Après drainage, 62 cm³ restent occupés par l’eau. Quel volume occupe l’air ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48 cm³"
+        },
+        {
+          "id": "b",
+          "text": "140 cm³"
+        },
+        {
+          "id": "c",
+          "text": "188 cm³"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les 110 cm³ de pores sont partagés entre eau et air. Il reste 110 − 62 = 48 cm³.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les constituants et les phases du sol",
+        "url": "cours.html?id=uc3-constituants-phases"
+      },
+      "sourceLesson": "uc3-constituants-phases"
+    },
+    {
+      "id": "uc3a-drill-constituants-phases-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Bases massique et volumique",
+      "type": "single-choice",
+      "prompt": "On connaît le taux massique d’eau et la porosité volumique. Quelle donnée supplémentaire sert au calcul du volume occupé par l’eau ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La granulométrie seule"
+        },
+        {
+          "id": "b",
+          "text": "Le rapport C/N"
+        },
+        {
+          "id": "c",
+          "text": "La densité apparente sèche du sol sur la même base"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La densité apparente relie la masse sèche mesurée au volume total. La densité de l’eau permet ensuite de convertir sa masse en volume.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Les constituants et les phases du sol",
+        "url": "cours.html?id=uc3-constituants-phases"
+      },
+      "sourceLesson": "uc3-constituants-phases"
+    },
+    {
+      "id": "uc3a-drill-granulometrie-texture-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Limons totaux",
+      "type": "single-choice",
+      "prompt": "Le bulletin donne LF = 24,1 % et LG = 18,9 % sur la même terre fine. Quel pourcentage de limons placer dans le triangle ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "24,1 %"
+        },
+        {
+          "id": "b",
+          "text": "18,9 %"
+        },
+        {
+          "id": "c",
+          "text": "43,0 %"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le diagramme reçoit la fraction totale des limons, soit 24,1 + 18,9.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Granulométrie et classes de texture",
+        "url": "cours.html?id=uc3-granulometrie-texture"
+      },
+      "sourceLesson": "uc3-granulometrie-texture"
+    },
+    {
+      "id": "uc3a-drill-granulometrie-texture-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Triangle du cours",
+      "type": "single-choice",
+      "prompt": "A = 45 %, L = 30 %, S = 25 %. Quelle zone indique le triangle du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Terre limoneuse"
+        },
+        {
+          "id": "b",
+          "text": "Terre argileuse"
+        },
+        {
+          "id": "c",
+          "text": "Terre sableuse"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Dans le diagramme Jamagne et Bétrémieux du cours, 45 % d’argile se situe dans la bande argileuse quelle que soit l’abscisse possible à cette hauteur.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Granulométrie et classes de texture",
+        "url": "cours.html?id=uc3-granulometrie-texture"
+      },
+      "sourceLesson": "uc3-granulometrie-texture"
+    },
+    {
+      "id": "uc3a-drill-granulometrie-texture-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Arrondi granulométrique",
+      "type": "single-choice",
+      "prompt": "Une analyse donne A = 20,1 %, L = 49,9 % et S = 30,2 % sur la même base. Quelle opération est cohérente à condition de signaler la normalisation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiplier chaque fraction par 100 ÷ 100,2"
+        },
+        {
+          "id": "b",
+          "text": "Retirer les 0,2 points uniquement à l’argile"
+        },
+        {
+          "id": "c",
+          "text": "Ajouter le taux de calcaire aux trois valeurs"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une correction proportionnelle équilibre le total et maintient les rapports entre fractions. Elle suppose un écart imputable aux arrondis.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Granulométrie et classes de texture",
+        "url": "cours.html?id=uc3-granulometrie-texture"
+      },
+      "sourceLesson": "uc3-granulometrie-texture"
+    },
+    {
+      "id": "uc3a-drill-granulometrie-texture-4",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Référentiel textural",
+      "type": "single-choice",
+      "prompt": "Un bulletin GEPPA et ton triangle du cours donnent des libellés différents pour la même composition. Quelle démarche adopter ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choisir le résultat selon le libellé le plus détaillé"
+        },
+        {
+          "id": "b",
+          "text": "Modifier la granulométrie pour obtenir le même nom"
+        },
+        {
+          "id": "c",
+          "text": "Garder la granulométrie et indiquer le référentiel de chaque classe"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La composition peut être commune alors que les frontières et les noms de classes appartiennent à deux référentiels différents.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Granulométrie et classes de texture",
+        "url": "cours.html?id=uc3-granulometrie-texture"
+      },
+      "sourceLesson": "uc3-granulometrie-texture"
+    },
+    {
+      "id": "uc3a-drill-texture-terrain-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Test sec",
+      "type": "single-choice",
+      "prompt": "La terre sèche frotte et des grains rugueux se sentent bien. Quelle fraction le support invite-t-il à rechercher ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Les sables grossiers"
+        },
+        {
+          "id": "b",
+          "text": "Les limons fins"
+        },
+        {
+          "id": "c",
+          "text": "Les argiles colloïdales"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La sensation rugueuse renvoie aux gros grains de sable dans la grille de toucher à sec.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Déterminer la texture sur le terrain",
+        "url": "cours.html?id=uc3-texture-terrain"
+      },
+      "sourceLesson": "uc3-texture-terrain"
+    },
+    {
+      "id": "uc3a-drill-texture-terrain-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Anneau humide",
+      "type": "single-choice",
+      "prompt": "Le boudin humidifié se ferme en anneau. Quel repère propose le support ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Argile sous le repère de 10 %"
+        },
+        {
+          "id": "b",
+          "text": "Argile exactement à 30 %"
+        },
+        {
+          "id": "c",
+          "text": "Argile au-dessus du repère de 30 %"
+        }
+      ],
+      "answer": "c",
+      "explanation": "C’est un seuil d’estimation tactile. Une granulométrie est nécessaire pour préciser le taux.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Déterminer la texture sur le terrain",
+        "url": "cours.html?id=uc3-texture-terrain"
+      },
+      "sourceLesson": "uc3-texture-terrain"
+    },
+    {
+      "id": "uc3a-drill-texture-terrain-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Conditions du test",
+      "type": "single-choice",
+      "prompt": "Sur le premier prélèvement terre très humide et anneau possible, sur le second terre à peine humide et boudin impossible. Quelle prochaine opération est utile ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moyenner les deux seuils de la grille"
+        },
+        {
+          "id": "b",
+          "text": "Répéter sur la même couche à humidité de travail comparable"
+        },
+        {
+          "id": "c",
+          "text": "Attribuer aussitôt deux textures de laboratoire"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’eau modifie cohésion et plasticité. Un protocole reproductible permet d’interpréter l’écart.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Déterminer la texture sur le terrain",
+        "url": "cours.html?id=uc3-texture-terrain"
+      },
+      "sourceLesson": "uc3-texture-terrain"
+    },
+    {
+      "id": "uc3a-drill-structure-porosite-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Ressuyage",
+      "type": "single-choice",
+      "prompt": "La motte prélevée à la profondeur de travail se malaxe en pâte et l’outil la lisse. Quelle hypothèse vérifier avant de repasser ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La teneur en sable a augmenté"
+        },
+        {
+          "id": "b",
+          "text": "La couche est encore trop humide pour le travail prévu"
+        },
+        {
+          "id": "c",
+          "text": "Le stock d’humus vient de doubler"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le comportement pâteux et le lissage signalent un ressuyage insuffisant pour le travail envisagé.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Structure, agrégation, porosité et tassement",
+        "url": "cours.html?id=uc3-structure-porosite"
+      },
+      "sourceLesson": "uc3-structure-porosite"
+    },
+    {
+      "id": "uc3a-drill-structure-porosite-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Structure particulaire",
+      "type": "single-choice",
+      "prompt": "Dans un horizon sableux, les grains se séparent facilement et les agrégats sont rares. Quel type décrit la grille ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Particulaire"
+        },
+        {
+          "id": "b",
+          "text": "Compacte"
+        },
+        {
+          "id": "c",
+          "text": "Fragmentaire à gros agrégats"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une structure particulaire présente des grains peu liés. Ce constat est distinct d’une analyse granulométrique.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Structure, agrégation, porosité et tassement",
+        "url": "cours.html?id=uc3-structure-porosite"
+      },
+      "sourceLesson": "uc3-structure-porosite"
+    },
+    {
+      "id": "uc3a-drill-structure-porosite-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Réserve et enracinement",
+      "type": "single-choice",
+      "prompt": "Sous un tunnel, les racines explorent 20 cm au lieu des 45 cm prévus. La terre sous 20 cm est encore humide. Quelle interprétation retenir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La RFU est forcément plus grande"
+        },
+        {
+          "id": "b",
+          "text": "Les plantes disposent de toute l’eau jusqu’à 45 cm"
+        },
+        {
+          "id": "c",
+          "text": "La réserve accessible peut être réduite et la cause de la faible exploration doit être vérifiée"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le calcul doit considérer le volume réellement exploité. Cherche les obstacles et confronte les profils aux besoins de la culture.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Structure, agrégation, porosité et tassement",
+        "url": "cours.html?id=uc3-structure-porosite"
+      },
+      "sourceLesson": "uc3-structure-porosite"
+    },
+    {
+      "id": "uc3a-drill-battance-erosion-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Seuil de battance",
+      "type": "single-choice",
+      "prompt": "Le calcul donne exactement 1,80 avant arrondi. Comment le classer selon la convention du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Très battant"
+        },
+        {
+          "id": "b",
+          "text": "Non battant"
+        },
+        {
+          "id": "c",
+          "text": "Moyennement battant"
+        }
+      ],
+      "answer": "c",
+      "explanation": "L’intervalle moyennement battant couvre les deux seuils, de 1,4 à 1,8 inclus.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Battance, érosion et conséquences agronomiques",
+        "url": "cours.html?id=uc3-battance-erosion"
+      },
+      "sourceLesson": "uc3-battance-erosion"
+    },
+    {
+      "id": "uc3a-drill-battance-erosion-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Calcul de l’indice de battance",
+      "type": "single-choice",
+      "prompt": "LF = 28 %, LG = 16 %, A = 15 %, MO = 1,5 % et pH = 7,5. Quel indice obtient-on ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,70"
+        },
+        {
+          "id": "b",
+          "text": "1,80"
+        },
+        {
+          "id": "c",
+          "text": "1,90"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le quotient est (42 + 12) ÷ (15 + 15) = 1,80. On retire 0,2 × 0,5 = 0,10.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Battance, érosion et conséquences agronomiques",
+        "url": "cours.html?id=uc3-battance-erosion"
+      },
+      "sourceLesson": "uc3-battance-erosion"
+    },
+    {
+      "id": "uc3a-drill-battance-erosion-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés physiques du sol",
+      "concept": "Battance et érosion",
+      "type": "single-choice",
+      "prompt": "Deux secteurs ont le même IB. Dans le secteur nu en pente, on observe des rigoles. Dans le secteur couvert, aucune rigole. Quel facteur supplémentaire est directement pertinent ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’IB doit être doublé dans le secteur couvert"
+        },
+        {
+          "id": "b",
+          "text": "La couverture et la pente modulent le ruissellement et le transport des particules"
+        },
+        {
+          "id": "c",
+          "text": "La granulométrie ne peut être comparable entre les deux secteurs"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’indice décrit une sensibilité théorique. L’état de surface, le relief et la pluie aident à expliquer le transport observé.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Battance, érosion et conséquences agronomiques",
+        "url": "cours.html?id=uc3-battance-erosion"
+      },
+      "sourceLesson": "uc3-battance-erosion"
+    },
+    {
+      "id": "uc3a-drill-matiere-organique-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Cycle de la matière organique",
+      "type": "single-choice",
+      "prompt": "Après incorporation d’un couvert, quelles sont deux voies possibles pour son carbone ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il devient entièrement soluble dans l’eau du sol"
+        },
+        {
+          "id": "b",
+          "text": "Une part est émise en CO₂ et une part peut être stabilisée dans le sol"
+        },
+        {
+          "id": "c",
+          "text": "Il est entièrement exporté par la récolte suivante"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Les décomposeurs respirent et transforment le substrat. Une partie des produits et débris peut persister par association avec le sol.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Le cycle de la matière organique",
+        "url": "cours.html?id=matiere-organique"
+      },
+      "sourceLesson": "matiere-organique"
+    },
+    {
+      "id": "uc3a-drill-matiere-organique-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Agents de dégradation",
+      "type": "single-choice",
+      "prompt": "Sous un paillis humide, des collemboles et du mycélium sont observés. Quels rôles formuler ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fragmentation et transformations biologiques des résidus"
+        },
+        {
+          "id": "b",
+          "text": "Production de P₂O₅ total à partir de la pluie"
+        },
+        {
+          "id": "c",
+          "text": "Calcul direct du stock de MO à partir du recouvrement"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Plusieurs organismes interagissent avec les résidus. La faune peut fragmenter et les champignons participent aux transformations.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Le cycle de la matière organique",
+        "url": "cours.html?id=matiere-organique"
+      },
+      "sourceLesson": "matiere-organique"
+    },
+    {
+      "id": "uc3a-drill-matiere-organique-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Échelle du suivi organique",
+      "type": "single-choice",
+      "prompt": "Le paillis se décompose visiblement plus vite dans une bande. Que mesurer pour comparer l’évolution du stock organique ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uniquement le temps de disparition des feuilles"
+        },
+        {
+          "id": "b",
+          "text": "La respiration lors d’un unique passage sans noter l’humidité"
+        },
+        {
+          "id": "c",
+          "text": "La teneur et la masse de terre fine à une profondeur suivie, avec un protocole comparable"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le devenir du paillis et le stock de la couche sont deux informations complémentaires. La comparaison d’un stock demande une base de masse et de profondeur.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Le cycle de la matière organique",
+        "url": "cours.html?id=matiere-organique"
+      },
+      "sourceLesson": "matiere-organique"
+    },
+    {
+      "id": "uc3a-drill-rapport-cn-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Calcul du C/N",
+      "type": "single-choice",
+      "prompt": "Dans un lot de résidus, 48 kg de C sont associés à 2 kg d’azote. Quel est le rapport massique C/N ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "96"
+        },
+        {
+          "id": "b",
+          "text": "24"
+        },
+        {
+          "id": "c",
+          "text": "46"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le rapport divise la masse de carbone par la masse d’azote, soit 48 ÷ 2.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Le rapport carbone / azote (C/N)",
+        "url": "cours.html?id=rapport-cn"
+      },
+      "sourceLesson": "rapport-cn"
+    },
+    {
+      "id": "uc3a-drill-rapport-cn-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Immobilisation de l’azote",
+      "type": "single-choice",
+      "prompt": "Une culture exigeante suit de près l’incorporation d’une matière sèche très carbonée. Quelle hypothèse mérite une observation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une immobilisation temporaire de l’azote lors de la dégradation"
+        },
+        {
+          "id": "b",
+          "text": "Une libération certaine et immédiate de l’azote organique"
+        },
+        {
+          "id": "c",
+          "text": "Une hausse immédiate de la teneur en argile"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les microorganismes peuvent utiliser temporairement l’azote minéral pour dégrader les résidus. Leur activité varie avec le milieu.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Le rapport carbone / azote (C/N)",
+        "url": "cours.html?id=rapport-cn"
+      },
+      "sourceLesson": "rapport-cn"
+    },
+    {
+      "id": "uc3a-drill-rapport-cn-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "C/N d’un mélange",
+      "type": "single-choice",
+      "prompt": "Un mélange associe 8 kg C et 0,4 kg N de couvert à 16 kg C et 0,2 kg N de paille. Quel C/N obtient-on ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50"
+        },
+        {
+          "id": "b",
+          "text": "33"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        }
+      ],
+      "answer": "c",
+      "explanation": "On calcule (8 + 16) ÷ (0,4 + 0,2) = 40. Les rapports individuels sont pondérés par les masses.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Le rapport carbone / azote (C/N)",
+        "url": "cours.html?id=rapport-cn"
+      },
+      "sourceLesson": "rapport-cn"
+    },
+    {
+      "id": "uc3a-drill-pedofaune-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Groupes de vers",
+      "type": "single-choice",
+      "prompt": "Des vers creusent des galeries profondes verticales et tirent des résidus de surface vers ces galeries. À quel groupe ce comportement correspond-il ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Épigés"
+        },
+        {
+          "id": "b",
+          "text": "Anéciques"
+        },
+        {
+          "id": "c",
+          "text": "Endogés"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le fonctionnement typique des anéciques relie la litière de surface aux horizons plus profonds.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "La pédofaune et les vers de terre",
+        "url": "cours.html?id=pedofaune"
+      },
+      "sourceLesson": "pedofaune"
+    },
+    {
+      "id": "uc3a-drill-pedofaune-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Endogés",
+      "type": "single-choice",
+      "prompt": "Quel rôle attribuer à des vers observés surtout dans la terre minérale, dans des galeries temporaires plutôt horizontales ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Endogés, mélange de la terre lors de l’ingestion"
+        },
+        {
+          "id": "b",
+          "text": "Épigés, activité exclusivement à l’entrée des galeries profondes"
+        },
+        {
+          "id": "c",
+          "text": "Anéciques, transformation à partir d’une litière toujours intacte"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les endogés se nourrissent surtout dans la terre et modifient l’organisation des horizons minéraux.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "La pédofaune et les vers de terre",
+        "url": "cours.html?id=pedofaune"
+      },
+      "sourceLesson": "pedofaune"
+    },
+    {
+      "id": "uc3a-drill-pedofaune-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Comparaison de comptages",
+      "type": "single-choice",
+      "prompt": "Dix vers sont prélevés sous abri humide et deux en plein champ sec. Comment qualifier la comparaison ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elle démontre un effet favorable de l’abri"
+        },
+        {
+          "id": "b",
+          "text": "Elle mesure la biomasse microbienne"
+        },
+        {
+          "id": "c",
+          "text": "Il faut standardiser volume, méthode, date et conditions d’humidité"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Un comptage varie avec la météo et la méthode. La comparabilité améliore l’interprétation du contraste.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "La pédofaune et les vers de terre",
+        "url": "cours.html?id=pedofaune"
+      },
+      "sourceLesson": "pedofaune"
+    },
+    {
+      "id": "uc3a-drill-pedoflore-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Activités enzymatiques",
+      "type": "single-choice",
+      "prompt": "Une activité phosphatase est mesurée sur un sol. Quelle information apporte-t-elle ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La quantité exacte de phosphore absorbée par la culture"
+        },
+        {
+          "id": "b",
+          "text": "Un potentiel de transformation de certains composés phosphorés sous le protocole"
+        },
+        {
+          "id": "c",
+          "text": "Le nombre de vers anéciques par mètre carré"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Une mesure enzymatique porte sur une activité définie et ses conditions expérimentales.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Pédoflore et indicateurs biologiques",
+        "url": "cours.html?id=pedoflore"
+      },
+      "sourceLesson": "pedoflore"
+    },
+    {
+      "id": "uc3a-drill-pedoflore-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Respiration du sol",
+      "type": "single-choice",
+      "prompt": "Deux échantillons donnent des émissions de CO₂ différentes après réhumectation. Quel contexte noter ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La couleur des bacs uniquement"
+        },
+        {
+          "id": "b",
+          "text": "La CEC et le prix du matériel"
+        },
+        {
+          "id": "c",
+          "text": "L’humidité de départ, la température et le protocole de mesure"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La reprise d’activité et l’émission de CO₂ dépendent de ces facteurs. Ils conditionnent la comparaison.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Pédoflore et indicateurs biologiques",
+        "url": "cours.html?id=pedoflore"
+      },
+      "sourceLesson": "pedoflore"
+    },
+    {
+      "id": "uc3a-drill-pedoflore-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Diagnostic biologique",
+      "type": "single-choice",
+      "prompt": "Une bande a une biomasse microbienne plus élevée, une respiration plus basse et une température plus froide lors du prélèvement. Quelle conclusion défendre ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Décrire des indicateurs distincts et comparer à conditions similaires avant d’attribuer l’écart"
+        },
+        {
+          "id": "b",
+          "text": "Classer immédiatement la bande comme biologiquement dégradée"
+        },
+        {
+          "id": "c",
+          "text": "Déduire que son stock de MO diminue de façon certaine"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La quantité de microorganismes et leur activité mesurée sont complémentaires. La température offre une explication à tester.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Pédoflore et indicateurs biologiques",
+        "url": "cours.html?id=pedoflore"
+      },
+      "sourceLesson": "pedoflore"
+    },
+    {
+      "id": "uc3a-drill-formes-humus-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Formes d’humus",
+      "type": "single-choice",
+      "prompt": "En milieu durablement saturé d’eau, quelle forme le cours associe-t-il à une accumulation organique en anaérobiose ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le mull typique de litière aérée"
+        },
+        {
+          "id": "b",
+          "text": "La tourbe"
+        },
+        {
+          "id": "c",
+          "text": "Un horizon R"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La saturation limite l’oxygénation et favorise la persistance de matières organiques sous certaines conditions.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Les formes d’humus et les conditions d’humification",
+        "url": "cours.html?id=uc3-formes-humus"
+      },
+      "sourceLesson": "uc3-formes-humus"
+    },
+    {
+      "id": "uc3a-drill-formes-humus-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Dégradation de litière",
+      "type": "single-choice",
+      "prompt": "Une litière fragmentée persiste avec une incorporation progressive dans la terre. Quel repère de terrain est plausible ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un moder"
+        },
+        {
+          "id": "b",
+          "text": "Un horizon de roche continue"
+        },
+        {
+          "id": "c",
+          "text": "Une mesure directe de K2"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le moder présente des couches organiques visibles et une transition vers la terre minérale.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Les formes d’humus et les conditions d’humification",
+        "url": "cours.html?id=uc3-formes-humus"
+      },
+      "sourceLesson": "uc3-formes-humus"
+    },
+    {
+      "id": "uc3a-drill-formes-humus-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Persistance de la matière organique",
+      "type": "single-choice",
+      "prompt": "Quel contrôle privilégier pour comparer la MO de deux sols avec litières similaires ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Comparer uniquement la couleur des feuilles"
+        },
+        {
+          "id": "b",
+          "text": "Déduire des stocks identiques du même nom d’humus"
+        },
+        {
+          "id": "c",
+          "text": "Examiner stocks, conditions du milieu et associations organo-minérales"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La ressemblance des litières ne suffit pas à définir le stock de la couche ni son évolution.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Les formes d’humus et les conditions d’humification",
+        "url": "cours.html?id=uc3-formes-humus"
+      },
+      "sourceLesson": "uc3-formes-humus"
+    },
+    {
+      "id": "uc3a-drill-complexe-argilo-humique-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Échange cationique",
+      "type": "single-choice",
+      "prompt": "Entre quelles phases un cation peut-il se redistribuer rapidement ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Surfaces échangeuses et solution du sol"
+        },
+        {
+          "id": "b",
+          "text": "Roche continue et atmosphère seulement"
+        },
+        {
+          "id": "c",
+          "text": "Particules de sable et soleil"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les cations retenus temporairement sur les surfaces sont en équilibre avec les espèces dissoutes dans la solution.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Le complexe argilo-humique",
+        "url": "cours.html?id=uc3-complexe-argilo-humique"
+      },
+      "sourceLesson": "uc3-complexe-argilo-humique"
+    },
+    {
+      "id": "uc3a-drill-complexe-argilo-humique-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Origine des charges",
+      "type": "single-choice",
+      "prompt": "Deux horizons ont la même proportion d’argile mais des CEC différentes. Quelle explication tester ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un calcul identique doit donner des CEC identiques"
+        },
+        {
+          "id": "b",
+          "text": "La nature des argiles, la MO, le pH et la méthode peuvent différer"
+        },
+        {
+          "id": "c",
+          "text": "La texture donne directement le taux d’humification"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le pourcentage d’argile ne résume pas les surfaces réactives. Qualifie aussi la contribution de la MO et le pH de mesure.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Le complexe argilo-humique",
+        "url": "cours.html?id=uc3-complexe-argilo-humique"
+      },
+      "sourceLesson": "uc3-complexe-argilo-humique"
+    },
+    {
+      "id": "uc3a-drill-complexe-argilo-humique-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Fonction physique",
+      "type": "single-choice",
+      "prompt": "La bande à forte CEC présente des mottes lissées et des racines coudées. Quelle lecture est cohérente ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La forte CEC garantit une structure fragmentaire"
+        },
+        {
+          "id": "b",
+          "text": "Une erreur de pH est démontrée"
+        },
+        {
+          "id": "c",
+          "text": "La capacité de rétention chimique peut coexister avec un tassement à confirmer"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les deux propriétés décrivent des fonctions différentes. La structure s’observe directement dans les horizons concernés.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Le complexe argilo-humique",
+        "url": "cours.html?id=uc3-complexe-argilo-humique"
+      },
+      "sourceLesson": "uc3-complexe-argilo-humique"
+    },
+    {
+      "id": "uc3a-drill-stock-matiere-organique-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Masse de terre",
+      "type": "single-choice",
+      "prompt": "Un carré couvre 600 m². La couche de 30 cm a une densité apparente de 1,4 t/m³, sans correction de pierrosité. Quelle masse ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "252 t"
+        },
+        {
+          "id": "b",
+          "text": "180 t"
+        },
+        {
+          "id": "c",
+          "text": "25,2 t"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La couche contient 600 × 0,30 = 180 m³. La masse vaut 180 × 1,4 = 252 t.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Calculer le stock de matière organique du sol",
+        "url": "cours.html?id=uc3-stock-matiere-organique"
+      },
+      "sourceLesson": "uc3-stock-matiere-organique"
+    },
+    {
+      "id": "uc3a-drill-stock-matiere-organique-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Volume matriciel",
+      "type": "single-choice",
+      "prompt": "Une couche représente 200 m³ de sol total, dont 10 % du volume est occupé par des cailloux. La densité apparente de la matrice vaut 1,25 t/m³. Quel tonnage de terre fine ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "250 t"
+        },
+        {
+          "id": "b",
+          "text": "225 t"
+        },
+        {
+          "id": "c",
+          "text": "180 t"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Il reste 180 m³ de volume matriciel. On applique la densité à ce volume, soit 180 × 1,25 = 225 t.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Calculer le stock de matière organique du sol",
+        "url": "cours.html?id=uc3-stock-matiere-organique"
+      },
+      "sourceLesson": "uc3-stock-matiere-organique"
+    },
+    {
+      "id": "uc3a-drill-stock-matiere-organique-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Stock organique comparable",
+      "type": "single-choice",
+      "prompt": "On compare un stock sur 15 cm à un second sur 30 cm. Quelle précaution précède une conclusion sur l’évolution ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Comparer directement les stocks en tonnes"
+        },
+        {
+          "id": "b",
+          "text": "Doubler toujours la valeur des 15 cm"
+        },
+        {
+          "id": "c",
+          "text": "Ramener les prélèvements à une base de couche et de terre fine comparable"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une différence de profondeur ou de masse de référence peut suffire à produire un écart apparent.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Calculer le stock de matière organique du sol",
+        "url": "cours.html?id=uc3-stock-matiere-organique"
+      },
+      "sourceLesson": "uc3-stock-matiere-organique"
+    },
+    {
+      "id": "uc3a-drill-bilan-humique-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "K2 et conversion",
+      "type": "single-choice",
+      "prompt": "Stock de référence de 18 t, K2 de 0,012 par an. Quelle perte annuelle en kg ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "21,6 kg"
+        },
+        {
+          "id": "b",
+          "text": "216 kg"
+        },
+        {
+          "id": "c",
+          "text": "2 160 kg"
+        }
+      ],
+      "answer": "b",
+      "explanation": "18 t donnent 18 000 kg. K2 est déjà une fraction. 18 000 × 0,012 = 216 kg.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Construire et interpréter un bilan humique",
+        "url": "cours.html?id=uc3-bilan-humique"
+      },
+      "sourceLesson": "uc3-bilan-humique"
+    },
+    {
+      "id": "uc3a-drill-bilan-humique-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Surface des restitutions",
+      "type": "single-choice",
+      "prompt": "Un couvert restitue 350 kg d’humus/ha. La parcelle couvre 1 200 m². Combien inscrire pour la parcelle ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "42 kg"
+        },
+        {
+          "id": "b",
+          "text": "350 kg"
+        },
+        {
+          "id": "c",
+          "text": "420 kg"
+        }
+      ],
+      "answer": "a",
+      "explanation": "On multiplie la valeur par hectare par 0,12 ha. La restitution est déjà exprimée en humus.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Construire et interpréter un bilan humique",
+        "url": "cours.html?id=uc3-bilan-humique"
+      },
+      "sourceLesson": "uc3-bilan-humique"
+    },
+    {
+      "id": "uc3a-drill-bilan-humique-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Bilan humique",
+      "type": "single-choice",
+      "prompt": "La perte estimée est de 160 kg/an sur la parcelle. Le précédent apporte 70 kg d’humus, l’engrais vert 110 kg. Quel bilan ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−20 kg/an"
+        },
+        {
+          "id": "b",
+          "text": "+340 kg/an"
+        },
+        {
+          "id": "c",
+          "text": "+20 kg/an"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les entrées totalisent 180 kg d’humus sur la parcelle. Le bilan annuel est de 180 − 160 = +20 kg.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Construire et interpréter un bilan humique",
+        "url": "cours.html?id=uc3-bilan-humique"
+      },
+      "sourceLesson": "uc3-bilan-humique"
+    },
+    {
+      "id": "uc3a-drill-bilan-humique-4",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Le sol vivant",
+      "concept": "Hypothèses sous abri",
+      "type": "single-choice",
+      "prompt": "Un exercice sous tunnel fixe K2 à 3 %/an. Une table du cours indique une autre valeur possible. Quel taux utiliser pour le résultat attendu ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 %/an, en rappelant l’hypothèse du cas"
+        },
+        {
+          "id": "b",
+          "text": "6 %/an pour tous les tunnels"
+        },
+        {
+          "id": "c",
+          "text": "La moyenne systématique des deux valeurs"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le résultat du modèle suit les données du cas. Les références indicatives décrivent des conditions variées.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Construire et interpréter un bilan humique",
+        "url": "cours.html?id=uc3-bilan-humique"
+      },
+      "sourceLesson": "uc3-bilan-humique"
+    },
+    {
+      "id": "uc3a-drill-ph-acidite-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "pH KCl",
+      "type": "single-choice",
+      "prompt": "Quel réactif caractérise le pH KCl d’un bulletin ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un sel de potassium en solution"
+        },
+        {
+          "id": "b",
+          "text": "Le magnésium échangeable seul"
+        },
+        {
+          "id": "c",
+          "text": "Une mesure directe de calcaire en suspension"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le KCl est un électrolyte qui mobilise une partie des ions associés à la phase solide.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "pH, acidité réelle et acidité de réserve",
+        "url": "cours.html?id=uc3-ph-acidite"
+      },
+      "sourceLesson": "uc3-ph-acidite"
+    },
+    {
+      "id": "uc3a-drill-ph-acidite-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Effet tampon",
+      "type": "single-choice",
+      "prompt": "Le pH eau de deux planches est 6,1. Quel élément mérite d’être mesuré pour comparer leur résistance à une modification de pH ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La hauteur des fanes seulement"
+        },
+        {
+          "id": "b",
+          "text": "La réserve tampon liée notamment au complexe d’échange et aux carbonates"
+        },
+        {
+          "id": "c",
+          "text": "L’écart entre les surfaces des planches"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La valeur de pH définit un état. Le pouvoir tampon décrit comment la valeur peut évoluer.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "pH, acidité réelle et acidité de réserve",
+        "url": "cours.html?id=uc3-ph-acidite"
+      },
+      "sourceLesson": "uc3-ph-acidite"
+    },
+    {
+      "id": "uc3a-drill-ph-acidite-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Interprétation du pH",
+      "type": "single-choice",
+      "prompt": "Un pH eau est inférieur au repère du cas. Quelle phrase résume correctement l’action suivante ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixer la quantité de chaux en soustrayant les valeurs de pH"
+        },
+        {
+          "id": "b",
+          "text": "Prendre le pH KCl comme tonnes de chaux par hectare"
+        },
+        {
+          "id": "c",
+          "text": "Documenter calcaire, pouvoir tampon, culture et protocole avant une décision d’amendement"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une décision de correction mobilise des informations supplémentaires. Le pH est un indicateur sur une échelle logarithmique.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "pH, acidité réelle et acidité de réserve",
+        "url": "cours.html?id=uc3-ph-acidite"
+      },
+      "sourceLesson": "uc3-ph-acidite"
+    },
+    {
+      "id": "uc3a-drill-cec-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Équivalence de charge",
+      "type": "single-choice",
+      "prompt": "Quelle valeur en meq/100 g correspond à 13 cmol(+)/kg ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,3"
+        },
+        {
+          "id": "b",
+          "text": "13"
+        },
+        {
+          "id": "c",
+          "text": "130"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Les deux unités sont numériquement équivalentes.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "La capacité d’échange cationique",
+        "url": "cours.html?id=uc3-cec"
+      },
+      "sourceLesson": "uc3-cec"
+    },
+    {
+      "id": "uc3a-drill-cec-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Capacité et occupation",
+      "type": "single-choice",
+      "prompt": "La CEC d’une terre vaut 14 cmol(+)/kg. Les bases totalisent 9,8 cmol(+)/kg selon une méthode compatible. Que représente 9,8 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La charge portée par les bases échangeables considérées"
+        },
+        {
+          "id": "b",
+          "text": "La CEC corrigée en masse"
+        },
+        {
+          "id": "c",
+          "text": "Une teneur en calcium en mg/kg"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les 9,8 cmol de charge par kg décrivent le numérateur d’un taux de saturation. La capacité mesurée demeure 14.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "La capacité d’échange cationique",
+        "url": "cours.html?id=uc3-cec"
+      },
+      "sourceLesson": "uc3-cec"
+    },
+    {
+      "id": "uc3a-drill-cec-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "CEC et structure",
+      "type": "single-choice",
+      "prompt": "Une CEC plus élevée est mesurée sur la bande argileuse. Quelle information tester séparément afin de comparer le comportement à la pluie ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le résultat du QCM de la veille"
+        },
+        {
+          "id": "b",
+          "text": "Le nom de la culture suivante seul"
+        },
+        {
+          "id": "c",
+          "text": "L’état des agrégats, leur stabilité et les indices de battance"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La capacité d’échange s’interprète sur le plan chimique. Le comportement physique dépend notamment de la structure.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "La capacité d’échange cationique",
+        "url": "cours.html?id=uc3-cec"
+      },
+      "sourceLesson": "uc3-cec"
+    },
+    {
+      "id": "uc3a-drill-taux-saturation-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Somme des bases",
+      "type": "single-choice",
+      "prompt": "Le laboratoire indique en unités compatibles Ca = 8,2, Mg = 1,4, K = 0,7 et Na = 0,2. Quel est le numérateur du taux ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10,5"
+        },
+        {
+          "id": "b",
+          "text": "10,3"
+        },
+        {
+          "id": "c",
+          "text": "8,2"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il faut compter les quatre cations inclus par ce bulletin. La somme atteint 10,5.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Taux de saturation et équilibre du complexe d’échange",
+        "url": "cours.html?id=uc3-taux-saturation"
+      },
+      "sourceLesson": "uc3-taux-saturation"
+    },
+    {
+      "id": "uc3a-drill-taux-saturation-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Calcul du taux de saturation",
+      "type": "single-choice",
+      "prompt": "La CEC d’un sol vaut 18 meq/100 g et ses bases échangeables compatibles totalisent 12,6 cmol(+)/kg. Quel est le taux ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "142,9 %"
+        },
+        {
+          "id": "b",
+          "text": "7,0 %"
+        },
+        {
+          "id": "c",
+          "text": "70,0 %"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les unités de charge sont numériquement équivalentes. Le rapport 12,6 ÷ 18 × 100 vaut 70 %.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Taux de saturation et équilibre du complexe d’échange",
+        "url": "cours.html?id=uc3-taux-saturation"
+      },
+      "sourceLesson": "uc3-taux-saturation"
+    },
+    {
+      "id": "uc3a-drill-taux-saturation-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Cohérence des charges",
+      "type": "single-choice",
+      "prompt": "Le calcul donne 113 % de saturation. Quel contrôle effectuer ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remplacer le résultat par 100 % sans autre mention"
+        },
+        {
+          "id": "b",
+          "text": "Vérifier unités, méthodes et interprétation du laboratoire, notamment en sol calcaire"
+        },
+        {
+          "id": "c",
+          "text": "Remplacer la somme des bases par le pH eau"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Un résultat au-delà de 100 % demande de qualifier les données et le protocole avant d’interpréter l’occupation de la capacité.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Taux de saturation et équilibre du complexe d’échange",
+        "url": "cours.html?id=uc3-taux-saturation"
+      },
+      "sourceLesson": "uc3-taux-saturation"
+    },
+    {
+      "id": "uc3a-drill-fertilite-minerale-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Repère du phosphore",
+      "type": "single-choice",
+      "prompt": "P₂O₅ vaut 88 mg/kg Olsen. Quel repère appliquer au résultat ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Celui du potassium échangeable"
+        },
+        {
+          "id": "b",
+          "text": "Celui établi pour Olsen dans le contexte du cas"
+        },
+        {
+          "id": "c",
+          "text": "Celui de Dyer parce que les unités sont identiques"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le repère doit correspondre à la méthode et au contexte. Une même unité peut accompagner des extractions différentes.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Fertilité minérale et interprétation de P, K, Ca et Mg",
+        "url": "cours.html?id=uc3-fertilite-minerale"
+      },
+      "sourceLesson": "uc3-fertilite-minerale"
+    },
+    {
+      "id": "uc3a-drill-fertilite-minerale-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Unités et formes minérales",
+      "type": "single-choice",
+      "prompt": "Un bulletin donne une teneur en K₂O en mg/kg et une estimation d’unités de K₂O/ha. Quelle donnée relie ces deux grandeurs dans le bulletin ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La masse de terre prise comme référence par hectare"
+        },
+        {
+          "id": "b",
+          "text": "La valeur du pH KCl"
+        },
+        {
+          "id": "c",
+          "text": "Le nombre de cations du tableau"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une teneur rapportée à la masse ne devient une quantité à l’hectare qu’avec une masse de sol de référence.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Fertilité minérale et interprétation de P, K, Ca et Mg",
+        "url": "cours.html?id=uc3-fertilite-minerale"
+      },
+      "sourceLesson": "uc3-fertilite-minerale"
+    },
+    {
+      "id": "uc3a-drill-fertilite-minerale-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Carence induite",
+      "type": "single-choice",
+      "prompt": "Des feuilles montrent un symptôme compatible avec une déficience en Mg, malgré une ligne MgO dans la plage cible. Quelle autre piste est utile ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’écarter d’après la seule plage du bulletin"
+        },
+        {
+          "id": "b",
+          "text": "Attribuer aussitôt le symptôme à une carence directe de P"
+        },
+        {
+          "id": "c",
+          "text": "Examiner l’état des racines, le régime hydrique et les équilibres entre cations"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La disponibilité pour la culture dépend aussi de l’absorption et du contexte physiologique. Des observations complémentaires départagent les hypothèses.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Fertilité minérale et interprétation de P, K, Ca et Mg",
+        "url": "cours.html?id=uc3-fertilite-minerale"
+      },
+      "sourceLesson": "uc3-fertilite-minerale"
+    },
+    {
+      "id": "uc3a-drill-analyse-sol-1",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Plantes bio-indicatrices",
+      "type": "single-choice",
+      "prompt": "On note des rumex à feuilles obtuses dans un creux. Quelle première vérification correspond à l’hypothèse du support ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La dose de chaux déduite du nombre de pieds"
+        },
+        {
+          "id": "b",
+          "text": "La présence d’engorgement, le pH et la localisation comparée"
+        },
+        {
+          "id": "c",
+          "text": "L’égalité du pH entre le creux et la butte, supposée dès le départ"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’association enseignée est une piste. Une comparaison topographique, un profil humide et un pH permettent de la confronter à la parcelle.",
+      "difficulty": "Fondamentaux",
+      "reference": {
+        "title": "Lire et interpréter une analyse complète de sol",
+        "url": "cours.html?id=uc3-analyse-sol"
+      },
+      "sourceLesson": "uc3-analyse-sol"
+    },
+    {
+      "id": "uc3a-drill-analyse-sol-2",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Synthèse de parcelle",
+      "type": "single-choice",
+      "prompt": "Oignons peu levés, croûte après averses, disparition des manques dans des zones protégées, K₂O bas avec la méthode du cas. Quelle priorité immédiate argumenter ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vérifier l’obstacle à la levée, puis traiter séparément la disponibilité en K"
+        },
+        {
+          "id": "b",
+          "text": "Expliquer toute la levée par le K₂O seul"
+        },
+        {
+          "id": "c",
+          "text": "Conclure que la croûte détermine directement une dose de K"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’observation lie directement la croûte à la levée. L’écart de potassium mérite son propre diagnostic pour la suite de la culture.",
+      "difficulty": "Application",
+      "reference": {
+        "title": "Lire et interpréter une analyse complète de sol",
+        "url": "cours.html?id=uc3-analyse-sol"
+      },
+      "sourceLesson": "uc3-analyse-sol"
+    },
+    {
+      "id": "uc3a-drill-analyse-sol-3",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Information manquante",
+      "type": "single-choice",
+      "prompt": "Quel énoncé formule une information à obtenir avant de conclure sur un tassement ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La couche dure est décrite à 18 cm"
+        },
+        {
+          "id": "b",
+          "text": "L’IB calculé vaut 1,46"
+        },
+        {
+          "id": "c",
+          "text": "Comparer résistance et enracinement dans et hors passage au même état d’humidité"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le contrôle proposé manque au dossier initial et peut départager tassement et effet de l’humidité.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Lire et interpréter une analyse complète de sol",
+        "url": "cours.html?id=uc3-analyse-sol"
+      },
+      "sourceLesson": "uc3-analyse-sol"
+    },
+    {
+      "id": "uc3a-drill-analyse-sol-4",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Les propriétés chimiques du sol",
+      "concept": "Espèces proches",
+      "type": "single-choice",
+      "prompt": "Dans un passage où pousse du plantain majeur, le pH est mesuré à 6,4 et le potassium est dans sa plage. Sur quelles informations appuyer l’hypothèse du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’identification du plantain majeur, la fréquentation du passage et l’état du profil"
+        },
+        {
+          "id": "b",
+          "text": "Le nom « plantain » seul, pris comme preuve d’un manque de K"
+        },
+        {
+          "id": "c",
+          "text": "Le pH eau seul, utilisé comme mesure de la compaction"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le support associe le plantain majeur à un tassement à examiner. La position et le profil servent à confirmer la contrainte.",
+      "difficulty": "Approfondissement",
+      "reference": {
+        "title": "Lire et interpréter une analyse complète de sol",
+        "url": "cours.html?id=uc3-analyse-sol"
+      },
+      "sourceLesson": "uc3-analyse-sol"
     }
   ]
 }

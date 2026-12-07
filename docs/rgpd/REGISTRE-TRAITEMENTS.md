@@ -75,6 +75,11 @@ et les saisies restent sur l’appareil du participant, dans son espace
 personnel ou visiteur. Le participant peut effectuer une copie et retirer
 ses brouillons depuis l’entraînement. [Inventaire](INVENTAIRE-DONNEES.md#entraînement-comptable).
 
+Le repère Q07 couvre la reprise locale des diagnostics agronomiques UC3.
+Le scénario fictif, les réponses et leurs corrections restent dans le navigateur
+du participant. Le retrait se fait depuis l’espace de brouillons ouvert.
+[Inventaire](INVENTAIRE-DONNEES.md#entraînement-agronomique).
+
 ## R04 — Retrouver ses paramètres d'utilisation
 
 | Rubrique | Fiche préparatoire |

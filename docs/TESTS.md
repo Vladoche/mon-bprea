@@ -145,6 +145,19 @@ Le runner personnel vérifie également les six tables du [contrat backend perso
 
 La clôture locale est préparée par `node --env-file-if-exists=.env.supabase-test.local scripts/prepare-closure-local.mjs`, puis `npx --yes supabase@2.121.0 functions serve --env-file .env.closure-test.local` dans un terminal dédié. Les tests concernés restent exclusivement locaux et les fichiers `.env` restent ignorés. La recette complète et l’ordre des branches sont exécutés en CI avec `node scripts/test-supabase-ci.mjs` après pgTAP. L’orchestrateur attend la fin des nettoyages de ses deux branches, même en cas d’échec, avant l’arrêt de la stack ; le workflow conserve sa garde `always()`.
 
+## Qualification du lot UC3-A
+
+Les [tests agronomiques](../tests/unit/agronomy.test.js) vérifient les trois
+fixtures indépendantes, les frontières du triangle et les conversions. Ils
+qualifient 1 000 variantes par niveau pour chacune des huit familles
+numériques, 1 000 diagnostics complets par niveau et les 66 situations
+qualitatives. Les [tests de brouillons](../tests/unit/agronomy-drafts.test.js)
+couvrent la portée et les révisions. Les
+[parcours Chromium](../tests/e2e/uc3-agronomy.spec.js) couvrent le triangle,
+les sept étapes, la reprise, la suppression, la concurrence entre onglets et
+les thèmes. Le [parcours Auth local](../tests/e2e-supabase/agronomy-drafts.spec.js)
+utilise deux comptes fictifs sur la stack éphémère.
+
 ## CI et protection de `main`
 
 ### Application Windows Admin V2

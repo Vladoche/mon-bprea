@@ -25,6 +25,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 | État | Périmètre vérifié au 3 décembre 2026 |
 | --- | --- |
 | **Déployé** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
+| **Candidat UC3-A** | Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7 candidate. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
 | **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
 | **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
@@ -131,6 +132,10 @@ L’UC4 compte 59 leçons, 177 questions de QCM, 150 questions Drill et 53
 familles. Le cas annuel va jusqu’au diagnostic. Les conventions CFPPA de
 CAF/CREN, du ratio de solvabilité bancaire et du revenu disponible restent
 à confirmer. La notice V1.6 couvre les réponses et brouillons locaux. [Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
+
+La suite pédagogique prévoit UC3-B pour les amendements, la fertilisation et
+l’irrigation. UC3-C approfondira la fermoscopie, la durabilité, le carnet de
+bord et l’évaluation UC3.
 
 1. Compléter les référentiels UCARE et sessions dès disponibilité de
    sources confirmées.
