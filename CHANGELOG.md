@@ -9,13 +9,6 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
-- **UC3-A — Agronomie et diagnostic de fertilité**. Quinze nouvelles leçons,
-  quatre leçons historiques enrichies, 45 questions de QCM et 60 questions
-  Drill supplémentaires. L’entraînement comporte un triangle des textures,
-  19 familles ciblées et des diagnostics complets de parcelles fictives. Les
-  brouillons restent dans le navigateur. La notice V1.7 décrit leur reprise. [PR #104](https://github.com/Vladoche/mon-bprea/pull/104).
-  [Sources](docs/developpement/SOURCES-AGRONOMIE-UC3.md) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-agronomique-uc3).
-
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours
@@ -49,6 +42,15 @@ La version de l’application Windows reste propre à cet outil.
 - **Assainissement documentaire**. Guides d’exploitation et de cadrage renommés,
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
+
+## Publication Pages du 7 décembre 2026 — #73
+
+- **UC3-A — Agronomie et diagnostic de fertilité**. Quinze nouvelles leçons,
+  quatre leçons historiques enrichies, 45 questions de QCM et 60 questions
+  Drill supplémentaires. L’entraînement comporte un triangle des textures,
+  19 familles ciblées et des diagnostics complets de parcelles fictives. Les
+  brouillons restent dans le navigateur. La notice V1.7 décrit leur reprise. [PR #104](https://github.com/Vladoche/mon-bprea/pull/104).
+  [Sources](docs/developpement/SOURCES-AGRONOMIE-UC3.md) · [Architecture](docs/architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). [Publication et recette](https://github.com/Vladoche/mon-bprea/actions/runs/47768900180).
 
 ## Publication Pages du 3 décembre 2026 — #72
 
