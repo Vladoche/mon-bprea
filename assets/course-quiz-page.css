@@ -2,7 +2,8 @@
 body[data-page="quiz"] #app-main{padding-bottom:var(--space-7)}
 .quiz-intro{padding-bottom:var(--space-5)}
 .quiz-cover{display:flex;justify-content:space-between;align-items:center;gap:var(--space-5);padding:var(--space-5) var(--space-6);border:1px solid var(--line);border-radius:calc(var(--radius-lg) + 6px);background:linear-gradient(115deg,var(--white) 60%,var(--color-surface-soft));box-shadow:var(--shadow-raised)}
-.quiz-cover h1{font-size:clamp(1.8rem,3vw,2.5rem);margin:.4rem 0;overflow-wrap:anywhere;hyphens:auto}
+.quiz-cover,.quiz-layout .question legend{overflow-wrap:anywhere;hyphens:auto}
+.quiz-cover h1{font-size:clamp(1.8rem,3vw,2.5rem);margin:.4rem 0}
 .quiz-cover p{font-size:1rem;margin:.35rem 0;max-width:65ch}
 .quiz-cover .quiz-course-title{color:var(--text);font-size:1.125rem;font-weight:650}
 .quiz-course-link{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:var(--color-terracotta-text);font-size:.9375rem;font-weight:650;text-decoration:underline;text-underline-offset:.25em;flex-shrink:0}

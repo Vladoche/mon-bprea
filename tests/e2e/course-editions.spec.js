@@ -23,6 +23,12 @@ test('lecture approfondie, sections stables et navigation clavier en mode sombre
   await expect(page.locator('#pieces-et-preuves')).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Fiche de révision' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('exercices.html?id=uc4-cours-analytique-diagnostic');
+  await expect(page.locator('[data-question]')).toHaveCount(28);
+  await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 test('la bascule du catalogue expose les anciennes évaluations et leurs liens dans l’archive', async ({ page }) => {
