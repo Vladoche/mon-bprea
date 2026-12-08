@@ -1,4 +1,4 @@
-import { lessons } from './content.js';
+import { historicalLessons, courseLink } from './content.js';
 import { loadResourceCatalog } from './resources.js';
 
 export const DAILY_FACT_EPOCH = '2026-01-01';
@@ -6,7 +6,7 @@ export const DAILY_FACT_EPOCH = '2026-01-01';
 const dayFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
 });
-const lessonsById = new Map(lessons.map(lesson => [lesson.id, lesson]));
+const lessonsById = new Map(historicalLessons.map(lesson => [lesson.id, lesson]));
 const controllers = new WeakMap();
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' ? value.trim() : '';
@@ -151,7 +151,7 @@ export async function initDailyFact(root) {
     const details = element('div', 'daily-fact-details');
     details.append(element('span', 'daily-fact-source', `Source : ${fact.source}`));
     if (fact.url) details.append(makeLink('En savoir plus ↗', fact.url, true));
-    if (fact.lessonId) details.append(makeLink('Voir le cours', `cours.html?id=${encodeURIComponent(fact.lessonId)}`));
+    if (fact.lessonId) details.append(makeLink('Voir le cours', courseLink(fact.lessonId, { fromHistorical: true })));
     if (fact.resourceId) details.append(makeLink('Voir la ressource', `ressources.html?query=${encodeURIComponent(fact.resourceTitle)}`));
     content.append(heading, element('p', 'daily-fact-text', fact.text), details);
     const close = element('button', 'daily-fact-dismiss', '×');

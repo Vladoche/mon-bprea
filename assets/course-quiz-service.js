@@ -1,6 +1,6 @@
 import { getAuthService } from './auth-service.js';
 import { getSupabaseClient } from './supabase-client.js';
-import { lessons } from './content.js';
+import { courseCatalogue } from './content.js';
 import { recordQuizAttempt } from './exam-stats.js';
 import { createCourseQuizRepository, personalScope, clone, LocalCourseQuizError } from './course-quiz-store.js';
 import { mutateCourse, recordPersonalQuiz, prepareNextOperation, acknowledgeOperation, reconcileHistory, projectProgress, resolveConflict, validUUID, CourseQuizSyncError } from './course-quiz-model.js';
@@ -26,7 +26,7 @@ export function readVisitorProgress(storage = globalThis.localStorage) {
 }
 
 export function createCourseQuizService({ auth, configuration, repositoryFactory = createCourseQuizRepository,
-  transportFactory = createCourseQuizTransport, storage = globalThis.localStorage, catalogue = lessons,
+  transportFactory = createCourseQuizTransport, storage = globalThis.localStorage, catalogue = courseCatalogue,
   now = () => Date.now(), randomUUID = () => globalThis.crypto.randomUUID(),
   schedule = setTimeout, cancel = clearTimeout, broadcast = openBroadcast() } = {}) {
   let mode = 'blocked'; let scope = null; let document = null; let repository = null; let transport = null;

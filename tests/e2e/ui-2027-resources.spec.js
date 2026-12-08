@@ -102,7 +102,7 @@ test('de l’accueil à une ressource filtrée, puis consultation, téléchargem
   await expect(page.getByRole('heading', { name: 'Pour approfondir' })).toBeVisible();
   await expect(card(page).locator('.library-open').first()).toHaveAttribute('href', libraryPdf.file);
   await page.locator('#course-resources').getByRole('link', { name: /Voir les fiches de ce cours/ }).click();
-  await expect(page).toHaveURL(/ressources\.html\?lesson=matiere-organique$/);
+  await expect(page).toHaveURL(/ressources\.html\?lesson=uc3-cours-sol-bilan-humique$/);
   await expect(card(page)).toBeVisible();
 });
 

@@ -82,6 +82,10 @@ Chercher dans les archives à partir d’une référence précise.
 - Pour la documentation seule, vérifier les liens, ancres et commandes concernés
   et lancer `git diff --check`. En cas de livraison significative, suivre les
   [mises à jour documentaires](docs/developpement/REPRISE-CODEX.md#suivi-documentaire-dune-livraison).
+- Pour les cours, suivre le [contrat éditorial](docs/developpement/CONTRAT-EDITORIAL-COURS.md).
+  Exploiter les sources originales, regrouper les notions liées et écrire des cours
+  approfondis avec des exemples résolus et des évaluations proportionnées aux
+  compétences. Préserver les historiques lors d’un changement d’édition.
 - Pour Drill, suivre le [contrat pédagogique](docs/architecture/MODE-DRILL.md).
   Préserver les dix nouveaux exercices hebdomadaires par UC, les séries
   précédentes non bloquantes, le calcul sur les exercices réalisés et l’historique, sans

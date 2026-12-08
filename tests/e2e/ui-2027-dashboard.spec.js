@@ -72,10 +72,10 @@ test('de S’exercer aux révisions, les filtres et les ressources conservent le
   expect(await page.evaluate(() => window.dashboardWrites)).toEqual([]);
   expect(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), [DRILL_STORAGE_KEY, VISITOR_PROGRESS_KEY])).toEqual(initial);
 
-  const course = details(page, 'notions-rework').locator('a[href="cours.html?id=matiere-organique"]').first();
-  await expect(course).toHaveAttribute('href', 'cours.html?id=matiere-organique');
+  const course = details(page, 'notions-rework').locator('a[href="cours.html?id=uc3-cours-sol-bilan-humique#matiere-organique"]').first();
+  await expect(course).toHaveAttribute('href', 'cours.html?id=uc3-cours-sol-bilan-humique#matiere-organique');
   await course.click();
-  await expect(page).toHaveURL(/cours\.html\?id=matiere-organique/);
+  await expect(page).toHaveURL(/cours\.html\?id=uc3-cours-sol-bilan-humique#matiere-organique/);
   await page.goBack();
   await expect(unit).toHaveValue('uc3');
   await expect(period).toHaveValue('all');

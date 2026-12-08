@@ -14,6 +14,10 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 ## B — État du code
 
+La [refonte des cours UC3 et UC4](REFONTE-COURS-UC3-UC4.md) constitue une
+édition candidate distincte des publications Pages ci-dessous. Elle réunit
+cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
+
 | Repère | État vérifié |
 | --- | --- |
 | Référence de la publication Pages #74 | `a50e5f9a718bd5efdf9f2c1ffba05a16285061e1`, fusion de la [PR #106](https://github.com/Vladoche/mon-bprea/pull/106) sur main le 8 décembre 2026. |

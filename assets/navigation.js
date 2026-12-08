@@ -1,4 +1,4 @@
-import { units, lessons } from './content.js';
+import { units, findCourse } from './content.js';
 import { initAuthHeader } from './auth-header.js';
 
 const fallbackItems = [
@@ -55,7 +55,7 @@ function element(tag, className, text) {
 function currentUnit(page) {
   const id = new URLSearchParams(location.search).get('id');
   if (page === 'uc') return units.some(unit => unit.id === id) ? id : null;
-  return ['course', 'quiz'].includes(page) ? lessons.find(lesson => lesson.id === id)?.unit ?? null : null;
+  return ['course', 'quiz'].includes(page) ? findCourse(id)?.unit ?? null : null;
 }
 
 function createLink(entry, page, selectedUnit, className = 'primary-nav__link') {

@@ -3,14 +3,14 @@ import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import { createDrillStudent, configureDrillPage, signInDrill } from '../helpers/drill-local.js';
 import { LOCAL_SITE } from '../helpers/auth-local.js';
-import { lessons } from '../../assets/content.js';
+import { findCourse } from '../../assets/content.js';
 import { learningDocument } from '../fixtures/personal-data.js';
 import { personalRecords, authIdentity } from '../helpers/personal-browser.js';
 import { courseQuizAction, refreshCourseQuiz as refresh } from '../helpers/course-quiz-browser.js';
 
 // All identity and SQL assertions use the existing guarded, ephemeral local
 // fixture. No fabricated Auth response or privileged pedagogical assertion.
-const lesson = lessons.find(item => item.id === 'matiere-organique');
+const lesson = findCourse('matiere-organique');
 const courseUrl = `${LOCAL_SITE}cours.html?id=${lesson.id}`;
 const quizUrl = `${LOCAL_SITE}exercices.html?id=${lesson.id}`;
 const synced = page => expect(page.locator('#course-quiz-sync-status')).toHaveText('Synchronisé');
@@ -23,13 +23,13 @@ async function signOut(page) {
   await page.locator('header').getByRole('button', { name: 'Déconnexion', exact: true }).click();
   await expect(page.locator('#course-quiz-sync-status')).toContainText('visiteur');
 }
-async function answerQuiz(page, score) {
-  for (const [index, question] of lesson.quiz.entries()) {
+async function answerQuiz(page, score, questions = lesson.quiz) {
+  for (const [index, question] of questions.entries()) {
     const choice = index < score ? question.answer : (question.answer + 1) % question.options.length;
     await page.locator(`input[name="q${index}"][value="${choice}"]`).check();
   }
   await page.locator('#check-quiz').click();
-  await expect(page.locator('#quiz-result')).toContainText(`${score} / ${lesson.quiz.length}`);
+  await expect(page.locator('#quiz-result')).toContainText(`${score} / ${questions.length}`);
 }
 async function records(page) {
   return personalRecords(page, 'mon-bprea-course-quiz-personal-v1');
@@ -124,6 +124,69 @@ test('QCM réels : perte HTTP après commit, outbox persistante puis reprise', a
   if (failure) throw failure;
 });
 
+test('Éditions réelles : historiques de longueurs distinctes, reprise et isolement', async ({ page }) => {
+  const historical = findCourse('uc4-chaine-comptable');
+  const current = findCourse('uc4-cours-fondements');
+  const oldQuestions = await import('../../assets/content-uc4-quiz.js')
+    .then(module => module.accountingQuizzes[historical.id]);
+  const questions = await current.questions();
+  const url = course => LOCAL_SITE + 'exercices.html?id=' + course.id;
+  const students = [];
+  let failure, stage = 'création des comptes fictifs locaux';
+  try {
+    const a = await createDrillStudent(); students.push(a);
+    const b = await createDrillStudent(); students.push(b);
+    await configureDrillPage(page, a.environment);
+    await signIn(page, a, url(historical));
+    stage = 'historique de trois questions';
+    await answerQuiz(page, 3, oldQuestions); await synced(page);
+    const old = (await sqlRows(a, 'quiz_attempts'))[0];
+    expect(old).toMatchObject({ lesson_id: historical.id, score: 3, total: 3 });
+
+    stage = 'nouvelle évaluation avec perte de l’acquittement';
+    const sent = [];
+    const pattern = '**/rest/v1/rpc/personal_record_quiz';
+    await page.route(pattern, async route => {
+      sent.push(JSON.parse(route.request().postData()));
+      const response = await route.fetch();
+      if (sent.length === 1) await route.abort('failed');
+      else await route.fulfill({ response });
+    });
+    await page.goto(url(current)); await synced(page);
+    await expect(page.locator('#quiz-history li')).toHaveCount(0);
+    await answerQuiz(page, 12, questions);
+    await expect.poll(() => sent.length).toBeGreaterThanOrEqual(2); await synced(page);
+    await page.unroute(pattern);
+    expect(sent[1]).toEqual(sent[0]);
+    expect(sent[0]).toMatchObject({ p_lesson_id: current.id, p_score: 12, p_total: 18 });
+    const records = await sqlRows(a, 'quiz_attempts');
+    expect(records).toHaveLength(2);
+    expect(records.find(record => record.lesson_id === historical.id)).toEqual(old);
+    expect(records.find(record => record.lesson_id === current.id)).toMatchObject({
+      attempt_id: sent[0].p_attempt_id, score: 12, total: 18,
+    });
+    await page.reload(); await synced(page);
+    await expect(page.locator('#quiz-history')).toContainText('12 / 18');
+
+    stage = 'isolation des comptes et persistance de la tentative historique';
+    await signOut(page); await signIn(page, b, url(current));
+    await expect(page.locator('#quiz-history li')).toHaveCount(0);
+    await b.refresh();
+    const foreign = await b.client.from('quiz_attempts').select('attempt_id').eq('user_id', a.userId);
+    expect(foreign.error).toBeNull(); expect(foreign.data).toEqual([]);
+    await signOut(page); await signIn(page, a, url(historical));
+    await expect(page.locator('#quiz-history')).toContainText('3 / 3');
+  } catch {
+    failure = new Error('Éditions des cours Supabase locales non validées à l’étape « ' + stage + ' ».');
+  } finally {
+    for (const student of students.toReversed()) {
+      try { await student.cleanup(); }
+      catch { failure = new Error('Nettoyage des seuls comptes fictifs d’édition incomplet.'); }
+    }
+  }
+  if (failure) throw failure;
+});
+
 test('Cours réel : conflit CAS et tentative parfaite conservée indépendamment', async ({ page }) => {
   test.setTimeout(90000);
   let student; let release = () => {}; let stage = 'compte local'; let failure;
@@ -194,25 +257,29 @@ test('Reprise réelle via le service : manifeste de positions, doublons légitim
 
 test('Hubs réels : progression, reprise, cache hors API et séparation des comptes', async ({ page }) => {
   test.setTimeout(120000);
+  const active = findCourse('uc3-cours-sol-bilan-humique');
+  const questions = await active.questions();
+  const reading = `${LOCAL_SITE}cours.html?id=${active.id}`;
+  const evaluation = `${LOCAL_SITE}exercices.html?id=${active.id}`;
   const students = []; let stage = 'comptes locaux', failure;
   try {
     const a = await createDrillStudent(); students.push(a);
     const b = await createDrillStudent(); students.push(b);
-    await configureDrillPage(page, a.environment); await signIn(page, a);
+    await configureDrillPage(page, a.environment); await signIn(page, a, reading);
     stage = 'cours et QCM sauvegardés automatiquement';
     await page.locator('#mark-done').check(); await synced(page);
-    await page.goto(quizUrl); await synced(page); await answerQuiz(page, 2); await synced(page);
+    await page.goto(evaluation); await synced(page); await answerQuiz(page, 14, questions); await synced(page);
     await page.goto(LOCAL_SITE); await synced(page);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
-    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('20 % des cours terminés');
+    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
     await expect(page.locator('.course-quiz-panel, .daily-fact, #exam-preparation')).toHaveCount(0);
     await page.goto(`${LOCAL_SITE}mes-cours.html`); await synced(page);
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 19 cours terminés · 5 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 5 cours terminés · 20 %');
     await expect(page.locator('main .daily-fact')).toBeVisible();
     stage = 'relecture personnelle pendant une panne API';
     const pattern = `${a.environment.url}/**`, outage = route => route.abort('failed');
     await page.route(pattern, outage); await page.reload();
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 19 cours terminés · 5 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 5 cours terminés · 20 %');
     await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
     await expect(page.locator('.course-quiz-notice')).toBeVisible();
     await page.unroute(pattern, outage); await authIdentity(page, { retry: true }); await refresh(page);
@@ -221,9 +288,9 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await expect(page.locator('[data-unit-progress-label="uc3"]')).toContainText('0 %');
     expect(await sqlRows(b, 'course_states')).toEqual([]);
     await signOut(page); await signIn(page, a, LOCAL_SITE);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
-    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
-    expect(await sqlRows(a, 'quiz_attempts')).toHaveLength(1);
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('20 % des cours terminés');
+    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
+    expect(await sqlRows(a, 'quiz_attempts')).toMatchObject([{ lesson_id: active.id, score: 14, total: 24 }]);
   } catch { failure = new Error(`Hubs Supabase locaux non validés : ${stage}. Aucune réponse Auth brute publiée.`); }
   finally {
     for (const student of students.toReversed()) try { await student.cleanup(); } catch { failure = new Error('Nettoyage des seuls comptes fictifs hubs incomplet.'); }

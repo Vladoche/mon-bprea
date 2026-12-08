@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { expect, it } from 'vitest';
 import { chapters, families } from '../../assets/accounting-catalog.js';
-import { lessons, quizQuestionCount } from '../../assets/content.js';
+import { historicalLessons as lessons, quizQuestionCount } from '../../assets/content.js';
 import { accountingQuizzes } from '../../assets/content-uc4-quiz.js';
 import { accountingReadings } from '../../assets/content-uc4-reading.js';
 import { validateDrillQuestion } from '../../assets/drill-bank.js';
@@ -74,8 +74,9 @@ it('retrouve la progression et les scores UC4 sans charger les questions', () =>
   const completedAt = '2026-11-30T10:00:00.000Z';
   const progress = { 'uc4-construire-bilan': { done, quizAttempts: [{ score: 2, total: 3, completedAt }] } };
   const model = learningOverview({ mode: 'visitor', view: { progress } }, Date.parse('2026-11-30T11:00:00.000Z'));
-  expect(model.units.find(item => item.unit.id === 'uc4')).toMatchObject({ count: 59, done: 1 });
-  expect(model.resume?.lesson.id).toBe('uc4-construire-bilan');
+  expect(model.units.find(item => item.unit.id === 'uc4')).toMatchObject({ count: 9, done: 0 });
+  expect(model.archived.find(item => item.lesson.id === 'uc4-construire-bilan')).toMatchObject({ done: true });
+  expect(model.resume).toBeNull();
   expect(getUnitExamStats('uc4', lessons, progress)).toMatchObject({
     availableQuestions: 177, completedQuestions: 3, correctAnswers: 2, answeredQuestions: 3, attemptCount: 1,
   });

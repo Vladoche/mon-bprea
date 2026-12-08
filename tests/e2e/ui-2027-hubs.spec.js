@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { units, lessons } from '../../assets/content.js';
+import { units, lessons, findCourse, quizQuestionCount } from '../../assets/content.js';
 import { accounts, createCourseQuizAPI } from './course-quiz-api.js';
 import { capture, textContrasts } from '../helpers/ui-review.js';
 
@@ -27,7 +27,7 @@ test('accueil : trois vrais cours, actions distinctes et captures clair/sombre',
   for (const [index, lesson] of lessons.slice(0, 3).entries()) {
     await expect(cards.nth(index)).toContainText(lesson.title);
     await expect(cards.nth(index)).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
-    await expect(cards.nth(index)).toContainText(`${lesson.quiz.length} questions`);
+    await expect(cards.nth(index)).toContainText(`${quizQuestionCount(lesson)} questions`);
     await expect(cards.nth(index)).toContainText('À découvrir');
   }
   await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('0 % des cours terminés');
@@ -48,7 +48,7 @@ test('accueil : trois vrais cours, actions distinctes et captures clair/sombre',
   await page.keyboard.press('Tab'); await cards.first().focus();
   expect(await cards.first().evaluate(node => getComputedStyle(node).outlineStyle)).not.toBe('none');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/mon-bprea\/cours\.html\?id=matiere-organique$/);
+  await expect(page).toHaveURL(/\/mon-bprea\/cours\.html\?id=uc3-cours-sol-formation-texture$/);
 });
 
 test('un module de rubrique indisponible laisse la navigation et permet de recharger', async ({ page }) => {
@@ -63,7 +63,7 @@ test('un module de rubrique indisponible laisse la navigation et permet de recha
 });
 
 test('Mes cours : sept UC exactes, progression réelle, anecdote unique et source conservée', async ({ page }, testInfo) => {
-  const raw = JSON.stringify({ 'matiere-organique': { done: true, score: 2 } });
+  const raw = JSON.stringify({ 'uc3-cours-sol-bilan-humique': { done: true, score: 2 } });
   await page.addInitScript(({ key, raw }) => localStorage.setItem(key, raw), { key: progressKey, raw });
   await page.goto(prefix + 'mes-cours.html');
   const cards = page.locator('.hub-unit-card');
@@ -78,8 +78,8 @@ test('Mes cours : sept UC exactes, progression réelle, anecdote unique et sourc
       await expect(cards.nth(index).locator('progress')).toHaveCount(0);
     }
   }
-  await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
-  await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 5);
+  await expect(unitProgress(page)).toHaveText('1 / 5 cours terminés · 20 %');
+  await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 20);
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression locale sur cet appareil');
   const fact = page.getByRole('region', { name: 'Tu savais que… ?' });
   await expect(fact).toHaveCount(1);
@@ -113,26 +113,27 @@ test('progression inconnue : stockage bloqué et banque malformée ne bloquent p
   await expect(page.locator('.daily-fact')).toBeHidden();
   await capture(page, 'pr2-progress-unavailable.png', testInfo);
   await page.locator('[data-learning-unit="uc3"]').click();
-  await expect(page.locator('.lesson-row')).toHaveCount(lessons.filter(lesson => lesson.unit === 'uc3').length);
+  await expect(page.locator('.unit-syllabus .lesson-row')).toHaveCount(lessons.filter(lesson => lesson.unit === 'uc3').length);
 });
 
 test('compte A/B : reprise datée, cache hors ligne et historique visiteur préservé', async ({ page }) => {
   const raw = JSON.stringify(Object.fromEntries(lessons.map(lesson => [lesson.id, { done: true }])));
   const api = createCourseQuizAPI(); await api.install(page.context(), 'A', raw, prefix);
-  await page.goto(prefix + 'cours.html?id=rapport-cn'); await synced(page);
+  const lesson = lessons.find(item => item.id === 'uc3-cours-sol-bilan-humique');
+  await page.goto(prefix + 'cours.html?id=' + lesson.id); await synced(page);
   await page.locator('#mark-done').check(); await synced(page);
-  await page.goto(prefix + 'exercices.html?id=rapport-cn'); await synced(page);
-  const lesson = lessons.find(item => item.id === 'rapport-cn');
-  for (const [index, question] of lesson.quiz.entries()) await page.locator(`input[name="q${index}"][value="${question.answer}"]`).check();
+  await page.goto(prefix + 'exercices.html?id=' + lesson.id); await synced(page);
+  const quiz = await lesson.questions();
+  for (const [index, question] of quiz.entries()) await page.locator(`input[name="q${index}"][value="${question.answer}"]`).check();
   await page.locator('#check-quiz').click(); await synced(page);
   await page.goto(prefix); await synced(page);
-  await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', 'cours.html?id=rapport-cn');
-  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
+  await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', 'cours.html?id=uc3-cours-sol-bilan-humique');
+  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('20 % des cours terminés');
   await page.goto(prefix + 'mes-cours.html'); await synced(page);
-  await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
+  await expect(unitProgress(page)).toHaveText('1 / 5 cours terminés · 20 %');
   api.authOffline = true; api.restOffline = true;
   await page.reload();
-  await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
+  await expect(unitProgress(page)).toHaveText('1 / 5 cours terminés · 20 %');
   await expect(page.locator('.course-quiz-notice')).toBeVisible();
   api.authOffline = false; api.restOffline = false;
   await page.evaluate(async email => { const app = new URL(document.querySelector('script[type="module"][src]').src); const url = new URL('./auth-service.js', app); url.search = app.search; const auth = await (await import(url.href)).getAuthService(); await auth.signOut(); await auth.signIn(email, 'synthetic-password'); }, accounts.B.email);
@@ -140,7 +141,7 @@ test('compte A/B : reprise datée, cache hors ligne et historique visiteur prés
   await expect(unitProgress(page)).toContainText('0 %');
   await expect(page.locator('[data-course-resume-label]')).toHaveText('Découvrir ce cours');
   await page.evaluate(async email => { const app = new URL(document.querySelector('script[type="module"][src]').src); const url = new URL('./auth-service.js', app); url.search = app.search; const auth = await (await import(url.href)).getAuthService(); await auth.signOut(); await auth.signIn(email, 'synthetic-password'); }, accounts.A.email);
-  await synced(page); await expect(unitProgress(page)).toHaveText('1 / 19 cours terminés · 5 %');
+  await synced(page); await expect(unitProgress(page)).toHaveText('1 / 5 cours terminés · 20 %');
   await expect(page.locator('[data-course-resume-label]')).toHaveText('Reprendre ce cours');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBe(raw);
 });
@@ -183,7 +184,7 @@ test('échec de sauvegarde : message contextuel, données conservées et lien d�
   });
   await page.goto(prefix + 'exercices.html?id=matiere-organique'); await synced(page);
   await page.evaluate(() => { window.fullLearningStorage = true; });
-  for (const [index, question] of lessons[0].quiz.entries()) await page.locator(`input[name="q${index}"][value="${question.answer}"]`).check();
+  for (const [index, question] of findCourse('matiere-organique').quiz.entries()) await page.locator(`input[name="q${index}"][value="${question.answer}"]`).check();
   await page.locator('#check-quiz').click();
   await expect(page.locator('#quiz-result [role="alert"]')).toContainText('Erreur de sauvegarde');
   await expect(page.locator('.course-quiz-notice')).toBeVisible();

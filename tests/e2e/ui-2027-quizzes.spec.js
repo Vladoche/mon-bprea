@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { lessons } from '../../assets/content.js';
+import { historicalLessons } from '../../assets/content.js';
 import { capture, textContrasts } from '../helpers/ui-review.js';
 import { accounts, createCourseQuizAPI } from './course-quiz-api.js';
 
 const prefix = '/mon-bprea/';
-const lesson = lessons[0], quiz = `${prefix}exercices.html?id=${lesson.id}`;
+const lesson = historicalLessons[0], quiz = `${prefix}exercices.html?id=${lesson.id}`;
 const key = 'bprea-demo-progress-v1';
 async function open(page, url = quiz) {
   await page.goto(url);
@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
 
 test('QCM : sélection native, saisie, correction exacte et reset sans écriture', async ({ page }) => {
   await open(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('QCM du cours');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('QCM de l’édition historique');
   await expect(page.locator('.quiz-course-title')).toHaveText(lesson.title);
   await expect(page.locator('#quiz-questions fieldset')).toHaveCount(lesson.quiz.length);
   await expect(page.locator('#check-quiz')).toBeDisabled();
@@ -223,7 +223,7 @@ test('QCM : héritage non daté, ordre, dates et tentatives identiques conservé
 test('QCM : cinq largeurs, longues propositions, nombreuses questions et texte à 200 %', async ({ page }) => {
   await page.route('**/assets/content.js*', async route => {
     const response = await route.fetch();
-    await route.fulfill({ response, body: `${await response.text()}\nlessons[0].quiz = Array.from({length:12}, (_, i) => ({...lessons[0].quiz[i % 3], options: lessons[0].quiz[i % 3].options.map(o => o + ' — proposition synthétique longue à vérifier sur petit écran ' + 'x'.repeat(70))}));` });
+    await route.fulfill({ response, body: `${await response.text()}\nhistoricalLessons[0].quiz = Array.from({length:12}, (_, i) => ({...historicalLessons[0].quiz[i % 3], options: historicalLessons[0].quiz[i % 3].options.map(o => o + ' — proposition synthétique longue à vérifier sur petit écran ' + 'x'.repeat(70))}));` });
   });
   await open(page);
   await expect(page.locator('#quiz-questions fieldset')).toHaveCount(12);

@@ -4,11 +4,11 @@ import { createDrillStudent, configureDrillPage, signInDrill, DRILL_LOCAL_URL } 
 import { LOCAL_SITE } from '../helpers/auth-local.js';
 import { waitForIdentity } from '../helpers/personal-browser.js';
 import { answerDrillQuestion } from '../helpers/drill-browser.js';
-import { lessons } from '../../assets/content.js';
+import { findCourse } from '../../assets/content.js';
 import { botanicalBank, botanicalPath, botanicalSynced, startBotanical, answerBotanical, finishBotanical, expectBotanicalHistory } from '../helpers/botanical-browser.js';
 import { itkPath, itkParameters, settingsAction, settingsSynced, settingsCacheReady, generateItk, expectItk, chooseAppearance, closeAppearance, openAppearanceComponent } from '../helpers/settings-browser.js';
 
-const lesson = lessons.find(item => item.id === 'matiere-organique');
+const lesson = findCourse('matiere-organique');
 const coursePath = `${LOCAL_SITE}cours.html?id=${lesson.id}`, quizPath = `${LOCAL_SITE}exercices.html?id=${lesson.id}`;
 const dashboardPath = `${LOCAL_SITE}tableau-de-bord.html?unit=uc3&period=4`;
 const courseSynced = page => expect(page.locator('#course-quiz-sync-status')).toHaveText('Synchronisé');

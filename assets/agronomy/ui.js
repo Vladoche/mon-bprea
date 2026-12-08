@@ -1,5 +1,5 @@
 import { renderBreadcrumbs } from '../breadcrumbs.js';
-import { lessons } from '../content.js';
+import { historicalLessons, courseLink } from '../content.js';
 import { getAuthService } from '../auth-service.js';
 import { getSupabaseClient } from '../supabase-client.js';
 import { subscribePrivacy } from '../privacy-events.js';
@@ -36,7 +36,7 @@ function pageMarkup(selected, course) {
     <div class="learning-cover"><div class="learning-cover-copy">
       <h1>Entraînement agronomique</h1>
       <p>Observe un sol, interprète ses analyses et construis un diagnostic pour une parcelle maraîchère.</p>
-      ${course ? `<a class="text-link" href="cours.html?id=${encodeURIComponent(course.id)}">Revenir au cours · ${clean(course.title)}</a>` :
+      ${course ? `<a class="text-link" href="${courseLink(course.id, { fromHistorical: true })}">Revenir au cours · ${clean(course.title)}</a>` :
         '<a class="text-link" href="uc.html?id=uc3">Retrouver les cours de l’UC3</a>'}
     </div></div>
   </section>
@@ -143,7 +143,7 @@ function stageMarkup(draft, persistent, caseReady) {
 export function initAgronomy(root) {
   const params = new URLSearchParams(location.search);
   const initialFamily = AGRONOMY_FAMILIES.some(item => item.id === params.get('famille')) ? params.get('famille') : 'PHY01';
-  const course = lessons.find(lesson => lesson.unit === 'uc3' && lesson.id === params.get('cours'));
+  const course = historicalLessons.find(lesson => lesson.unit === 'uc3' && lesson.id === params.get('cours'));
   root.innerHTML = pageMarkup(initialFamily, course);
   bindTriangle(root);
 

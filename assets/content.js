@@ -1,7 +1,7 @@
 import { agronomyLessons } from './content-uc3.js';
 import { accountingLessons } from './content-uc4.js';
+import { authoredChapters, chapterEditionReady, replacementFor } from './course-chapters.js';
 
-/** Contenus de démonstration : à adapter à la progression et aux supports du centre. */
 export const units = [
   { id: 'uc1', code: 'UC 01', title: 'Se situer en tant que professionnel', short: 'Pratiques agricoles, environnement et territoire', icon: 'compass', tone: 'sky' },
   { id: 'uc2', code: 'UC 02', title: 'Piloter le système de production', short: 'Choix techniques, organisation et stratégie', icon: 'chart', tone: 'sand' },
@@ -12,7 +12,7 @@ export const units = [
   { id: 'ucare2', code: 'UCARE 02', title: 'Haies fruitières', short: "Haie toi non plus tu n'as pas changé", icon: 'puzzle', tone: 'sky' },
 ];
 
-export const lessons = [
+export const historicalLessons = [
   {
     id: 'matiere-organique', unit: 'uc3', chapter: 'Le sol vivant', order: 7, practice: ['BIO02', 'BIO06'],
     title: 'Le cycle de la matière organique', minutes: 8, level: 'Fondamentaux',
@@ -121,6 +121,34 @@ export const lessons = [
   ...agronomyLessons,
   ...accountingLessons,
 ];
+
+const deepCourses = authoredChapters.map(chapter => ({
+  ...chapter,
+  practice: [...new Set(historicalLessons.filter(lesson => chapter.replaces.includes(lesson.id)).flatMap(lesson => lesson.practice ?? []))],
+}));
+
+export const courseCatalogue = [...historicalLessons, ...deepCourses];
+export const lessons = chapterEditionReady ? deepCourses : historicalLessons;
+export const archivedCourses = chapterEditionReady ? historicalLessons : [];
+
+export function findCourse(id) {
+  const deep = deepCourses.find(course => course.id === id);
+  if (deep) return deep;
+  const historical = historicalLessons.find(course => course.id === id);
+  return historical && chapterEditionReady ? { ...historical, archived: true } : historical;
+}
+
+export function courseLink(id, { fromHistorical = false, anchor = '' } = {}) {
+  const target = fromHistorical && chapterEditionReady ? replacementFor(id) : undefined;
+  const hash = target ? id : anchor;
+  return `cours.html?id=${encodeURIComponent(target?.id ?? id)}${hash ? `#${encodeURIComponent(hash)}` : ''}`;
+}
+
+/** Preserve recorded Drill URLs in the bank and snapshots. Resolve legacy course links when rendering. */
+export function reviewReference(url) {
+  const match = /^cours\.html\?id=([a-z0-9-]+)(?:#([a-z0-9-]+))?$/.exec(url);
+  return match ? courseLink(match[1], { fromHistorical: true, anchor: match[2] }) : url;
+}
 
 // QCM reportés dans un module dédié sur les nouveaux cours.
 export const quizQuestionCount = lesson => Array.isArray(lesson.quiz) ? lesson.quiz.length :

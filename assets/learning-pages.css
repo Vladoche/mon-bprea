@@ -54,7 +54,8 @@
 .reading-toc ol{list-style:none;padding:0;margin:var(--space-4) 0 0;display:grid;gap:var(--space-2)}
 .reading-toc a{display:block;min-height:44px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);font-size:var(--font-size-label);line-height:1.6;color:var(--text);border-left:2px solid var(--line)}
 .reading-toc a:hover{background:var(--color-surface-soft);border-color:var(--color-terracotta)}
-.reading-toc .toc-subsection{padding-left:var(--space-4)}
+.reading-toc .toc-subsections{display:grid;margin:var(--space-2) 0 0 var(--space-4)}
+.reading-toc li:has(> .toc-subsections){display:block}
 .reading-essentials{grid-column:2;grid-row:2;background:var(--color-accent-soft)}
 .reading-essentials .essentials li{font-size:var(--font-size-label);line-height:1.85;margin-bottom:var(--space-4)}
 .reading-essentials .essentials li:last-child{margin-bottom:0}
@@ -66,6 +67,7 @@
 .reading-body>h2:first-child{margin-top:0}
 .reading-body h3{font-size:1.25rem;line-height:1.5;margin:var(--space-6) 0 var(--space-3)}
 .reading-body li+li{margin-top:var(--space-3)}
+.reading-body .course-example{border-inline-start:3px solid var(--line);padding-inline-start:var(--space-4);margin-block:var(--space-6)}
 .reading-body a{text-decoration:underline;text-underline-offset:.2em;color:var(--green)}
 .reading-body :is(img,svg){max-width:100%;height:auto}
 .reading-body figure{margin:var(--space-5) 0}

@@ -1,4 +1,4 @@
-import { lessons } from './content.js';
+import { findCourse } from './content.js';
 
 const clean = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const labels = {
@@ -8,7 +8,7 @@ const labels = {
   session: 'Connexion au compte à vérifier', conflict: 'Conflit de cours à résoudre', error: 'Erreur de synchronisation',
   'storage-error': 'Erreur de sauvegarde sur cet appareil', visitor: 'Mode visiteur · progression enregistrée sur cet appareil uniquement',
 };
-const titleFor = id => lessons.find(lesson => lesson.id === id)?.title || id;
+const titleFor = id => findCourse(id)?.title || id;
 
 function conflictMarkup(conflict) {
   const operation = conflict.operation || conflict.local?.operation;

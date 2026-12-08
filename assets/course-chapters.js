@@ -1,0 +1,231 @@
+/** Stable course/QCM identities. Historical identities double as section anchors. */
+export const chapterPlan = [
+  {
+    id: "uc3-cours-sol-formation-texture",
+    unit: "uc3",
+    order: 1,
+    title: "Formation du sol, constituants, granulométrie et texture",
+    chapter: "Les propriétés physiques du sol",
+    minimumQuestions: 20,
+    replaces: ['uc3-pedogenese', 'uc3-constituants-phases', 'uc3-granulometrie-texture', 'uc3-texture-terrain'],
+  },
+  {
+    id: "uc3-cours-sol-structure",
+    unit: "uc3",
+    order: 2,
+    title: "Structure, porosité, battance et fonctionnement physique du sol",
+    chapter: "Les propriétés physiques du sol",
+    minimumQuestions: 18,
+    replaces: ['uc3-structure-porosite', 'uc3-battance-erosion'],
+  },
+  {
+    id: "uc3-cours-sol-biologie",
+    unit: "uc3",
+    order: 3,
+    title: "Biologie du sol, organismes, humus et complexe argilo-humique",
+    chapter: "Le sol vivant",
+    minimumQuestions: 20,
+    replaces: ['pedofaune', 'pedoflore', 'uc3-formes-humus', 'uc3-complexe-argilo-humique'],
+  },
+  {
+    id: "uc3-cours-sol-bilan-humique",
+    unit: "uc3",
+    order: 4,
+    title: "Matière organique, rapport C/N et bilan humique",
+    chapter: "Le sol vivant",
+    minimumQuestions: 24,
+    replaces: ['matiere-organique', 'rapport-cn', 'uc3-stock-matiere-organique', 'uc3-bilan-humique'],
+  },
+  {
+    id: "uc3-cours-sol-fertilite",
+    unit: "uc3",
+    order: 5,
+    title: "Propriétés chimiques et diagnostic de fertilité du sol",
+    chapter: "Les propriétés chimiques du sol",
+    minimumQuestions: 25,
+    replaces: ['uc3-ph-acidite', 'uc3-cec', 'uc3-taux-saturation', 'uc3-fertilite-minerale', 'uc3-analyse-sol'],
+  },
+  {
+    id: "uc4-cours-fondements",
+    unit: "uc4",
+    order: 1,
+    title: "Fondements et organisation de la comptabilité agricole",
+    chapter: "Organisation et patrimoine",
+    minimumQuestions: 18,
+    replaces: ['uc4-pourquoi-comptabilite', 'uc4-chaine-comptable', 'uc4-classes-comptes', 'uc4-exercice-patrimoine'],
+  },
+  {
+    id: "uc4-cours-bilan-ouverture",
+    unit: "uc4",
+    order: 2,
+    title: "Inventaire, patrimoine et bilan d’ouverture",
+    chapter: "Organisation et patrimoine",
+    minimumQuestions: 20,
+    replaces: ['uc4-inventaire', 'uc4-actif-passif', 'uc4-construire-bilan'],
+  },
+  {
+    id: "uc4-cours-amortissements",
+    unit: "uc4",
+    order: 3,
+    title: "Immobilisations et amortissements linéaires et dégressifs",
+    chapter: "Organisation et patrimoine",
+    minimumQuestions: 25,
+    replaces: ['uc4-immobilisations', 'uc4-lineaire-vnc', 'uc4-prorata', 'uc4-tableau-amortissement', 'uc4-dotation-cloture', 'uc4-degressif-conditions', 'uc4-degressif-tableau', 'uc4-degressif-minimum'],
+  },
+  {
+    id: "uc4-cours-partie-double",
+    unit: "uc4",
+    order: 4,
+    title: "Partie double, journal et grand livre",
+    chapter: "Écritures de l’exercice",
+    minimumQuestions: 18,
+    replaces: ['uc4-debit-credit', 'uc4-grand-livre', 'uc4-ecritures-successives'],
+  },
+  {
+    id: "uc4-cours-courante-tva",
+    unit: "uc4",
+    order: 5,
+    title: "Comptabilité courante et TVA",
+    chapter: "Écritures de l’exercice",
+    minimumQuestions: 25,
+    replaces: ['uc4-achats-ventes', 'uc4-tva', 'uc4-achats-ventes-credit', 'uc4-creances-dettes', 'uc4-reglements-rapprochement', 'uc4-collectee-deductible', 'uc4-exigibilite-tva', 'uc4-dette-credit-tva', 'uc4-ecriture-liquidation'],
+  },
+  {
+    id: "uc4-cours-investissements-financement",
+    unit: "uc4",
+    order: 6,
+    title: "Investissements, emprunts et financement",
+    chapter: "Écritures de l’exercice",
+    minimumQuestions: 22,
+    replaces: ['uc4-acquisition-frais', 'uc4-apport-emprunt', 'uc4-capital-interets'],
+  },
+  {
+    id: "uc4-cours-cloture",
+    unit: "uc4",
+    order: 7,
+    title: "Stocks, opérations de clôture et balance",
+    chapter: "Clôture et diagnostic",
+    minimumQuestions: 25,
+    replaces: ['uc4-valoriser-stocks', 'uc4-approvisionnements-consommes', 'uc4-stocks-production', 'uc4-ecritures-stocks', 'uc4-inventaire-cloture', 'uc4-ajustements-cloture', 'uc4-balance-cloture', 'uc4-anomalies-balance'],
+  },
+  {
+    id: "uc4-cours-synthese-sig",
+    unit: "uc4",
+    order: 8,
+    title: "Documents de synthèse et soldes intermédiaires de gestion",
+    chapter: "Clôture et diagnostic",
+    minimumQuestions: 25,
+    replaces: ['uc4-balance-resultat', 'uc4-resultat-exercice', 'uc4-bilan-synthese', 'uc4-bilans-comparaison', 'uc4-production-exercice', 'uc4-valeur-ajoutee', 'uc4-excedent-brut', 'uc4-sig-resultat-caf'],
+  },
+  {
+    id: "uc4-cours-analytique-diagnostic",
+    unit: "uc4",
+    order: 9,
+    title: "Comptabilité analytique et diagnostic économique et financier",
+    chapter: "Clôture et diagnostic",
+    minimumQuestions: 26,
+    replaces: ['uc4-charges-ateliers', 'uc4-marge-brute', 'uc4-ateliers-comparaison', 'uc4-cout-seuil', 'uc4-bilan-fonctionnel', 'uc4-fonds-roulement', 'uc4-besoin-roulement', 'uc4-tresorerie-nette', 'uc4-ratios-financiers', 'uc4-endettement-remboursement', 'uc4-comparaison-scenarios', 'uc4-diagnostic-gestion', 'uc4-regime-fiscal-ba'],
+  },
+];
+
+/** Reading and question banks are fetched separately, on their respective pages. */
+const authored = {
+  'uc4-cours-analytique-diagnostic': {
+    summary: 'Comparer les ateliers, calculer un seuil, reclasser le bilan et justifier une décision de gestion chiffrée.',
+    minutes: 47,
+    applicationMinutes: 55,
+    quizSize: 28,
+  },
+  'uc4-cours-synthese-sig': {
+    summary: 'Construire le compte de résultat et le bilan de clôture, expliquer les SIG puis rapprocher la CAF.',
+    minutes: 31,
+    applicationMinutes: 45,
+    quizSize: 25,
+  },
+  'uc4-cours-cloture': {
+    summary: 'Valoriser les stocks, passer les opérations d’inventaire et contrôler la balance de clôture.',
+    minutes: 37,
+    applicationMinutes: 45,
+    quizSize: 25,
+  },
+  'uc4-cours-courante-tva': {
+    summary: 'Suivre achats, ventes et règlements, distinguer les règles d’exigibilité et établir le solde de TVA.',
+    minutes: 41,
+    applicationMinutes: 45,
+    quizSize: 25,
+  },
+  'uc4-cours-amortissements': {
+    summary: 'Établir le plan linéaire, comparer le dégressif fiscal et contrôler le minimum cumulé.',
+    minutes: 38,
+    applicationMinutes: 45,
+    quizSize: 25,
+  },
+  'uc3-cours-sol-fertilite': {
+    summary: 'Interpréter le pH, la capacité d’échange et les teneurs, puis défendre un diagnostic de fertilité complet.',
+    minutes: 37,
+    applicationMinutes: 45,
+    quizSize: 25,
+  },
+  'uc3-cours-sol-biologie': {
+    summary: 'Relier les organismes aux formes d’humus, aux échanges et au fonctionnement observable du profil.',
+    minutes: 24,
+    applicationMinutes: 30,
+    quizSize: 20,
+  },
+  'uc3-cours-sol-bilan-humique': {
+    summary: 'Suivre le carbone organique, interpréter le rapport C/N et calculer un bilan humique par zone.',
+    minutes: 29,
+    applicationMinutes: 45,
+    quizSize: 24,
+  },
+  'uc3-cours-sol-formation-texture': {
+    summary: 'Expliquer la formation d’un profil et classer sa texture à partir du laboratoire et des observations de terrain.',
+    minutes: 25,
+    applicationMinutes: 35,
+    quizSize: 20,
+  },
+  'uc4-cours-investissements-financement': {
+    summary: 'Justifier un coût d’entrée, suivre le financement et contrôler le capital restant dû et la trésorerie.',
+    minutes: 15,
+    applicationMinutes: 35,
+    quizSize: 22,
+  },
+  'uc3-cours-sol-structure': {
+    summary: 'Décrire les agrégats et les pores, calculer la battance et vérifier les obstacles dans le profil.',
+    minutes: 13,
+    applicationMinutes: 30,
+    quizSize: 18,
+  },
+  'uc4-cours-bilan-ouverture': {
+    summary: 'Justifier l’inventaire d’ouverture, classer les postes de patrimoine et contrôler l’égalité du bilan.',
+    minutes: 17,
+    applicationMinutes: 35,
+    quizSize: 20,
+  },
+  'uc4-cours-partie-double': {
+    summary: 'Écrire les opérations dans les deux colonnes et contrôler les comptes jusqu’à la balance.',
+    minutes: 13,
+    applicationMinutes: 30,
+    quizSize: 18,
+  },
+  'uc4-cours-fondements': {
+    summary: 'Suivre une pièce jusqu’aux comptes annuels et distinguer activité, patrimoine et trésorerie.',
+    minutes: 21,
+    applicationMinutes: 25,
+    quizSize: 18,
+  },
+};
+
+export const authoredChapters = chapterPlan.filter(chapter => Object.hasOwn(authored, chapter.id))
+  .map(chapter => ({
+    ...chapter, ...authored[chapter.id], level: 'Cours approfondi',
+    reading: () => import('./course-chapter-loaders.js').then(module => module.chapterLoaders[chapter.id].reading()),
+    questions: () => import('./course-chapter-loaders.js').then(module => module.chapterLoaders[chapter.id].questions()),
+  }));
+
+// The new catalog replaces the historical one only when the entire edition is present.
+export const chapterEditionReady = chapterPlan.length === authoredChapters.length;
+
+export function replacementFor(lessonId) {
+  return authoredChapters.find(chapter => chapter.replaces.includes(lessonId));
+}
