@@ -268,6 +268,7 @@ Ajoute des objets dans `events`. Exemple **entièrement fictif**, qui ne représ
 | `end` | Facultatif ; même date que `start` si omis. Doit être postérieur ou égal au début. |
 | `unit` | Facultatif : `uc1`, `uc2`, `uc3`, `uc4`, `uc5`, `ucare1` ou `ucare2`. Recommandé pour chaque examen afin d’afficher ses statistiques. |
 | `location`, `description` | Textes facultatifs. Les retours à la ligne de la description sont conservés. |
+| `cohortWide` | Booléen facultatif. Pour un examen réel commun à toute la promotion, conserve une période officielle visible dans chaque parcours et consultable en mode édition. |
 | `example` | Booléen facultatif, `false` par défaut. `true` identifie visiblement un exemple fictif et l’exclut toujours du bandeau d’examen. |
 
 Les journées de début **et** de fin sont incluses. Les périodes peuvent chevaucher des mois ou des années. Les dates du planning commun sont des journées civiles dans le fuseau du navigateur ; le compte à rebours reste exact lors d’un changement d’heure. Pour enregistrer un véritable examen, utilise uniquement les dates communiquées par le centre et omets `example` ou mets-le à `false`.
@@ -285,6 +286,12 @@ du CFPPA de Tulle-Naves, du 21 septembre 2026 au 25 juin 2027. Ses 40 semaines
 totalisent 1 296 h, dont 280 h pour huit stages. Les heures sont des données de
 source. Les périodes et interruptions utilisent des dates civiles inclusives.
 Aucun horaire journalier ni calendrier individuel officiel n’est déduit du document.
+Le calendrier commun de la promotion 2026–2027 inclut aussi l’examen UC4 des
+28 et 29 janvier 2027, en journées complètes. Un examen commun est indépendant
+des choix du Parcours et reste visible à côté des activités personnelles.
+Les dates indicatives du Profil qui tombent pendant la période commune y restent
+enregistrées. Dans le calendrier, la période commune suffit à les représenter.
+Les dates indicatives en dehors de cette période restent visibles à titre personnel.
 
 [Le moteur](../../assets/calendar-model.js) compose le planning commun et les
 périodes importées, puis applique le Parcours et les modifications personnelles.
@@ -295,8 +302,8 @@ Une activité choisie par la personne prime sur cet affichage et garde
 l’identifiant d’origine. Un changement d’UC1 conserve la surcharge et affiche un
 signalement. La restauration recalcule le bloc selon le Profil courant.
 Les UCARE relevées restent des suggestions tant que leur disponibilité et leurs
-fenêtres sont à confirmer. Les dates officielles actives et les dates personnelles
-indicatives viennent des affectations du Parcours. Une épreuve datée remplace
+fenêtres sont à confirmer. Les sessions officielles choisies et les dates personnelles indicatives
+viennent des affectations du Parcours. Une épreuve datée remplace
 la fenêtre correspondante dans la vue personnelle. La préparation aux examens depuis le calendrier utilise le même
 moteur pour les échéances. Le formulaire de date écrit dans le Parcours.
 

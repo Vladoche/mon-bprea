@@ -95,6 +95,7 @@ export async function loadCalendar() {
       usedIds.add(id);
       events.push({ id, title: entry.title.trim(), type: entry.type, start: entry.start, end, unit,
         description: optionalText('description'), location: optionalText('location'), example: entry.example === true,
+        ...(entry.cohortWide === true && entry.type === 'examen' && entry.example !== true ? { cohortWide: true } : {}),
         mixed: entry.mixed === true, week: typeof entry.week === 'string' ? entry.week : null,
         sourceHours: Number.isInteger(entry.sourceHours) && entry.sourceHours >= 0 ? entry.sourceHours : null });
     });

@@ -21,6 +21,7 @@
     {"id":"bprea-2027-s02","week":"2027-S02","title":"UC4","type":"cours","start":"2027-01-11","end":"2027-01-15","unit":"uc4","sourceHours":35},
     {"id":"bprea-2027-s03","week":"2027-S03","title":"UC3","type":"cours","start":"2027-01-18","end":"2027-01-22","unit":"uc3","sourceHours":35},
     {"id":"bprea-2027-s04","week":"2027-S04","title":"C22","type":"cours","start":"2027-01-25","end":"2027-01-29","unit":"uc2","sourceHours":35},
+    {"id":"bprea-2027-examen-uc4","title":"Examen UC4","type":"examen","start":"2027-01-28","end":"2027-01-29","unit":"uc4","cohortWide":true,"description":"Deux journées complètes pour la promotion 2026–2027."},
     {"id":"bprea-2027-s05","week":"2027-S05","title":"UC3","type":"cours","start":"2027-02-01","end":"2027-02-05","unit":"uc3","sourceHours":35},
     {"id":"bprea-2027-s06","week":"2027-S06","title":"UC3","type":"cours","start":"2027-02-08","end":"2027-02-12","unit":"uc3","sourceHours":35},
     {"id":"bprea-2027-s07","week":"2027-S07","title":"Stage","type":"stage","start":"2027-02-15","end":"2027-02-19","unit":null,"sourceHours":35},

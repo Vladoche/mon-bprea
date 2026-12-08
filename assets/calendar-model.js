@@ -63,11 +63,15 @@ export function validateCalendar(value) {
 export function previewCalendarImport(file, calendar, references) {
   if (!shape(file, ['version', 'events']) || file.version !== 1) throw invalid();
   const incoming = validateCalendar({ ...emptyCalendar(), imports: file.events }).imports;
-  const referenceIds = new Set(references.map(event => event.id));
+  const referenceById = new Map(references.map(event => [event.id, event]));
   const next = [...calendar.imports];
   const added = [];
   for (const event of incoming) {
-    if (event.referenceId && !referenceIds.has(event.referenceId)) throw new Error('Le fichier désigne une période de référence inconnue.');
+    if (event.referenceId) {
+      const reference = referenceById.get(event.referenceId);
+      if (!reference) throw new Error('Le fichier désigne une période de référence inconnue.');
+      if (reference.cohortWide) throw new Error('Le fichier ne peut pas remplacer un examen commun à la promotion.');
+    }
     const existing = next.find(item => item.id === event.id ||
       (event.referenceId && item.referenceId === event.referenceId));
     if (!existing) {
@@ -106,7 +110,11 @@ const possibleUnit = (event, parcours) => event.mixed || !event.unit ||
 
 export function personaliseCalendar(reference, parcours = emptyParcours(), catalogue = emptyCatalogue, personal = emptyCalendar()) {
   const warnings = [...(reference.warnings ?? [])];
-  const events = [], hidden = [], inactive = [], undated = [];
+  const cohortExams = reference.events.filter(event => event.cohortWide);
+  const events = cohortExams.map(event => ({
+    ...event, provenance: 'Calendrier commun', status: 'Session officielle datée',
+  }));
+  const hidden = [], inactive = [], undated = [];
   const overrides = new Map(personal.overrides.map(row => [row.id, row]));
   const imports = new Map(personal.imports.filter(row => row.referenceId).map(row => [row.referenceId, row]));
   const summary = summariseParcours(parcours, catalogue);
@@ -115,9 +123,11 @@ export function personaliseCalendar(reference, parcours = emptyParcours(), catal
   for (const exam of summary.dates) {
     if (exam.id === 'uc1' && parcours.uc1 !== 'attending') continue;
     if (!possibleUnit({ unit: exam.id }, parcours)) continue;
+    const common = cohortExams.filter(event => event.unit === exam.id);
     const day = exam.official?.date ?? exam.personal;
     if (exam.unavailable) warnings.push(`${exam.label} : session choisie indisponible.`);
     if (!day) {
+      if (common.length) continue;
       undated.push({ examId: exam.id, title: `Examen ${exam.label}`, status: 'Date à confirmer' });
       continue;
     }
@@ -126,8 +136,13 @@ export function personaliseCalendar(reference, parcours = emptyParcours(), catal
       type: 'examen', start: day, end: day, personalDate: exam.personal,
       description: exam.official?.label, provenance: 'Parcours BPREA',
       status: exam.official ? 'Session officielle datée' : 'Date personnelle indicative' };
-    events.push(event);
-    if (exam.official && exam.personal && exam.personal !== day) {
+    const coveredByCommon = date => common.some(period => coversCalendarDay(period, date));
+    if (!coveredByCommon(day)) {
+      events.push(!exam.official && common.length
+        ? { ...event, status: 'Date personnelle indicative avec session officielle', secondaryExamDate: true }
+        : event);
+    }
+    if (exam.official && exam.personal && exam.personal !== day && !coveredByCommon(exam.personal)) {
       events.push({ ...event, id: event.id + '-indicatif', start: exam.personal, end: exam.personal,
         description: 'Date ajoutée pour cette épreuve. La session officielle figure aussi dans le calendrier.',
         status: 'Date personnelle indicative avec session officielle', secondaryExamDate: true });
@@ -153,6 +168,10 @@ export function personaliseCalendar(reference, parcours = emptyParcours(), catal
   for (const source of reference.events) {
     const imported = imports.get(source.id);
     imports.delete(source.id);
+    if (source.cohortWide) {
+      overrides.delete(source.id);
+      continue;
+    }
     const uc1 = source.id === 'bprea-2026-s49';
     const provenance = imported ? 'Planning individuel importé' :
       source.week || source.id.startsWith('interruption-') ? 'Planning de référence' : source.provenance;

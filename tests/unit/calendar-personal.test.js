@@ -14,6 +14,7 @@ import { A, B, stamp, uuid } from '../fixtures/export.js';
 import { getParisWeek } from '../../assets/drill-engine.js';
 
 const uc1 = 'bprea-2026-s49';
+const commonUc4 = 'bprea-2027-examen-uc4';
 const examDate = '2027-06-23';
 const activity = {
   title: 'Activité personnelle', type: 'stage-complementaire', start: '2026-11-30', end: '2026-12-04',
@@ -37,14 +38,15 @@ const replace = (event = activity, status = 'exempt') => ({
 describe('Transcription ADM-01', () => {
   it('conserve les 40 semaines, les heures et les repères du document', () => {
     const stages = corpus.events.filter(event => event.type === 'stage');
-    expect(corpus.events).toHaveLength(40);
-    expect(corpus.events.reduce((sum, event) => sum + event.sourceHours, 0)).toBe(1296);
+    const weeks = corpus.events.filter(event => event.week);
+    expect(weeks).toHaveLength(40);
+    expect(weeks.reduce((sum, event) => sum + event.sourceHours, 0)).toBe(1296);
     expect(stages).toHaveLength(8);
     expect(stages.reduce((sum, event) => sum + event.sourceHours, 0)).toBe(280);
     expect(corpus.events.filter(event => event.type === 'ucare')).toHaveLength(4);
     expect(corpus.events.filter(event => event.type === 'evaluation')).toHaveLength(1);
     expect(block(reference)).toMatchObject({ start: '2026-11-30', end: '2026-12-04', title: 'UC1', unit: 'uc1' });
-    expect(corpus.events.map(event => getParisWeek(parseDate(event.start)).id.replace('-W','-S'))).toEqual(corpus.events.map(event => event.week));
+    expect(weeks.map(event => getParisWeek(parseDate(event.start)).id.replace('-W','-S'))).toEqual(weeks.map(event => event.week));
     expect(JSON.stringify(corpus)).not.toContain('C4 FOAD');
     expect(catalogue.ucare.filter(option => option.active)).toEqual([]);
   });
@@ -65,6 +67,62 @@ describe('Transcription ADM-01', () => {
     expect(daysBetween('2026-12-28', '2027-01-01')).toBe(4);
     expect(daysBetween('2027-03-27', '2027-03-29')).toBe(2);
     expect(parseDate('2028-02-29')).toBeTruthy();
+  });
+});
+
+describe('Examen commun UC4', () => {
+  it.each([
+    {},
+    { uc1: 'attending', units: ['uc4'], exams: ['uc4'] },
+    { uc1: 'exempt', units: ['uc2'], ucare: ['ucare-test'] },
+    { exams: ['uc4'], assignments: { uc4: { sessionId: null, personalDate: '2027-01-28' } } },
+    { exams: ['uc4'], assignments: { uc4: { sessionId: null, personalDate: '2027-01-29' } } },
+  ])('affiche une période officielle pour le parcours %j', preferences => {
+    const parcours = { ...emptyParcours(), ...preferences };
+    const previous = structuredClone(parcours);
+    const { events, undated } = personaliseCalendar(reference, parcours, catalogue);
+    const exams = events.filter(event => event.type === 'examen' && event.unit === 'uc4');
+    expect(exams).toEqual([expect.objectContaining({
+      id: commonUc4, title: 'Examen UC4', start: '2027-01-28', end: '2027-01-29', cohortWide: true,
+    })]);
+    expect(['27', '28', '29', '30'].map(day => coversCalendarDay(exams[0], '2027-01-' + day)))
+      .toEqual([false, true, true, false]);
+    expect(exams[0].startTime).toBeUndefined();
+    expect(exams[0].endTime).toBeUndefined();
+    expect(undated).toEqual([]);
+    expect(parcours).toEqual(previous);
+  });
+
+  it('conserve les personnalisations qui chevauchent la période commune', () => {
+    const week = 'bprea-2027-s04';
+    const note = { ...activity, type: 'revision', start: '2027-01-28', end: '2027-01-29' };
+    const personal = {
+      ...emptyCalendar(),
+      events: [{ ...note, id: 'revisions' }],
+      overrides: [{ id: week, hidden: true, event: { ...note, title: 'Semaine personnalisée' }, uc1: null }],
+      imports: [{ ...note, id: 'import-s04', referenceId: week }],
+    };
+    const previous = structuredClone(personal);
+    const result = view({ uc1: 'exempt', units: ['uc2'] }, personal);
+    expect(block(result, commonUc4)).toBeTruthy();
+    expect(block(result, 'personnel-revisions')).toMatchObject(note);
+    expect(result.hidden).toEqual([expect.objectContaining({ id: week, title: 'Semaine personnalisée' })]);
+    expect(block(result, 'bprea-2027-s05')).toBeUndefined();
+    expect(block(view({}), week)).toMatchObject({ title: 'C22', start: '2027-01-25', end: '2027-01-29' });
+    expect(personal).toEqual(previous);
+    expect(() => previewCalendarImport({ version: 1, events: [{ ...note, id: 'examen', referenceId: commonUc4 }] },
+      personal, reference.events)).toThrow('examen commun');
+  });
+
+  it('conserve une date indicative différente et propose la période commune comme prochaine échéance', () => {
+    const result = view({
+      exams: ['uc4'], assignments: { uc4: { sessionId: null, personalDate: '2027-01-27' } },
+    });
+    expect(block(result, 'parcours-examen-uc4')).toMatchObject({ start: '2027-01-27', secondaryExamDate: true });
+    for (const date of ['2027-01-26', '2027-01-29']) {
+      expect(selectUpcomingExams(result.events, date).map(event => event.id)).toEqual([commonUc4]);
+    }
+    expect(selectUpcomingExams(result.events, '2027-01-30')).toEqual([]);
   });
 });
 
