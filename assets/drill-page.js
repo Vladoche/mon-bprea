@@ -1,5 +1,5 @@
 // Présentation uniquement : calendrier, sélection, calculs et sauvegardes restent partagés.
-import { units } from './content.js';
+import { units, reviewReference } from './content.js';
 import { renderBreadcrumbs } from './breadcrumbs.js';
 import { getSeriesStats, getDrillUnitStats } from './drill-engine.js';
 
@@ -75,7 +75,7 @@ function correctionMarkup(question, result) {
   const lastTraining = (result.attempts || []).filter(attempt => attempt.training === true).at(-1);
   return `<div class="drill-correction ${result.correct ? 'drill-correct' : 'drill-incorrect'}" id="drill-correction-${clean(question.id)}" tabindex="-1" role="group" aria-labelledby="drill-verdict-${clean(question.id)}"><h4 id="drill-verdict-${clean(question.id)}">${symbol(result.correct ? 'check' : 'warning')}${result.correct ? 'Bonne réponse' : 'À revoir'} <span>· résultat comptabilisé</span></h4>
     <div class="drill-correction-answers"><p>Ta réponse initiale : <strong>${clean(givenOption?.text || result.answer)}</strong></p>${result.correct ? '' : `<p>Réponse attendue : <strong>${clean(correctOption.text)}</strong></p>`}</div><p class="drill-explanation"><strong>Pour comprendre</strong>${clean(question.explanation)}</p>
-    ${question.reference ? `<a class="text-link drill-reference" href="${clean(question.reference.url)}" ${/^https?:/.test(question.reference.url) ? 'target="_blank" rel="noopener noreferrer"' : ''}>Revoir : ${clean(question.reference.title)}${/^https?:/.test(question.reference.url) ? ' (nouvel onglet)' : ''} →</a>` : ''}
+    ${question.reference ? `<a class="text-link drill-reference" href="${clean(reviewReference(question.reference.url))}" ${/^https?:/.test(question.reference.url) ? 'target="_blank" rel="noopener noreferrer"' : ''}>Revoir : ${clean(question.reference.title)}${/^https?:/.test(question.reference.url) ? ' (nouvel onglet)' : ''} →</a>` : ''}
     ${lastTraining ? `<p class="drill-training-last">Dernier entraînement : <strong>${lastTraining.correct ? 'bonne réponse' : 'réponse à revoir'}</strong>. Le résultat initial reste inchangé.</p>` : ''}</div>`;
 }
 

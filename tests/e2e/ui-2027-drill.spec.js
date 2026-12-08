@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { reviewReference } from '../../assets/content.js';
 import { writeFile } from 'node:fs/promises';
 import { makeSeries, answerFor, bankQuestions } from '../fixtures/drill.js';
 import { capture, textContrasts } from '../helpers/ui-review.js';
@@ -91,7 +92,7 @@ test('Drill 2027 : brouillons, score 3/4 et instantané historique conservé ave
   await page.locator('.drill-question').first().getByRole('button', { name: 'Valider cette réponse', exact: true }).click();
   await expect(page.locator('.drill-correction').first()).toBeFocused();
   await expect(page.locator('.drill-correction').first()).toContainText(first.q.explanation);
-  await expect(page.locator('.drill-correction').first().getByRole('link')).toHaveAttribute('href', first.q.reference.url);
+  await expect(page.locator('.drill-correction').first().getByRole('link')).toHaveAttribute('href', reviewReference(first.q.reference.url));
   await expect(page.locator('.drill-question').first().getByRole('radio')).toHaveCount(0);
   await capture(page.locator('.drill-question').first(), 'drill-correct.png', info);
   await answer(page, 1); await answer(page, 2); const fourth = await answer(page, 3, false);

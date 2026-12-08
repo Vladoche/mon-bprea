@@ -1,3 +1,4 @@
+import { courseLink } from './content.js';
 import { getAuthService } from './auth-service.js';
 import { getSupabaseClient } from './supabase-client.js';
 import { subscribePrivacy } from './privacy-events.js';
@@ -287,7 +288,8 @@ export async function initAnnualTraining(root) {
     const synthesis = draft.annual.version === currentAnnualVersion ? accountingStatements(draft.annual.solution.balance) : null;
     const totals = synthesis ? [['Résultat de l’exercice', synthesis.income.result], ['Bilan net', synthesis.balance.active], ['EBE', synthesis.sig.ebe],
       ['Fonds de roulement', synthesis.finance.workingCapital], ['BFR', synthesis.finance.need], ['Trésorerie nette', synthesis.finance.cash]] : [];
-    const courseLinks = synthesis ? '<p>À revoir selon tes réponses. <a href="cours.html?id=uc4-balance-resultat">Compte de résultat</a> · <a href="cours.html?id=uc4-tresorerie-nette">Trésorerie nette</a> · <a href="cours.html?id=uc4-diagnostic-gestion">Diagnostic</a>.</p>' : '';
+    const reviewLink = id => courseLink(id, { fromHistorical: true });
+    const courseLinks = synthesis ? `<p>À revoir selon tes réponses. <a href="${reviewLink('uc4-balance-resultat')}">Compte de résultat</a> · <a href="${reviewLink('uc4-tresorerie-nette')}">Trésorerie nette</a> · <a href="${reviewLink('uc4-diagnostic-gestion')}">Diagnostic</a>.</p>` : '';
     summary.innerHTML = `<section class="accounting-summary" aria-labelledby="annual-summary-heading">
       <h3 id="annual-summary-heading" tabindex="-1">Synthèse du cas</h3><ul>${counters.join('')}</ul>
       ${synthesis ? displayTable({ caption: 'Principaux résultats du corrigé', headers: ['Indicateur', 'Montant'],

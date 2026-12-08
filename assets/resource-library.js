@@ -1,4 +1,4 @@
-import { units, lessons } from './content.js';
+import { units, lessons, archivedCourses, findCourse, courseLink } from './content.js';
 import { renderBreadcrumbs } from './breadcrumbs.js';
 import { RESOURCE_TYPES, loadResourceCatalog, filterResources } from './resources.js';
 
@@ -120,7 +120,7 @@ function metadata(resource, catalog) {
 }
 
 function resourceCard(resource, catalog, { compact = false } = {}) {
-  const relatedLessons = resource.lessons.map(id => lessons.find(lesson => lesson.id === id)).filter(Boolean);
+  const relatedLessons = resource.lessons.map(findCourse).filter(Boolean);
   const themes = resource.themes.map(theme => `<a href="${clean(libraryUrl({ theme }))}">${clean(theme)}</a>`).join('');
   const unitLinks = resource.units.map(id => {
     const unit = units.find(item => item.id === id);
@@ -145,7 +145,7 @@ function resourceCard(resource, catalog, { compact = false } = {}) {
     <div class="library-actions${resource.isLocal && resource.href ? ' library-actions-local' : ''}" tabindex="-1" data-library-target="${clean(resource.id)}">${resourceActions(resource)}</div>
     ${!compact && relatedLessons.length ? `<div class="library-related">
       <span>Cours associé${relatedLessons.length > 1 ? 's' : ''}</span>
-      <ul>${relatedLessons.map(lesson => `<li><a href="cours.html?id=${encodeURIComponent(lesson.id)}">${clean(lesson.title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
+      <ul>${relatedLessons.map(lesson => `<li><a href="${courseLink(lesson.id, { fromHistorical: true })}">${clean(lesson.title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
     </div>` : ''}
     ${compact ? '' : metadata(resource, catalog)}
   </article>`;
@@ -209,7 +209,7 @@ export async function initResources(root, { reload = false } = {}) {
     ['unit', 'Unité capitalisable', options(units.map(unit => ({ value: unit.id, label: `${unit.code} · ${unit.title}` })), 'Toutes les UC')],
     ['theme', 'Thématique', options(themes, 'Toutes les thématiques')],
     ['type', 'Type de ressource', options(Object.entries(RESOURCE_TYPES).map(([value, label]) => ({ value, label })), 'Tous les types')],
-    ['lesson', 'Cours associé', options(lessons.map(lesson => ({ value: lesson.id, label: lesson.title })), 'Tous les cours')],
+    ['lesson', 'Cours associé', options([...lessons, ...archivedCourses].map(lesson => ({ value: lesson.id, label: lesson.title })), 'Tous les cours')],
     ['chapter', 'Chapitre', options(catalog.chapters.map(chapter => ({ value: chapter.id, label: `${units.find(unit => unit.id === chapter.unit)?.code || ''} · ${chapter.title}` })), 'Tous les chapitres')],
     ['organization', 'Organisme ou auteur', options(organizations, 'Tous les organismes')],
   ];
@@ -329,7 +329,7 @@ export async function initResources(root, { reload = false } = {}) {
     grid.hidden = results.length === 0;
     root.querySelector('#resource-date-notice').hidden = filters.sort !== 'added-desc' || !results.some(resource => !resource.addedAt);
     const context = root.querySelector('#resource-context');
-    const selectedLesson = lessons.find(lesson => lesson.id === filters.lesson);
+    const selectedLesson = findCourse(filters.lesson);
     context.hidden = !selectedLesson;
     context.innerHTML = selectedLesson ? `Sélection liée au cours <a href="cours.html?id=${encodeURIComponent(selectedLesson.id)}">${clean(selectedLesson.title)} →</a>` : '';
   }

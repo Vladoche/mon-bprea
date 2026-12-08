@@ -77,8 +77,10 @@ test('accès aux chapitres UC4, QCM historique, exercices associés et chargemen
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.fallback() : route.abort());
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.goto(prefix + 'uc.html?id=uc4');
-  await expect(page.locator('.course-chapter')).toHaveCount(14);
-  await expect(page.getByRole('link', { name: 'Les documents et la chaîne comptable', exact: true })).toBeVisible();
+  await expect(page.locator('.course-chapter')).toHaveCount(3);
+  const archive = page.locator('#archives-des-cours');
+  await archive.locator('summary').click();
+  await expect(archive.getByRole('link', { name: 'Les documents et la chaîne comptable', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Construire une balance de clôture', exact: true }).click();
   await expect(page.locator('.course-article')).toContainText('940 €');
   expect(requests.some(path => /accounting-case-ui|accounting-period/.test(path))).toBe(false);
@@ -98,6 +100,7 @@ test('accès aux chapitres UC4, QCM historique, exercices associés et chargemen
 
 test('ouvre les chapitres UC4-C et qualifie le QCM dégressif', async ({ page }) => {
   await page.goto(prefix + 'uc.html?id=uc4');
+  await page.locator('#archives-des-cours summary').click();
   for (const chapter of ['Les documents de synthèse', 'Soldes intermédiaires de gestion', 'Marges et comptabilité analytique',
     'Structure financière et trésorerie', 'Diagnostic économique et financier']) {
     await expect(page.getByRole('heading', { name: chapter, exact: true })).toBeVisible();

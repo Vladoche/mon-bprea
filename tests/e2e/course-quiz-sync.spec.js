@@ -2,12 +2,12 @@
 // separately guarded e2e-supabase suite using PostgreSQL.
 import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
-import { lessons } from '../../assets/content.js';
+import { historicalLessons } from '../../assets/content.js';
 import { accounts, createCourseQuizAPI } from './course-quiz-api.js';
 import { makeSeries, answerFor } from '../fixtures/drill.js';
 import { courseQuizAction, refreshCourseQuiz as refresh } from '../helpers/course-quiz-browser.js';
 
-const lesson = lessons[0];
+const lesson = historicalLessons[0];
 const course = `/cours.html?id=${lesson.id}`;
 const quiz = `/exercices.html?id=${lesson.id}`;
 const now = new Date('2026-10-25T10:00:00.000Z');

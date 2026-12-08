@@ -1,6 +1,6 @@
 import { renderBreadcrumbs } from './breadcrumbs.js';
 import { chapters, families } from './accounting-catalog.js';
-import { accountingLessons } from './content-uc4.js';
+import { historicalLessons, courseLink } from './content.js';
 import { accounts } from './accounting-model.js';
 import { generateExercise, levels } from './accounting-exercises.js';
 import { evaluateFields, evaluateJournal, exerciseFields, expectedText, journalSolution } from './accounting-evaluation.js';
@@ -177,7 +177,7 @@ export function initAccounting(root) {
   const params = new URLSearchParams(location.search);
   const selected = families.find(item => item.id === params.get('famille')) ?? families[0];
   const requestedCourse = params.get('cours');
-  const course = accountingLessons.find(lesson => lesson.id === requestedCourse && lesson.practice.includes(selected.id))?.id;
+  const course = historicalLessons.find(lesson => lesson.unit === 'uc4' && lesson.id === requestedCourse && lesson.practice.includes(selected.id))?.id;
   root.innerHTML = `<section class="page-top wrap learning-intro">${renderBreadcrumbs('accounting')}<div class="learning-cover">
     <div class="learning-cover-copy"><h1>Entraînement comptable</h1><p>Travaille une compétence ou suis un exercice comptable entier dans une exploitation fictive.</p></div></div></section>
     <div class="wrap accounting-layout">
@@ -271,7 +271,7 @@ export function initAccounting(root) {
       <div class="accounting-actions accounting-next">
         <button class="btn btn-surface" type="button" data-command="restart">Recommencer cet exercice</button>
         <button class="btn btn-surface" type="button" data-command="new">Nouvel exercice</button>
-        <a class="text-link" href="cours.html?id=${encodeURIComponent(returnCourse)}">Revenir au cours</a>
+        <a class="text-link" href="${courseLink(returnCourse, { fromHistorical: true })}">Revenir au cours</a>
       </div></div>`;
     if (focus) container.querySelector('#accounting-title').focus();
   }

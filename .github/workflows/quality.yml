@@ -38,6 +38,8 @@ jobs:
           cache: npm
       - name: Installer les dépendances
         run: npm ci
+      - name: Qualifier l’édition des cours UC3 et UC4
+        run: node scripts/qualify-course-edition.mjs --complete
       - name: Vérifier les tests unitaires et d’intégration
         run: npm test
       - name: Vérifier la réutilisation des preuves de publication

@@ -1,4 +1,4 @@
-import { units, lessons } from './content.js';
+import { units, courseCatalogue, courseLink, reviewReference } from './content.js';
 import { getCountedDrillResponses, getParisWeek, shiftWeek } from './drill-engine.js';
 
 /** Descriptive teaching guidance, not a scientific assessment of proficiency. */
@@ -10,7 +10,7 @@ export const DASHBOARD_THRESHOLDS = Object.freeze({
 
 const periods = new Set(['4', '8', '12', 'all']);
 const unitIds = new Set(units.map(unit => unit.id));
-const lessonIds = new Set(lessons.map(lesson => lesson.id));
+const lessonIds = new Set(courseCatalogue.map(lesson => lesson.id));
 
 function emptyStats() {
   return { completed: 0, correct: 0, incorrect: 0, successRate: null };
@@ -38,7 +38,7 @@ function safeResource(reference) {
   if (!reference || typeof reference.title !== 'string' || !reference.title.trim() || typeof reference.url !== 'string') return null;
   if (/^cours\.html\?id=[a-z0-9-]+(?:#[a-z0-9-]+)?$/.test(reference.url)) {
     const lessonId = new URLSearchParams(reference.url.split('?')[1].split('#')[0]).get('id');
-    return lessonIds.has(lessonId) ? { title: reference.title, url: reference.url } : null;
+    return lessonIds.has(lessonId) ? { title: reference.title, url: reviewReference(reference.url) } : null;
   }
   try {
     const url = new URL(reference.url);
@@ -53,7 +53,7 @@ function appendResources(notion, question) {
   const reference = safeResource(question.reference);
   const resources = reference ? [reference] : [];
   if (lessonIds.has(question.sourceLesson)) {
-    resources.push({ title: 'Revoir le cours associé', url: `cours.html?id=${encodeURIComponent(question.sourceLesson)}` });
+    resources.push({ title: 'Revoir le cours associé', url: courseLink(question.sourceLesson, { fromHistorical: true }) });
   }
   for (const resource of resources) {
     if (!notion.resources.some(existing => existing.url === resource.url)) notion.resources.push(resource);

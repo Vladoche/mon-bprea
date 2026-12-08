@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { AGRONOMY_FAMILIES } from '../../assets/agronomy/catalog.js';
-import { lessons, quizQuestionCount } from '../../assets/content.js';
+import { historicalLessons, quizQuestionCount } from '../../assets/content.js';
 import { agronomyQuizzes } from '../../assets/content-uc3-quiz.js';
 import { agronomyReadings } from '../../assets/content-uc3-reading.js';
 import { validateDrillQuestion } from '../../assets/drill-bank.js';
@@ -10,7 +10,7 @@ import { selectWeeklyQuestions } from '../../assets/drill-engine.js';
 import { unitLessons } from '../../assets/learning-pages.js';
 
 const bank = JSON.parse(readFileSync(new URL('../../assets/drill-bank.json', import.meta.url), 'utf8'));
-const courses = unitLessons(lessons, 'uc3');
+const courses = unitLessons(historicalLessons, 'uc3');
 const historicalCourses = courses.filter(lesson => lesson.quiz);
 const originalBank = bank.questions.filter(question => question.unit === 'uc3' && !question.id.startsWith('uc3a-drill-'));
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');

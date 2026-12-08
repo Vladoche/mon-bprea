@@ -1,4 +1,4 @@
-import { units, lessons } from './content.js';
+import { units, courseCatalogue, findCourse } from './content.js';
 
 /** Editorial data lives only in resources.json; this module reads and queries it. */
 export const RESOURCE_TYPES = Object.freeze({
@@ -13,7 +13,7 @@ const isRecord = value => value !== null && typeof value === 'object' && !Array.
 const isId = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(value);
 const text = value => typeof value === 'string' ? value.trim() : '';
 const unitIds = new Set(units.map(unit => unit.id));
-const lessonsById = new Map(lessons.map(lesson => [lesson.id, lesson]));
+const lessonsById = new Map(courseCatalogue.map(lesson => [lesson.id, lesson]));
 const titleOrder = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
 let catalogPromise;
 
@@ -201,11 +201,12 @@ function compareTitles(left, right) {
 /** Search only editorial metadata, never PDF contents. Filters combine with AND. */
 export function filterResources(resources, { query = '', unit = '', theme = '', type = '', lesson = '', chapter = '', organization = '', sort = 'title-asc' } = {}) {
   const tokens = searchable(query).match(/[\p{L}\p{N}]+/gu) ?? [];
+  const relatedLessonIds = lesson ? new Set([lesson, ...(findCourse(lesson)?.replaces ?? [])]) : null;
   const selectedTheme = searchable(theme);
   const selectedOrganization = searchable(organization);
   const result = (Array.isArray(resources) ? resources : []).filter(resource => {
     if (unit && !resource.units.includes(unit)) return false;
-    if (lesson && !resource.lessons.includes(lesson)) return false;
+    if (relatedLessonIds && !resource.lessons.some(id => relatedLessonIds.has(id))) return false;
     if (chapter && !resource.chapters.includes(chapter)) return false;
     if (type && resource.type !== type) return false;
     if (selectedTheme && !resource.themes.some(value => searchable(value) === selectedTheme)) return false;

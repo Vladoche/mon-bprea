@@ -1,4 +1,4 @@
-import { units, lessons } from './content.js';
+import { units, lessons, findCourse, courseLink } from './content.js';
 import { initCourseQuizNotice } from './course-quiz-ui.js';
 import { renderQuizPage, renderQuizResult, quizSaveStatus } from './course-quiz-page.js';
 import { validAttempt } from './course-quiz-model.js';
@@ -82,9 +82,9 @@ function unit() {
     .catch(() => showAssociatedResourceError(resources));
 }
 async function course() {
-  const l = lessons.find(item => item.id === params.get('id')) || lessons[0];
+  const l = findCourse(params.get('id')) || lessons[0];
   const u = units.find(item => item.id === l.unit);
-  const reading = l.body ?? (l.unit === 'uc4'
+  const reading = l.reading ? await l.reading() : l.body ?? (l.unit === 'uc4'
     ? (await import('./content-uc4-reading.js')).accountingReadings[l.id]
     : (await import('./content-uc3-reading.js')).agronomyReadings[l.id]);
   if (!reading) throw new Error('Leçon indisponible');
@@ -97,7 +97,7 @@ async function course() {
   const checkbox = $('#mark-done');
   let savingCourse = false, requestedDone = null, savingEpoch = null;
   refreshProgressUI = () => {
-    const saved = learningOverview(progressState).courses.find(item => item.lesson.id === l.id);
+    const saved = learningOverview(progressState, undefined, [l]).courses[0];
     const available = progressAvailable() && saved.known;
     const saving = savingCourse && savingEpoch === progressEpoch && available;
     checkbox.checked = saving ? requestedDone : available && saved.done;
@@ -121,8 +121,8 @@ async function course() {
   });
 }
 async function quizzes() {
-  const lesson = lessons.find(x => x.id === params.get('id')) || lessons[0];
-  const quiz = lesson.quiz ?? (lesson.unit === 'uc4'
+  const lesson = findCourse(params.get('id')) || lessons[0];
+  const quiz = lesson.questions ? await lesson.questions() : lesson.quiz ?? (lesson.unit === 'uc4'
     ? (await import('./content-uc4-quiz.js')).accountingQuizzes[lesson.id]
     : (await import('./content-uc3-quiz.js')).agronomyQuizzes[lesson.id]);
   if (!quiz) throw new Error('QCM indisponible');
@@ -225,7 +225,8 @@ async function quizzes() {
         verdict.hidden = !verdict.textContent;
       });
       const explanation = $(`#explain-${i}`); explanation.hidden = false;
-      explanation.innerHTML = `<strong>${icon(ok ? 'check' : 'warning', 18)} ${ok ? 'Bonne réponse' : 'Ta réponse est incorrecte'}</strong><p>Bonne réponse : ${clean(q.options[q.answer])}</p><p>${clean(q.why)}</p>`;
+      const review = q.section ? `<p><a class="text-link" href="${courseLink(l.id, { anchor: q.section })}">Revoir la section du cours</a></p>` : '';
+      explanation.innerHTML = `<strong>${icon(ok ? 'check' : 'warning', 18)} ${ok ? 'Bonne réponse' : 'Ta réponse est incorrecte'}</strong><p>Bonne réponse : ${clean(q.options[q.answer])}</p><p>${clean(q.why)}</p>${review}`;
     });
     $$('input',form).forEach(x => x.disabled = true);
     check.hidden = true; retry.hidden = false; updateEntryProgress();
@@ -259,7 +260,7 @@ function updateProgressElements() {
   $$('[data-lesson-completed]').forEach(node => node.hidden = !available || !isDone(node.dataset.lessonCompleted));
   $$('[data-progress-source]').forEach(node => node.textContent = available ? progressSource() : 'Progression indisponible : les données doivent être vérifiées.');
   const footer = $('#footer-progress-source');
-  if (footer) footer.textContent = `Contenus de démonstration non officiels · ${available ? progressSource() : 'Source des cours et QCM à vérifier'}`;
+  if (footer) footer.textContent = `Support pédagogique indépendant et non officiel · ${available ? progressSource() : 'Source des cours et QCM à vérifier'}`;
   updateLearningOverview($('#app-main'), progressState);
   refreshProgressUI();
 }

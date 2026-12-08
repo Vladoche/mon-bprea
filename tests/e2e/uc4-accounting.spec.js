@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { generateExercise } from '../../assets/accounting-exercises.js';
 import { exerciseFields } from '../../assets/accounting-evaluation.js';
-import { accountingQuizzes } from '../../assets/content-uc4-quiz.js';
+import { findCourse } from '../../assets/content.js';
 import { capture, textContrasts } from '../helpers/ui-review.js';
 
 const prefix = '/mon-bprea/';
@@ -34,35 +34,35 @@ test('accès UC4, lecture différée, QCM et progression, entraînement ciblé e
   const requests = [];
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.goto(prefix + 'mes-cours.html');
-  await expect(page.locator('[data-learning-unit="uc4"]')).toContainText('59 cours disponibles');
+  await expect(page.locator('[data-learning-unit="uc4"]')).toContainText('9 cours disponibles');
   await page.locator('[data-learning-unit="uc4"]').press('Enter');
-  await expect(page.locator('.course-chapter')).toHaveCount(14);
-  await expect(page.locator('.lesson-row')).toHaveCount(59);
+  await expect(page.locator('.course-chapter')).toHaveCount(3);
+  await expect(page.locator('.unit-syllabus .lesson-row')).toHaveCount(9);
   await expect(page.locator('main').getByRole('link', { name: 'Entraînement comptable', exact: true })).toBeVisible();
   expect(requests.some(path => /content-uc4-reading|accounting-ui|accounting-exercises/.test(path))).toBe(false);
-  await page.getByRole('link', { name: 'Construire et vérifier un bilan d’ouverture', exact: true }).click();
-  await expect(page.locator('.course-article')).toContainText('33 500 €');
-  expect(requests.some(path => path.endsWith('/content-uc4-reading.js'))).toBe(true);
+  await page.getByRole('link', { name: 'Inventaire, patrimoine et bilan d’ouverture', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Fiche de révision' })).toBeVisible();
+  expect(requests.some(path => path.includes('/chapitres/uc4-bilan-ouverture.js'))).toBe(true);
   expect(requests.some(path => /accounting-ui|accounting-exercises/.test(path))).toBe(false);
   await page.getByRole('checkbox', { name: 'Marquer ce cours comme terminé' }).check();
   await expect(page.locator('#done-state')).toHaveText('Terminé ✓');
   await page.getByRole('link', { name: 'Faire le QCM' }).click();
-  const quiz = accountingQuizzes['uc4-construire-bilan'];
+  const quiz = await findCourse('uc4-cours-bilan-ouverture').questions();
   await expect(page.locator('#quiz-questions')).toBeVisible();
-  expect(requests.some(path => path.endsWith('/content-uc4-quiz.js'))).toBe(true);
+  expect(requests.some(path => path.includes('/chapitres/uc4-bilan-ouverture-qcm.js'))).toBe(true);
   for (const [index, question] of quiz.entries()) await page.locator(`input[name="q${index}"][value="${question.answer}"]`).check();
   await page.locator('#check-quiz').click();
   await expect(page.locator('#quiz-history li')).toHaveCount(1);
-  await expect(page.locator('#quiz-history li')).toContainText('3 / 3');
+  await expect(page.locator('#quiz-history li')).toContainText('20 / 20');
   await page.goBack();
   await page.getByRole('link', { name: 'Bilan d’ouverture', exact: true }).click();
   await expect(page.locator('#accounting-title')).toHaveText('Bilan d’ouverture');
   await page.getByRole('link', { name: 'Revenir au cours' }).click();
-  await expect(page.locator('h1')).toHaveText('Construire et vérifier un bilan d’ouverture');
+  await expect(page.locator('h1')).toHaveText('Inventaire, patrimoine et bilan d’ouverture');
   await page.goto(prefix + 'uc.html?id=uc3');
-  await expect(page.locator('.lesson-row')).toHaveCount(19);
-  await page.getByRole('link', { name: 'Le cycle de la matière organique', exact: true }).click();
-  await expect(page.locator('h1')).toHaveText('Le cycle de la matière organique');
+  await expect(page.locator('.unit-syllabus .lesson-row')).toHaveCount(5);
+  await page.getByRole('link', { name: 'Matière organique, rapport C/N et bilan humique', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText('Matière organique, rapport C/N et bilan humique');
 });
 
 test('complète un bilan, diagnostique les réponses et protège la saisie lors d’un changement', async ({ page }, info) => {

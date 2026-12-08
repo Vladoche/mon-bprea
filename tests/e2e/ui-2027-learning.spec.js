@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { copyFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { lessons, units, quizQuestionCount } from '../../assets/content.js';
-import { agronomyReadings } from '../../assets/content-uc3-reading.js';
+import { findCourse, lessons, units, quizQuestionCount } from '../../assets/content.js';
 import { agronomyQuizzes } from '../../assets/content-uc3-quiz.js';
 import { unitLessons } from '../../assets/learning-pages.js';
 import { capture, textContrasts } from '../helpers/ui-review.js';
@@ -41,7 +40,7 @@ test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et cinq états vid
     await scene(page, `${prefix}uc.html?id=${unit.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(unit.title);
     const list = lessons.filter(l => l.unit === unit.id);
-    await expect(page.locator('.lesson-row')).toHaveCount(list.length);
+    await expect(page.locator('.unit-syllabus .lesson-row')).toHaveCount(list.length);
     await expect(page.locator('.unit-notice')).toContainText('Ce n’est pas un support officiel.');
     if (list.length) {
       for (const lesson of list) {
@@ -65,15 +64,15 @@ test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et cinq états vid
 });
 
 test('PR3 : progression locale fiable et ouverture seule sans complétion', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'rapport-cn': { done: true } })));
+  await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'uc3-cours-sol-bilan-humique': { done: true } })));
   await scene(page, `${prefix}uc.html?id=uc3`);
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 19 cours terminés · 5 %');
-  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 5);
-  await expect(page.locator('[data-course-card-state="rapport-cn"]')).toHaveText('Terminé');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 5 cours terminés · 20 %');
+  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 20);
+  await expect(page.locator('[data-course-card-state="uc3-cours-sol-bilan-humique"]')).toHaveText('Terminé');
   await page.getByRole('link', { name: lessons[0].title, exact: true }).click();
   await expect(page.locator('#mark-done')).not.toBeChecked();
   await page.goBack();
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 19 cours terminés · 5 %');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 5 cours terminés · 20 %');
 });
 
 test('PR3 : progression indisponible explicite et contrôle désactivé avec raison', async ({ page }) => {
@@ -87,7 +86,7 @@ test('PR3 : progression indisponible explicite et contrôle désactivé avec rai
   await scene(page, `${prefix}uc.html?id=uc3`);
   await expect(page.locator('[data-unit-progress-label]')).toContainText('Progression indisponible');
   await expect(page.locator('[data-unit-progress]')).toBeHidden();
-  await expect(page.locator('[data-course-card-state]')).toHaveText(uc3Lessons.map(() => 'Progression indisponible'));
+  await expect(page.locator('.unit-syllabus [data-course-card-state]')).toHaveText(uc3Lessons.map(() => 'Progression indisponible'));
   await scene(page);
   await expect(page.locator('#mark-done')).toBeDisabled();
   await expect(page.locator('#mark-done')).toHaveAttribute('aria-describedby', 'done-state');
@@ -95,7 +94,7 @@ test('PR3 : progression indisponible explicite et contrôle désactivé avec rai
 });
 
 test('PR3 : un historique ambigu ne produit ni zéro certain ni fausse complétion', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'matiere-organique': { done: 'illisible' } })));
+  await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'matiere-organique': { done: 'illisible' }, 'uc3-cours-sol-bilan-humique': { done: 'illisible' } })));
   await scene(page, `${prefix}uc.html?id=uc3`);
   await expect(page.locator('[data-unit-progress-label]')).toContainText('Progression indisponible');
   await expect(page.locator('[data-course-card-state="matiere-organique"]')).toHaveText('Progression indisponible');
@@ -105,7 +104,7 @@ test('PR3 : un historique ambigu ne produit ni zéro certain ni fausse compléti
   await expect(page.locator('#done-state')).toHaveText('Progression indisponible');
 });
 
-test('UC3 : lecture des dix-neuf cours, ressources, QCM et ordre pédagogique', async ({ page }) => {
+test('UC3 : lecture des cinq cours approfondis, ressources, QCM et ordre pédagogique', async ({ page }) => {
   for (const [index, lesson] of uc3Lessons.entries()) {
     await scene(page, `${prefix}cours.html?id=${lesson.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title);
@@ -117,7 +116,7 @@ test('UC3 : lecture des dix-neuf cours, ressources, QCM et ordre pédagogique', 
         headings: [...template.content.querySelectorAll('h2,h3')].map(h => h.textContent),
         tables: template.content.querySelectorAll('table').length,
       };
-    }, lesson.body ?? agronomyReadings[lesson.id]);
+    }, await lesson.reading());
     expect(await page.locator('.reading-body').textContent()).toBe(original.text);
     await expect(page.locator('.reading-toc a')).toHaveText(original.headings);
     await expect(page.locator('.essentials li')).toHaveText(lesson.essentials);
@@ -131,7 +130,7 @@ test('UC3 : lecture des dix-neuf cours, ressources, QCM et ordre pédagogique', 
   await expect(page.locator('#course-resources .library-card')).toHaveCount(1);
   await expect(page.locator('#course-resources a.library-open').first()).toHaveAttribute('href', 'documents/fiche-demo-matiere-organique.pdf');
   await page.getByRole('link', { name: 'Faire le QCM', exact: true }).click();
-  await expect(page.locator('.question')).toHaveCount(lessons[0].quiz.length);
+  await expect(page.locator('.question')).toHaveCount(quizQuestionCount(findCourse('matiere-organique')));
   const agronomyId = 'uc3-battance-erosion';
   await scene(page, `${prefix}cours.html?id=${agronomyId}`);
   const training = page.locator('.course-finish a[href^="agronomie.html?famille=PHY06"]');
@@ -165,7 +164,7 @@ test('PR3 : ancres stables, clavier, focus et liens directs après rechargement'
 test('PR3 : titres futurs, identifiants existants et collisions sans écrasement', async ({ page }) => {
   await page.route('**/assets/content.js*', async route => {
     const response = await route.fetch();
-    await route.fulfill({ response, body: `${await response.text()}\nlessons[0].body = '<h2 id="section-meme-titre">Identifiant conservé</h2><h2>Même titre</h2><h3>Même titre</h3><h2 id="lecture-existante">Titre existant</h2><p>Contenu synthétique de test.</p>';` });
+    await route.fulfill({ response, body: `${await response.text()}\nhistoricalLessons[0].body = '<h2 id="section-meme-titre">Identifiant conservé</h2><h2>Même titre</h2><h3>Même titre</h3><h2 id="lecture-existante">Titre existant</h2><p>Contenu synthétique de test.</p>';` });
   });
   await scene(page);
   await expect(page.locator('.reading-toc a')).toHaveText(['Identifiant conservé', 'Même titre', 'Même titre', 'Titre existant']);
@@ -223,7 +222,7 @@ test('PR3 : compte connecté, sauvegarde en erreur puis reprise sans succès fic
   await page.locator('#mark-done').check(); await synced(page);
   expect(api.courses.get(`${accounts.A.id}:matiere-organique`).done).toBe(true);
   await scene(page, `${prefix}uc.html?id=uc3`); await synced(page);
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 19 cours terminés · 5 %');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('0 / 5 cours terminés · 0 %');
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
 });
 
