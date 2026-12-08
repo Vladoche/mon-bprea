@@ -257,25 +257,29 @@ test('Reprise réelle via le service : manifeste de positions, doublons légitim
 
 test('Hubs réels : progression, reprise, cache hors API et séparation des comptes', async ({ page }) => {
   test.setTimeout(120000);
+  const active = findCourse('uc3-cours-sol-bilan-humique');
+  const questions = await active.questions();
+  const reading = `${LOCAL_SITE}cours.html?id=${active.id}`;
+  const evaluation = `${LOCAL_SITE}exercices.html?id=${active.id}`;
   const students = []; let stage = 'comptes locaux', failure;
   try {
     const a = await createDrillStudent(); students.push(a);
     const b = await createDrillStudent(); students.push(b);
-    await configureDrillPage(page, a.environment); await signIn(page, a);
+    await configureDrillPage(page, a.environment); await signIn(page, a, reading);
     stage = 'cours et QCM sauvegardés automatiquement';
     await page.locator('#mark-done').check(); await synced(page);
-    await page.goto(quizUrl); await synced(page); await answerQuiz(page, 2); await synced(page);
+    await page.goto(evaluation); await synced(page); await answerQuiz(page, 14, questions); await synced(page);
     await page.goto(LOCAL_SITE); await synced(page);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
-    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('20 % des cours terminés');
+    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
     await expect(page.locator('.course-quiz-panel, .daily-fact, #exam-preparation')).toHaveCount(0);
     await page.goto(`${LOCAL_SITE}mes-cours.html`); await synced(page);
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 19 cours terminés · 5 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 5 cours terminés · 20 %');
     await expect(page.locator('main .daily-fact')).toBeVisible();
     stage = 'relecture personnelle pendant une panne API';
     const pattern = `${a.environment.url}/**`, outage = route => route.abort('failed');
     await page.route(pattern, outage); await page.reload();
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 19 cours terminés · 5 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 5 cours terminés · 20 %');
     await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
     await expect(page.locator('.course-quiz-notice')).toBeVisible();
     await page.unroute(pattern, outage); await authIdentity(page, { retry: true }); await refresh(page);
@@ -284,9 +288,9 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await expect(page.locator('[data-unit-progress-label="uc3"]')).toContainText('0 %');
     expect(await sqlRows(b, 'course_states')).toEqual([]);
     await signOut(page); await signIn(page, a, LOCAL_SITE);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('5 % des cours terminés');
-    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${lesson.id}`);
-    expect(await sqlRows(a, 'quiz_attempts')).toHaveLength(1);
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('20 % des cours terminés');
+    await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
+    expect(await sqlRows(a, 'quiz_attempts')).toMatchObject([{ lesson_id: active.id, score: 14, total: 24 }]);
   } catch { failure = new Error(`Hubs Supabase locaux non validés : ${stage}. Aucune réponse Auth brute publiée.`); }
   finally {
     for (const student of students.toReversed()) try { await student.cleanup(); } catch { failure = new Error('Nettoyage des seuls comptes fictifs hubs incomplet.'); }
