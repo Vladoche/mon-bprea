@@ -1,3 +1,10 @@
+export const essentials = [
+  'Le C/N se calcule sur des masses de carbone et d’azote compatibles. Pour un mélange, additionne les masses avant de diviser.',
+  'Stock de MO = volume du sol × masse sèche de terre fine par volume × teneur en MO.',
+  'K2 s’applique au stock de référence. K1 s’applique à la matière organique sèche de l’apport.',
+  'Les restitutions déjà humifiées gardent leur valeur. Compare les flux sur la même surface et période.',
+];
+
 export const body = `
 <p>Une maraîchère compare deux tunnels et une parcelle de plein champ. Le laboratoire fournit des teneurs en matière organique assez proches, mais les terres diffèrent par leur épaisseur exploitable et la proportion de cailloux. Les rotations laissent aussi des quantités différentes de résidus. Comparer les teneurs seules ne permet pas de savoir combien de matière organique se trouve dans chaque zone ni comment le stock de référence pourrait évoluer. Ce cours va des transformations du carbone au calcul d’un bilan annuel dans les hypothèses du CFPPA.</p>
 <p>Comme prérequis, il suffit de savoir lire les unités d’un bulletin, calculer une proportion et distinguer terre fine et sol total. À la fin du cours, tu pourras expliquer le cycle du carbone, calculer et interpréter un rapport C/N, convertir une teneur en stock et comparer des entrées et des pertes sur la même surface. Tu apprendras aussi à identifier la donnée qui manque avant de proposer un calcul. Le cours s’arrête à l’étape de bilan et à son interprétation. L’élaboration de programmes d’apport relève d’une autre partie du programme.</p>

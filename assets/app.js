@@ -84,12 +84,15 @@ function unit() {
 async function course() {
   const l = findCourse(params.get('id')) || lessons[0];
   const u = units.find(item => item.id === l.unit);
-  const reading = l.reading ? await l.reading() : l.body ?? (l.unit === 'uc4'
-    ? (await import('./content-uc4-reading.js')).accountingReadings[l.id]
-    : (await import('./content-uc3-reading.js')).agronomyReadings[l.id]);
-  if (!reading) throw new Error('Leçon indisponible');
+  const material = l.reading ? await l.reading() : {
+    essentials: l.essentials,
+    body: l.body ?? (l.unit === 'uc4'
+      ? (await import('./content-uc4-reading.js')).accountingReadings[l.id]
+      : (await import('./content-uc3-reading.js')).agronomyReadings[l.id]),
+  };
+  if (!material.body) throw new Error('Leçon indisponible');
   const agronomyCatalog = l.unit === 'uc3' ? (await import('./agronomy/catalog.js')).AGRONOMY_FAMILIES : undefined;
-  $('#app-main').innerHTML = renderCourse(l, u, lessons, icon, reading, agronomyCatalog);
+  $('#app-main').innerHTML = renderCourse({ ...l, essentials: material.essentials }, u, lessons, icon, material.body, agronomyCatalog);
   initCourseReading($('#app-main'));
   const resources = $('#course-resources');
   import('./resource-library.js').then(({ initCourseResources }) => initCourseResources(resources, l))

@@ -1,3 +1,10 @@
+export const essentials = [
+  'Produit d’activité − charges opérationnelles = marge brute. Rapproche le tableau de la balance et indique les lignes communes.',
+  'Le seuil dépend de la contribution sur coûts variables et des frais fixes, avec des hypothèses explicites de prix et de capacité.',
+  'FR − BFR = disponibilités − trésorerie passive. Justifie la séparation des cycles et les dates de paiement.',
+  'Annonce les bases de chaque ratio, teste un scénario de tension et précise les conditions d’une décision.',
+];
+
 export const body = `
 <p>Tu accompagnes une ferme qui combine des légumes de plein champ et des cultures sous abri. Les marges par production progressent, un client règle plus tard que prévu et un devis arrive pour compléter la chaîne de conditionnement. La décision engage à la fois le temps de travail, le financement du cycle et la capacité à honorer les échéances. Ce cours part des pièces utilisées dans la comptabilité et déroule les calculs qui permettent de dire quelle décision est soutenable, avec quelles hypothèses et sous quelles conditions.</p>
 <p>À la fin, tu pourras construire un tableau de marges sans perdre la trace des pièces, annoncer la convention de chaque ratio, reclasser le bilan et vérifier la trésorerie par deux chemins. Les montants des cas sont fictifs, avec des règles simplifiées précisées au moment du calcul. Prends des notes en euros et repère les dénominateurs. En pratique les outils effectuent leurs calculs à partir de centimes, puis arrondissent les résultats d’affichage. Les montants arrondis dans une colonne ne doivent pas être reconduits comme données d’entrée sans le signaler.</p>

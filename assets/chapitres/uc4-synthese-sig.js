@@ -1,3 +1,10 @@
+export const essentials = [
+  'Classe les soldes de gestion avec leurs signes et compare le résultat du compte de résultat à celui intégré au bilan.',
+  'Préserve le détail brut et amortissements. Vérifie le total net et la reprise avant et après affectation.',
+  'Calcule dans l’ordre marge commerciale, production, valeur ajoutée, EBE, résultat d’exploitation, courant et net.',
+  'Rapproche la CAF et explique ses ajustements. Contrôle les délais et le financement pour commenter la trésorerie.',
+];
+
 export const body = `
 <p>Les Serres des Roches reçoivent une balance de clôture. Les ventes ont progressé, mais les stocks ont changé, un matériel a été vendu et des travaux ont été financés par une aide. La ferme veut savoir ce que l’activité dégage, ce qu’elle possède à la clôture et pourquoi le résultat n’a pas suivi exactement les encaissements. Ce cours transforme des soldes en compte de résultat et en bilan. Il montre ensuite comment les soldes intermédiaires de gestion et la capacité d’autofinancement éclairent des questions différentes.</p>
 <p>Comme prérequis, il faut savoir lire une balance après inventaire, reconnaître les achats consommés et la production stockée, et distinguer l’amortissement d’un règlement. Tu apprendras à reconstruire les postes avec leurs signes, contrôler le résultat et sa place au bilan, puis expliquer les étapes de la marge commerciale jusqu’à la CAF. La grille du cours réutilise les lettres du CFPPA avec les conventions et comptes qualifiés de l’UC4-C.</p>

@@ -1,3 +1,10 @@
+export const essentials = [
+  'Décris la profondeur et les limites des horizons avant d’interpréter leur origine.',
+  'Les phases liquide et gazeuse se partagent les pores. Les solides comprennent minéraux et matières organiques.',
+  'Le triangle du cours met les limons en abscisse et l’argile en ordonnée. Le sable complète la terre fine à 100 %.',
+  'Le calcaire est une mesure de composition. Les éléments grossiers et le test tactile demandent leurs propres repères.',
+];
+
 export const body = `
 <p>Une maraîchère envisage d’ouvrir deux parcelles au printemps. L’une se trouve sur un replat caillouteux, l’autre dans un bas de versant à terre fine abondante. Au premier coup de bêche, les deux surfaces sont foncées. Les profils peuvent pourtant présenter des matériaux, une profondeur pour les racines et des réponses à la pluie très différents. Connaître l’origine et les constituants du sol aide à décider où observer, comment prélever et quelle information demander au laboratoire.</p>
 <p>Ce cours part de l’observation d’un profil. Il explique les mécanismes de formation, sépare les constituants et phases, puis conduit à un calcul granulométrique et à la lecture du triangle du CFPPA. À la fin, tu pourras expliquer sur quelle base les pourcentages sont calculés, choisir des points de prélèvement comparables et formuler une estimation de terrain avec ses limites. Il suffit de savoir calculer une proportion et convertir des unités de longueur. La structure, les flux d’eau et la battance sont étudiés dans le cours suivant.</p>

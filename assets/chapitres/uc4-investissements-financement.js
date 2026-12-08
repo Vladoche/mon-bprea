@@ -1,3 +1,10 @@
+export const essentials = [
+  'Le coût d’entrée, le TTC à payer et le plan de financement reposent sur des bases différentes.',
+  'Un prêt apporte des disponibilités et crée une dette. Un apport, un prêt et une vente demandent des pièces distinctes.',
+  'Capital restant dû = capital du début de période − principal remboursé. Les intérêts sont une charge.',
+  'La dotation mesure la consommation comptable du bien. Vérifie séparément le calendrier des décaissements.',
+];
+
 export const body = `
 <p>Une responsable d’exploitation hésite à remplacer son matériel de préparation de planches. Elle dispose d’un devis, d’une proposition de financement et d’un budget de campagne. La décision engage trois questions. À quel montant inscrire le bien ? Quand et avec quelles ressources régler la facture ? Quel poids le financement et l’utilisation du bien auront-ils sur les prochains exercices ? Les réponses mobilisent plusieurs documents, depuis la facture jusqu’au contrat et au plan d’amortissement.</p>
 <p>Ce cours suppose que tu sais établir une écriture en partie double, distinguer banque et tiers et lire un bilan. Tu apprendras à restituer le coût d’entrée, suivre les apports et les prêts, séparer capital et intérêts, contrôler un échéancier et comparer les conséquences d’un choix pour une ferme maraîchère. Les exemples utilisent les conventions de comptabilisation du module. Les textes applicables et le détail des droits à déduction doivent être vérifiés pour un dossier réel.</p>

@@ -1,3 +1,10 @@
+export const essentials = [
+  'Identifie le périmètre, la date, les quantités et le coût de valorisation du stock.',
+  'Consommation d’intrants = achats + SI − SF. Production stockée = SF − SI.',
+  'En inventaire intermittent, annule le SI puis constate le SF. Les opérations diverses justifiées complètent le journal.',
+  'Contrôle cumuls et soldes de la balance complète, puis rapproche les pièces, comptes et périodes.',
+];
+
 export const body = `
 <p>Les Jardins de la Fontaine ont vendu moins de légumes qu’ils n’en ont produits. Une partie reste en chambre froide et des sacs d’intrants sont encore en magasin. À la clôture, le journal contient les factures et règlements, mais pas encore la mise à jour des stocks ni toutes les opérations de fin de période. Pour établir une balance de clôture utilisable, la ferme doit contrôler le patrimoine à la date d’inventaire et rattacher les charges et les produits à l’exercice qu’ils concernent.</p>
 <p>Ce cours suppose que tu sais lire les comptes de patrimoine et de gestion, établir une écriture et retrouver un mouvement dans le grand livre. Tu apprendras à relever et valoriser les stocks, calculer les consommations et la production stockée, passer les mouvements d’inventaire intermittent, puis contrôler une balance de clôture. Les coûts unitaires et les conventions des exercices sont fournis. Les comptes choisis illustrent les situations agricoles du module, dont ses approvisionnements et ses produits finis.</p>

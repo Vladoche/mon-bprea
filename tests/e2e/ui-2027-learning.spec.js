@@ -109,6 +109,7 @@ test('UC3 : lecture des cinq cours approfondis, ressources, QCM et ordre pédago
     await scene(page, `${prefix}cours.html?id=${lesson.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title);
     await expect(page.locator('.learning-cover')).toContainText(lesson.summary);
+    const { body, essentials } = await lesson.reading();
     const original = await page.evaluate(body => {
       const template = document.createElement('template'); template.innerHTML = body;
       return {
@@ -116,10 +117,10 @@ test('UC3 : lecture des cinq cours approfondis, ressources, QCM et ordre pédago
         headings: [...template.content.querySelectorAll('h2,h3')].map(h => h.textContent),
         tables: template.content.querySelectorAll('table').length,
       };
-    }, await lesson.reading());
+    }, body);
     expect(await page.locator('.reading-body').textContent()).toBe(original.text);
     await expect(page.locator('.reading-toc a')).toHaveText(original.headings);
-    await expect(page.locator('.essentials li')).toHaveText(lesson.essentials);
+    await expect(page.locator('.essentials li')).toHaveText(essentials);
     await expect(page.getByRole('link', { name: 'Faire le QCM', exact: true })).toHaveAttribute('href', `exercices.html?id=${lesson.id}`);
     await expect(page.locator('.finish-box').first()).toContainText(`${quizQuestionCount(lesson)} questions corrigées`);
     await expect(page.locator('.next-lesson')).toHaveAttribute('href', uc3Lessons[index + 1] ? `cours.html?id=${uc3Lessons[index + 1].id}` : 'uc.html?id=uc3');

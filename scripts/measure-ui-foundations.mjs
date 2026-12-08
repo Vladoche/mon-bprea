@@ -1,5 +1,5 @@
 // Local laboratory comparison only. No field INP, hosted accounts or external traffic.
-import { lessons } from '../assets/content.js';
+import { historicalLessons } from '../assets/content.js';
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:http';
 import { readFile, mkdir, stat, writeFile } from 'node:fs/promises';
@@ -24,6 +24,7 @@ const pageFile = option('--page', 'index.html');
 const allowedPages = ['index.html', 'mes-cours.html', 's-exercer.html', 'outils.html', 'uc.html?id=uc3', 'uc.html?id=uc1', 'cours.html?id=matiere-organique', 'cours.html?id=rapport-cn', 'exercices.html?id=matiere-organique', 'drill.html?unit=uc3&week=2026-W47', 'tableau-de-bord.html?period=all', 'calendrier.html?month=2027-06', 'itk.html', 'ressources.html', 'reconnaissance-plantes.html', 'profil.html'];
 if (!allowedPages.includes(pageFile)) throw new Error('Unsupported UI laboratory page.');
 const quizPage = pageFile.startsWith('exercices.html');
+const historicalQuiz = historicalLessons.find(lesson => lesson.id === 'matiere-organique').quiz;
 const drillPage = pageFile.startsWith('drill.html');
 const dashboardPage = pageFile.startsWith('tableau-de-bord.html');
 const calendarPage = pageFile.startsWith('calendrier.html');
@@ -163,7 +164,7 @@ try {
     if (quizPage) {
       const initialShifts = await page.evaluate(() => window.__uiMetrics.allShifts);
       if (run === 0) await quizShot(page, phase, 'blank', 1440);
-      for (const [i, question] of lessons[0].quiz.entries()) {
+      for (const [i, question] of historicalQuiz.entries()) {
         await page.locator(`input[name="q${i}"][value="${i < 2 ? question.answer : (question.answer + 1) % question.options.length}"]`).check();
         if (run === 0 && i === 0) await quizShot(page, phase, 'selected', 1440);
       }
@@ -212,7 +213,7 @@ try {
       await page.addInitScript(() => localStorage.setItem('bprea-demo-appearance-device-v1', JSON.stringify({ version: 1, season: 'autumn', brightness: 'light' })));
       await page.goto(`${origin}/${phase}/${pageFile}`); await page.locator('#quiz-questions').waitFor(); await page.evaluate(() => document.fonts.ready);
       await quizShot(page, phase, 'blank', 390);
-      for (const [i, question] of lessons[0].quiz.entries()) {
+      for (const [i, question] of historicalQuiz.entries()) {
         await page.locator(`input[name="q${i}"][value="${i < 2 ? question.answer : (question.answer + 1) % question.options.length}"]`).check();
         if (i === 0) await quizShot(page, phase, 'selected', 390);
       }

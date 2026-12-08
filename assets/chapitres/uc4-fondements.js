@@ -1,3 +1,10 @@
+export const essentials = [
+  'L’exercice délimite les flux étudiés. Le bilan décrit la situation à sa clôture.',
+  'Le journal classe par date, le grand livre par compte et la balance récapitule les mouvements et les soldes.',
+  'Une vente à crédit peut créer un produit avant l’encaissement. Un emprunt procure de la trésorerie et crée une dette.',
+  'Pour contrôler un chiffre, remonte jusqu’à la pièce et vérifie aussi le compte, la période et le périmètre.',
+];
+
 export const body = `
 <p>Les Jardins du Saule ont vendu leurs légumes à une cantine, versé un acompte à un fournisseur et commandé une chambre froide. À la fin du mois, la responsable doit décider si elle peut engager une autre dépense. Son relevé bancaire indique les virements reçus et émis. Le bon de livraison justifie les légumes livrés. L’échéancier précise quels règlements restent à venir. Pour décider, il faut faire travailler ensemble ces pièces et savoir à quelle question répond chaque document comptable.</p>
 <p>Ce cours reprend la chaîne enseignée au CFPPA, des justificatifs aux documents de synthèse, et introduit les classes de comptes et la notion d’exercice. Tu apprendras à rattacher une opération à la bonne période, à retrouver l’origine d’un chiffre et à distinguer un changement du patrimoine, une opération qui contribue au résultat et un mouvement de trésorerie. Comme prérequis, il suffit de savoir lire une facture et additionner ou soustraire des montants. La saisie détaillée et la TVA font l’objet de cours dédiés.</p>

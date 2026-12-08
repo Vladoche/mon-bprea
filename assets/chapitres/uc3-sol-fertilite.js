@@ -1,3 +1,10 @@
+export const essentials = [
+  'Compare chaque pH à un repère de la même méthode. Son écart avec le pH KCl ne chiffre pas un pouvoir tampon.',
+  'Saturation = 100 × somme des charges basiques / CEC compatible. cmol(+)/kg et meq/100 g sont numériquement équivalents.',
+  'Une teneur minérale se lit avec sa méthode, son unité et son repère. Vérifie l’accès des racines pour discuter d’une carence.',
+  'Dans le diagnostic, différencie mesures, calculs, observations, hypothèses, vérifications et décisions conditionnelles.',
+];
+
 export const body = `
 <p>Une parcelle de haricots présente une levée correcte et un enracinement faible. Deux analyses affichent un pH voisin, mais les méthodes et les teneurs ne sont pas toutes comparables. Sur une deuxième planche, des feuilles âgées jaunissent entre les nervures alors qu’une ligne du bulletin donne un résultat dans la plage souhaitable. Le rôle du diagnostic est de déterminer ce qui est connu, les calculs compatibles et ce qu’il faut vérifier au profil avant de retenir une cause.</p>
 <p>Ce cours suppose que tu sais lire les fractions de terre fine, décrire la structure et interpréter un bilan de matière organique. Tu apprendras à différencier pH eau et pH KCl, à lire la capacité d’échange et les cations sur une base de charge, à calculer la saturation et à interpréter une teneur selon sa méthode d’analyse. Dans le diagnostic final, tu mobiliseras les observations physiques, biologiques et chimiques. Le programme des apports, du chaulage, de la fertilisation et de l’irrigation relève des parties suivantes de l’UC3.</p>

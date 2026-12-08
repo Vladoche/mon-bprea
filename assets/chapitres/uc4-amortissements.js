@@ -1,3 +1,10 @@
+export const essentials = [
+  'Base comptable = coût d’entrée − valeur résiduelle retenue. La VNC part du brut et retranche le cumul.',
+  'Le prorata linéaire du module compte les jours 30/360 depuis la mise en service. Le cas fiscal démarre au mois de l’achat inclus.',
+  'Compare le dégressif sur le reliquat au quotient du même reliquat par les exercices restants. À égalité, le module garde le dégressif.',
+  'Minimum du cas = max(0, cumul linéaire − amortissements déjà pratiqués). Vérifie aussi le plafond et le traitement applicable.',
+];
+
 export const body = `
 <p>Les Jardins de la Fontaine achètent une bineuse et réparent une pompe. Le relevé bancaire montre deux paiements, mais la réparation et l’achat ne se lisent pas de la même façon dans les comptes. La bineuse doit aussi être comparée à deux plans, l’un qui suit l’usage comptable, l’autre qui examine un régime fiscal dans un scénario d’exploitation au réel. Pour comprendre les résultats de plusieurs années, la responsable doit distinguer le coût d’entrée, le financement, la consommation du bien et le traitement fiscal.</p>
 <p>Ce cours suppose que tu sais lire un bilan, reconnaître une classe de comptes et affecter un mouvement au débit ou au crédit. Tu apprendras à qualifier une immobilisation, construire ses plans linéaire et dégressif, contrôler le prorata, la bascule et la valeur nette, puis examiner le minimum de cumul lors d’une modulation. Les exercices annoncent leurs hypothèses. Les situations d’éligibilité ou de fiscalité d’un dossier réel nécessitent de vérifier les textes, les pièces et l’exercice concerné.</p>

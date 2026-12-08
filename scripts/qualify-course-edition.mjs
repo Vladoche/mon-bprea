@@ -38,7 +38,8 @@ for (const planned of chapterPlan) {
     continue;
   }
 
-  const [html, quiz] = await Promise.all([chapter.reading(), chapter.questions()]);
+  const [{ body: html, essentials }, quiz] = await Promise.all([chapter.reading(), chapter.questions()]);
+  assert(essentials.length >= 3 && essentials.every(point => point.trim()), chapter.id + ' — fiche de révision incomplète.');
   const headings = [...html.matchAll(/<h[23]\b([^>]*)>/gi)];
   const anchors = headings.map(([, attributes]) => /\bid="([a-z0-9-]+)"/.exec(attributes)?.[1]);
   const after = countCourseWords(html);

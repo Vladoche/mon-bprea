@@ -1,3 +1,10 @@
+export const essentials = [
+  'Fixe la date, le périmètre et les pièces de l’inventaire avant d’arrêter les montants.',
+  'Valeur nette = valeur brute − amortissements cumulés, en l’absence d’autres corrections de valeur.',
+  'Dans le cas simple, capital individuel = actif net total − dettes.',
+  'Vérifie le classement, le rapprochement des pièces et l’égalité des totaux. Un mauvais classement peut laisser le bilan équilibré.',
+];
+
 export const body = `
 <p>Une maraîchère reprend une exploitation. Certaines serres sont achetées, une parcelle est louée, un outil appartient en partie à la ferme et des factures restent à régler. Le cédant et la repreneuse doivent pouvoir relier les chiffres d’ouverture à une même date et à des pièces vérifiables. Au terme du cours, tu sauras dresser un inventaire argumenté, classer les postes de patrimoine, établir un bilan d’ouverture et reconnaître les situations où un chiffre reste à confirmer. Le cours suppose que tu distingues les comptes de patrimoine des charges et produits de l’exercice.</p>
 

@@ -1,3 +1,10 @@
+export const essentials = [
+  'Les animaux fragmentent et déplacent des matières. Bactéries et champignons participent aux transformations et aux réseaux du sol.',
+  'Épigés, endogés et anéciques occupent des zones et utilisent des ressources différentes.',
+  'Biomasse, respiration et activités enzymatiques renseignent sur des grandeurs complémentaires. Compare les contextes et les protocoles.',
+  'Les formes d’humus décrivent la surface. Les associations organo-minérales contribuent à la stabilité et aux échanges.',
+];
+
 export const body = `
 <p>Au bord d’une planche, des résidus se fragmentent rapidement et des turricules couvrent la surface. Sous un tunnel voisin, les restes de culture restent visibles mais les racines occupent bien la terre. La responsable veut comprendre comment ces sols fonctionnent et si les différences viennent des pratiques, de la saison ou de la manière dont elle les observe. Ce cours relie les organismes aux transformations des résidus, aux formes d’humus et aux associations entre matières organiques et minéraux. Il mène à un diagnostic argumenté avec plusieurs preuves, sans résumer la biologie du sol à un chiffre.</p>
 <p>Tu as besoin des notions de profil, d’horizon et de porosité. À la fin du cours, tu pourras reconnaître les grands groupes écologiques du sol, expliquer leurs fonctions et choisir des observations adaptées à une question. Tu apprendras à différencier une mesure d’abondance ou de biomasse d’une mesure d’activité, et à identifier ce que le complexe argilo-humique explique dans le cadre du cours. Le rapport C/N et le bilan de stock font l’objet d’un autre chapitre.</p>

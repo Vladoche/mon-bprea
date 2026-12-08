@@ -1,3 +1,10 @@
+export const essentials = [
+  'La texture décrit les fractions de terre fine. La structure décrit leur organisation et la porosité qui en résulte.',
+  'Le drainage, l’air et l’enracinement dépendent de la continuité des pores et de la profondeur explorée.',
+  'IB = (1,5 × LF + 0,75 × LG) ÷ (A + 10 × MO). Au-delà de pH eau 7, soustrais 0,2 × (pH − 7).',
+  'Vérifie les croûtes près de la surface et les couches tassées en profondeur, à humidités comparables.',
+];
+
 export const body = `
 <p>Après un orage, une planche de carottes reste luisante et les plantules percent mal. Dans l’allée voisine, les traces de roues conservent de l’eau deux jours plus tard. Une seule parcelle peut présenter à la fois une croûte superficielle, une couche tassée et des zones qui évacuent bien l’eau. La décision sur le passage d’un outil et l’interprétation du bulletin dépendent de la profondeur et du mécanisme en cause.</p>
 <p>Ce cours suppose que tu sais ce que représentent les fractions d’argile, de limon et de sable. Tu vas décrire l’organisation des agrégats, relier les pores à la circulation de l’eau et de l’air, calculer l’indice de battance du CFPPA, puis vérifier sa portée sur le terrain. L’objectif professionnel est de comparer des zones et de proposer une décision conditionnelle, à partir de faits que tu peux vérifier avec une bêche, un relevé de pluie et une analyse.</p>

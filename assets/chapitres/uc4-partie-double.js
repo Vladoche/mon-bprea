@@ -1,3 +1,10 @@
+export const essentials = [
+  'Débit et crédit désignent les colonnes du compte. Identifie sa nature et le sens du mouvement.',
+  'La somme des débits égale celle des crédits pour chaque écriture. Rapproche aussi les références et les tiers.',
+  'Le journal classe par date, le grand livre par compte. Le solde retranche le plus faible des deux cumuls du plus élevé.',
+  'Une facture à crédit et son règlement affectent le tiers à deux dates. Le règlement ne crée pas une deuxième charge ou vente.',
+];
+
 export const body = `
 <p>Une maraîchère reçoit une facture d’emballages, en règle une partie et encaisse la vente d’un lot de tomates. En suivant le seul relevé bancaire, elle voit deux règlements. Pour connaître ce qu’elle doit encore, expliquer sa marge et réparer une erreur de saisie, elle doit reconstituer trois opérations. Ce cours suppose que tu connais le rôle du bilan, du compte de résultat et des pièces. Tu vas déterminer les comptes touchés, établir des écritures équilibrées, puis vérifier les mouvements dans le grand livre et la balance.</p>
 <p>Les numéros de comptes et les pièces reprennent les conventions des exercices du CFPPA. Les situations sont fictives. Les exercices annoncent le taux de TVA et l’hypothèse de déduction lorsqu’ils font intervenir une taxe. Le cours de comptabilité courante revient sur l’exigibilité et la liquidation.</p>

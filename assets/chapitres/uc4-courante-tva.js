@@ -1,3 +1,10 @@
+export const essentials = [
+  'TVA = HT × taux et TTC = HT + TVA. Pour une facture à taux unique, retrouve le HT en divisant le TTC par 1 + taux.',
+  'La facture à crédit ouvre un tiers pour le TTC. Le paiement solde le tiers sans dupliquer l’achat ou la vente.',
+  'Date d’exigibilité, date de facture et date de règlement se vérifient selon l’opération et le régime applicable.',
+  'La liquidation solde les comptes courants de TVA et constate une dette ou un crédit. La banque intervient au règlement.',
+];
+
 export const body = `
 <p>Les Jardins du Chemin Clair livrent les légumes d’une cantine le 20 mars et seront payés en avril. Dans la même semaine la ferme reçoit une facture de semences, paie une ancienne livraison et signe un devis pour une balance. Le compte bancaire ne raconte qu’une partie de cette activité. Il faut relier les opérations aux pièces, distinguer la somme à payer du coût ou du produit et rapprocher les montants de taxe avec la période où ils doivent être déclarés.</p>
 <p>Ce cours suppose que tu sais lire un journal, identifier un compte de tiers et contrôler l’égalité entre débits et crédits. Tu apprendras à traiter les achats et ventes, leurs règlements et échéances, puis à suivre la TVA de la facture au solde. Les cas du générateur portent principalement sur des biens livrés et facturés le même jour, sans acompte et avec déduction intégrale sur facture détenue. Ils appliquent l’exigibilité à la livraison selon leur hypothèse. Les situations fiscales réelles demandent de vérifier le régime, l’opération et la date. Les taux des exercices sont fournis, y compris dans les exemples du cours.</p>
