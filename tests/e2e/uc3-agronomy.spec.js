@@ -23,7 +23,7 @@ test('accès depuis les cours et les exercices, correction ciblée et lecture du
   await expect(page.locator('main a[href="agronomie.html"]')).toBeVisible();
   expect(requests.some(item => item.includes('/assets/agronomy/'))).toBe(false);
   await page.locator('a[href="cours.html?id=uc3-cours-sol-formation-texture"]').click();
-  await page.locator('a[href="agronomie.html?famille=PHY03&cours=uc3-granulometrie-texture"]').click();
+  await page.locator('.course-finish a[href="agronomie.html?famille=PHY03&cours=uc3-granulometrie-texture"]').click();
   await expect(page.getByRole('link', { name: /Revenir au cours/ })).toHaveAttribute('href', 'cours.html?id=uc3-cours-sol-formation-texture#uc3-granulometrie-texture');
   await page.goto(prefix + 's-exercer.html');
   await page.locator('main a[href="agronomie.html"]').click();

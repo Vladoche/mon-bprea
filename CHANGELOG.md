@@ -12,7 +12,8 @@ La version de l’application Windows reste propre à cet outil.
 - **Cours UC3 et UC4 approfondis**. Les 78 leçons donnent cinq cours
   d’agronomie et neuf de comptabilité, avec sommaires, cas résolus et QCM
   associés. Les archives conservent les URL, la progression et les QCM
-  d’origine. [Relevé et qualification](docs/developpement/REFONTE-COURS-UC3-UC4.md).
+  d’origine. [PR #108](https://github.com/Vladoche/mon-bprea/pull/108) ·
+  [Relevé et qualification](docs/developpement/REFONTE-COURS-UC3-UC4.md).
 
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes

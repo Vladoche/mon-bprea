@@ -66,6 +66,12 @@ Chaque ancien identifiant est à la fois la clé de sa tentative historique et l
 
 Pour retrouver les questions et corrections d’une compétence précise, ouvre le module QCM associé dans le [dossier des chapitres](../../assets/chapitres/) et cherche la valeur de `section` indiquée dans la matrice. L’ordre dans le module correspond à celui du questionnaire. Les exercices reprennent ces mêmes ancres depuis leurs pages de résultat.
 
+## Relecture des mécanismes
+
+- En agronomie, le diagnostic relie les mesures physiques et biologiques à la lecture des résultats de laboratoire. Les contrôles refont notamment la normalisation granulométrique, la classification sur une frontière de texture, des indices de battance et le bilan de matière organique du cas de carottes. Les repères du CFPPA sont distingués des interprétations de laboratoire. Le document original « Introduction à l’agronomie » fournit les mécanismes de base, complétés par la méthode de bilan, les bulletins et les ressources indiquées dans le tableau.
+- En comptabilité, les cas écrivent les mouvements avant de commenter leur effet sur le résultat et la banque. Les contrôles refont les proratas, les annuités et la bascule au linéaire, la liquidation de TVA, les cumuls et soldes de clôture, le pont SIG–CAF et la double trésorerie. La lecture de U4-32 à U4-34 a permis de séparer la règle du dégressif des écarts arithmétiques repérés dans les supports.
+- En diagnostic, les cas distinguent activité, cycle et disponibilités. Le simulateur fiscal vérifie les bornes, tandis que les indicateurs propres au centre indiqués dans la matrice demandent encore une convention. Les corrections renvoient à la partie utile du cours et les compétences de production d’un document ou d’un diagnostic se travaillent dans les exercices associés.
+
 ## Historiques et recette
 
 Le catalogue de progression bascule avec l’édition complète. La route de chaque ancien cours et de son QCM continue à utiliser son identifiant. L’archive l’associe à son nouveau cours. Aucun score n’est transposé entre les éditions. Les références du Drill changent à l’affichage seulement, sans modification de la banque ni des instantanés. Les services existants conservent le catalogue historique pour l’import volontaire, et leurs écritures inchangées. Les calculs de progression utilisent uniquement le catalogue actif. Les QCM continuent d’afficher les totaux de leurs tentatives.

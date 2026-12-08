@@ -49,7 +49,7 @@ test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et cinq états vid
         await expect(link).toContainText(lesson.summary);
         await expect(link).toContainText(`${lesson.minutes} min de lecture`);
       }
-      await expect(page.locator('[data-course-card-state]')).toHaveText(list.map(() => 'À découvrir'));
+      await expect(page.locator('.unit-syllabus [data-course-card-state]')).toHaveText(list.map(() => 'À découvrir'));
       await page.getByRole('navigation', { name: 'Sommaire des chapitres' }).getByRole('link').first().press('Enter');
       await expect(page.locator('.course-chapter').first()).toBeInViewport();
       await expect(page.locator('.course-chapter').first()).toBeFocused();
