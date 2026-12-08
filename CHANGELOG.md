@@ -43,6 +43,14 @@ La version de l’application Windows reste propre à cet outil.
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
 
+## Publication Pages du 8 décembre 2026 — #74
+
+- **Examen UC4 les 28 et 29 janvier 2027**. Deux journées complètes dans
+  le calendrier commun de la promotion 2026–2027. Une date indicative
+  du Parcours sur ces jours reste enregistrée et la période officielle
+  s’affiche une seule fois dans l’agenda.
+  [PR #106](https://github.com/Vladoche/mon-bprea/pull/106) · [Publication Pages](https://github.com/Vladoche/mon-bprea/actions/runs/48012254574).
+
 ## Publication Pages du 7 décembre 2026 — #73
 
 - **UC3-A — Agronomie et diagnostic de fertilité**. Quinze nouvelles leçons,
