@@ -124,7 +124,7 @@ export function attachCalendarEditor(root, signal, getService, currentDay, onFil
   }
 
   function openEvent(event, trigger, force = false) {
-    if (!data?.editable || (!editMode && !force)) return false;
+    if (!data?.editable || event?.cohortWide || (!editMode && !force)) return false;
     if (event?.examId) {
       openExam(event, trigger);
       return true;

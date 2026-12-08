@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { createCourseQuizAPI } from './course-quiz-api.js';
 import { busy, course, empty, exam, example } from '../fixtures/calendar-2027.js';
 
 const source = '**/assets/calendar-events.json*';
@@ -11,6 +12,63 @@ const supply = (page, json = busy) => page.route(source, route => route.fulfill(
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-06-14T09:00:00+02:00'));
+});
+
+test('examen commun UC4 dans la grille et l’agenda sur ordinateur', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-20T09:00:00+01:00'));
+  await createCourseQuizAPI().install(page.context(), 'A', null, '/mon-bprea/');
+  await page.goto('/mon-bprea/calendrier.html?month=2027-01');
+  await expect(page.getByRole('status').filter({ hasText: 'Calendrier synchronisé.' })).toBeVisible();
+
+  const event = page.locator('[data-calendar-event="bprea-2027-examen-uc4"]');
+  await expect(agenda(page).locator('li').filter({ has: event })).toHaveCount(1);
+  const week = days(page).getByRole('row').filter({ has: page.locator('time[datetime="2027-01-25"]') });
+  await expect(week.locator('.calendar-type-examen')).toHaveCount(2);
+  for (const date of ['2027-01-28', '2027-01-29']) {
+    await expect(day(page, date).locator('.calendar-type-examen').and(event)).toBeVisible();
+  }
+  await expect(day(page, '2027-01-27').locator(event)).toHaveCount(0);
+  await expect(day(page, '2027-01-30').locator(event)).toHaveCount(0);
+  await expect(agenda(page).getByRole('button', { name: /C22/ })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Modifier mon calendrier' }).click();
+  await day(page, '2027-01-28').getByRole('button', { name: /Examen UC4.*Consulter le détail/ }).press('Enter');
+  const detail = page.getByRole('dialog', { name: 'Examen UC4' });
+  await expect(detail).toBeVisible();
+  await expect(detail.locator('.calendar-detail-date')).toHaveText('Du 28 janvier 2027 au 29 janvier 2027');
+  await expect(detail.getByText('Deux journées complètes pour la promotion 2026–2027.')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(detail).toBeHidden();
+
+  await page.getByText('Préparer mes examens', { exact: true }).click();
+  const preparation = page.locator('.exam-preparation');
+  await expect(preparation.getByRole('heading', { name: 'Examen UC4' })).toBeVisible();
+  await expect(preparation.getByText(/Du 28 janvier 2027 au 29 janvier 2027/)).toBeVisible();
+  await expect(preparation.getByRole('link', { name: 'Voir le calendrier' })).toHaveAttribute('href', 'calendrier.html?month=2027-01');
+});
+
+test('examen commun UC4 dans l’agenda de chaque jour sur mobile en mode sombre', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    timezoneId: 'Europe/Paris',
+  });
+  try {
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date('2027-01-20T09:00:00+01:00'));
+    await page.goto('http://127.0.0.1:4173/calendrier.html?month=2027-01');
+    await page.evaluate(() => window.BpreaAppearance.updatePreferences({ brightness: 'dark' }));
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    for (const date of ['2027-01-28', '2027-01-29']) {
+      await day(page, date).getByRole('button', { name: /Voir .* événements.*Examen/ }).tap();
+      const entry = agenda(page).locator('.calendar-agenda-item.calendar-type-examen');
+      await expect(entry).toHaveCount(1);
+      await expect(entry.getByRole('button', { name: /Examen UC4/ })).toBeVisible();
+      await expect(entry.locator('time')).toHaveText(['28 janvier 2027', '29 janvier 2027']);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  } finally {
+    await context.close();
+  }
 });
 
 test('accès depuis S’exercer et le footer, y compris dans l’artefact Pages', async ({ page }) => {

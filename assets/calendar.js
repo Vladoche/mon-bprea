@@ -94,7 +94,7 @@ function pageMarkup() {
 
 function eventButton(event, editing) {
   const unit = unitFor(event);
-  const label = `${categoryLabel(event)} : ${event.title}${unit ? `, ${unit.code}` : ''}. ${editing ? 'Modifier' : 'Consulter le détail'}.`;
+  const label = `${categoryLabel(event)} : ${event.title}${unit ? `, ${unit.code}` : ''}. ${editing && !event.cohortWide ? 'Modifier' : 'Consulter le détail'}.`;
   return `<button type="button" class="calendar-event calendar-type-${event.type}" data-calendar-event="${clean(event.id)}" aria-label="${clean(label)}" title="${clean(event.title)}">
     <span class="calendar-event-type">${categoryLabel(event)}${unit ? ` · ${clean(unit.code)}` : ''}</span>
     <span class="calendar-event-title">${clean(event.title)}</span>
@@ -107,7 +107,8 @@ function dayMarkup(day, month, offset, today, inMonth, editing) {
   const current = key === today;
   const dayLabel = fullDayFormat.format(day);
   const classes = [outside && 'calendar-outside', current && 'calendar-today', offset % 7 > 4 && 'calendar-weekend'].filter(Boolean);
-  const dayEvents = outside ? [] : inMonth.filter(event => coversDay(event, key));
+  const dayEvents = outside ? [] : inMonth.filter(event => coversDay(event, key))
+    .sort((a, b) => Number(Boolean(b.cohortWide)) - Number(Boolean(a.cohortWide)));
   const examples = dayEvents.filter(event => event.example).length;
   const hiddenExample = dayEvents.slice(2).some(event => event.example);
   const types = [...new Set(dayEvents.map(event => event.type))];
@@ -138,7 +139,7 @@ function agendaItem(event, first, last, editing) {
     <div class="calendar-agenda-body">
       ${category(event)}
       <h3><button class="calendar-agenda-event" type="button" data-calendar-event="${clean(event.id)}">
-        ${clean(event.title)}<span class="calendar-detail-invitation">${editing ? 'Modifier' : 'Consulter le détail'} <span aria-hidden="true">→</span></span>
+        ${clean(event.title)}<span class="calendar-detail-invitation">${editing && !event.cohortWide ? 'Modifier' : 'Consulter le détail'} <span aria-hidden="true">→</span></span>
       </button></h3>
       ${provenance(event) ? `<p class="calendar-provenance">${provenance(event)}</p>` : ''}
       ${unit ? unitLink(unit) : event.type === 'examen' ? '<p>UC non renseignée</p>' : ''}

@@ -159,14 +159,25 @@ test('Calendrier personnel, deux comptes, opérations, import et échéances Par
     await sync(mobile);
     await mobile.getByText('Épreuves sans date confirmée').click();
     await mobile.getByRole('button', { name: 'Renseigner une date' }).click();
-    const next = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+    const [today, next] = await mobile.evaluate(() => {
+      const now = new Date();
+      const iso = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' });
+      const current = iso.format(now);
+      now.setDate(now.getDate() + 3);
+      return [current, iso.format(now)];
+    });
     await dialog(mobile).getByLabel('Date personnelle indicative').fill(next);
     await dialog(mobile).getByRole('button', { name: 'Enregistrer la date' }).click();
     await sync(mobile);
     await month(mobile).fill(next.slice(0, 7));
     await expect(agenda(mobile).getByText('Parcours BPREA · Date personnelle indicative')).toBeVisible();
     await mobile.getByText('Préparer mes examens', { exact: true }).click();
-    await expect(mobile.locator('.exam-preparation').getByText(/Date personnelle indicative/)).toBeVisible();
+    const nextExam = mobile.locator('.exam-preparation');
+    if (today <= '2027-01-29' && next >= '2027-01-28') {
+      await expect(nextExam.getByRole('heading', { name: 'Examen UC4' })).toBeVisible();
+    } else {
+      await expect(nextExam.getByText(/Date personnelle indicative/)).toBeVisible();
+    }
 
     await mobile.goto(LOCAL_SITE + 'profil.html');
     await mobile.getByRole('button', { name: 'Se déconnecter', exact: true }).click();
