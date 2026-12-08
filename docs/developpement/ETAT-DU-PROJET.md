@@ -7,7 +7,7 @@ Il associe un frontend statique sans Node.js à l’exécution, Supabase Auth et
 PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/WinForms.
 
 - [Dépôt GitHub](https://github.com/Vladoche/mon-bprea) et [site Pages](https://vladoche.github.io/mon-bprea/).
-- Git, Supabase PROD en lecture seule et recette Pages vérifiés le **7 décembre 2026**. Admin Windows requalifié le **30 novembre 2026**.
+- Git et recette publique Pages vérifiés le **8 décembre 2026**. Dernier relevé du schéma Supabase PROD en lecture seule le **7 décembre 2026**. Admin Windows requalifié le **30 novembre 2026**.
 - Le [changelog](../../CHANGELOG.md) conserve les changements et le
   [registre Pages](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages)
   les déploiements. Les validations conservent leurs dates, périmètres et limites.
@@ -16,6 +16,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 | Repère | État vérifié |
 | --- | --- |
+| Référence de la publication Pages #74 | `a50e5f9a718bd5efdf9f2c1ffba05a16285061e1`, fusion de la [PR #106](https://github.com/Vladoche/mon-bprea/pull/106) sur main le 8 décembre 2026. |
 | Référence du déploiement UC3-A | `e55b44f327d8dfd1a5924818fe814ab5584b5138`, fusion de la [PR #104](https://github.com/Vladoche/mon-bprea/pull/104) sur main le 7 décembre à 06:59:29 UTC. |
 | Référence du déploiement UC4-C | `a52ecb729f78ea3bb19f180160efc2d3d3c19903`, fusion de la [PR #100](https://github.com/Vladoche/mon-bprea/pull/100) sur `main` le 3 décembre à 10:23:39 UTC. |
 | Fusion du correctif Admin | [#89, requalification des sauvegardes](https://github.com/Vladoche/mon-bprea/pull/89), 22/11/2026 à 16:36:31 UTC |
@@ -23,12 +24,13 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 ## C — Fusion, validation et publication
 
-| État | Périmètre vérifié au 7 décembre 2026 |
+| État | Périmètre vérifié au 8 décembre 2026 |
 | --- | --- |
 | **Publication du 3 décembre** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
-| **Déployé** | [Pages #73](https://github.com/Vladoche/mon-bprea/actions/runs/47768900180), le 7 décembre. Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
+| **Déployé** | [Pages #74](https://github.com/Vladoche/mon-bprea/actions/runs/48012254574), le 8 décembre. Examen UC4 les 28 et 29 janvier 2027 pour toute la promotion. Recette publique sur ordinateur et à 390 px. |
+| **Publication du 7 décembre** | [Pages #73](https://github.com/Vladoche/mon-bprea/actions/runs/47768900180), le 7 décembre. Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
 | **Distribution séparée** | Admin Windows 2.3.0 au contrat calendrier, point de reprise à douze tables reconnu sur le poste opérateur. [Requalification](../deploiement/EXPLOITATION-PRIVEE.md#qualification-prod-du-30-novembre-2026). |
-| **Planifié** | Validation des disponibilités UCARE et des sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
+| **Planifié** | Validation des disponibilités UCARE et des autres sessions officielles. La consolidation des tests du lot C est reportée. [Matrice de couverture](../validations/VALIDATION-AUDIT-TECHNIQUE-LOT-B.md#couverture-existante-et-préparation-du-lot-c). |
 
 La recette du 3 décembre retrouve le SHA de #72 dans un navigateur neuf
 et après rechargement d’un onglet UC4-B. Sur le SHA de fusion, 927 tests
@@ -76,7 +78,7 @@ fixe les vérifications avant lancement et la recette hébergée.
 
 ## D — Modules
 
-Pages #73 sert les rubriques pédagogiques, le calendrier de formation et le Parcours.
+Pages #74 sert les rubriques pédagogiques, le calendrier de formation et le Parcours.
 
 | Module | État / dernier jalon majeur | Limites importantes | Référence |
 | --- | --- | --- | --- |
@@ -89,7 +91,7 @@ Pages #73 sert les rubriques pédagogiques, le calendrier de formation et le Par
 | Entraînement agronomique | 19 familles et diagnostic de sol complet | Huit brouillons locaux par espace, sur le navigateur utilisé | [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3) |
 | Entraînement comptable | 53 familles ciblées et cas annuel v2 sur Pages | Brouillons dans le navigateur. Le cas v1 reste lisible et peut être prolongé sur une copie. | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | Tableau de bord | Présentation 2027 fusionnée en PR3 lot 4 (#69), statistiques Drill et synthèse partagée | Les indicateurs portent sur les premières réponses validées. [Validation du lot 4](../validations/VALIDATION-UI-2027-PR3-LOT4.md) | [Dashboard](../architecture/DASHBOARD.md) |
-| Calendrier | Quarante semaines publiées et personnalisation synchronisée depuis #69 | Les disponibilités UCARE et les sessions officielles restent à confirmer. Les écritures calendaires et les conflits sont qualifiés sur comptes fictifs. | [Architecture du calendrier](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel) |
+| Calendrier | Quarante semaines, personnalisation synchronisée depuis #69, examen UC4 commun depuis #74 | Les disponibilités UCARE et les autres sessions officielles restent à confirmer. Les écritures calendaires et les conflits sont qualifiés sur comptes fictifs. | [Architecture du calendrier](../architecture/ARCHITECTURE.md#calendrier-de-formation-personnel) |
 | Générateur ITK | Interface 2027 fusionnée dans #72, génération, CSV, impression et réglages personnels | Repère pédagogique sans prescription | [Validation du générateur](../validations/VALIDATION-UI-2027-PR4-LOT2.md) |
 | Ressources | Bibliothèque, filtres et aperçus (#73). Focus et recherche au tri corrigés sur main (#85) | Références éditoriales à entretenir | [Validation de la bibliothèque](../validations/VALIDATION-UI-2027-PR4-LOT3.md) |
 | Reconnaissance botanique | Refonte 2027 fusionnée dans #74. Photothèque enrichie intégrée dans #76 | 24 plantes et série Légumineuses | [Botanique](../architecture/RECONNAISSANCE-PLANTES.md) |
