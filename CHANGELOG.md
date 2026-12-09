@@ -43,6 +43,16 @@ La version de l’application Windows reste propre à cet outil.
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
 
+## Publication Pages du 9 décembre 2026 — #77
+
+- **UC3-B · Amendements, fertilisation et pilotage de l’irrigation**. Six cours
+  approfondis et 160 questions de QCM portent l’UC3 à onze cours et 267 questions.
+  Le Drill UC3 passe à 132 questions. Le diagnostic suit la parcelle sur
+  quatorze étapes et reprend les brouillons historiques à sept étapes.
+  [PR #110](https://github.com/Vladoche/mon-bprea/pull/110) · [Sources](docs/developpement/SOURCES-AGRONOMIE-UC3.md#uc3-b--amendements-fertilisation-et-eau).
+
+[Publication Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069). Notice V1.7.
+
 ## Publication Pages du 8 décembre 2026 — #76
 
 - **Cours UC3 et UC4 approfondis**. Les 78 leçons donnent cinq cours
