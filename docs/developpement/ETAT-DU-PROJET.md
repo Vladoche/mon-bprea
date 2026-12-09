@@ -17,7 +17,7 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 La [refonte des cours UC3 et UC4](REFONTE-COURS-UC3-UC4.md) a été publiée avec
 [Pages #76](https://github.com/Vladoche/mon-bprea/actions/runs/48127120670).
 Elle réunit cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
-Le lot UC3-B prépare six cours supplémentaires et un diagnostic d’intervention
+Le [lot UC3-B, PR #110](https://github.com/Vladoche/mon-bprea/pull/110) prépare six cours supplémentaires et un diagnostic d’intervention
 en quatorze étapes. [Sources et couverture](SOURCES-AGRONOMIE-UC3.md#uc3-b--amendements-fertilisation-et-eau).
 
 | Repère | État vérifié |
