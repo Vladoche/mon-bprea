@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { AGRONOMY_FAMILIES } from '../../assets/agronomy/catalog.js';
-import { historicalLessons, quizQuestionCount } from '../../assets/content.js';
+import { findCourse, historicalLessons, quizQuestionCount } from '../../assets/content.js';
 import { agronomyQuizzes } from '../../assets/content-uc3-quiz.js';
 import { agronomyReadings } from '../../assets/content-uc3-reading.js';
 import { validateDrillQuestion } from '../../assets/drill-bank.js';
@@ -12,7 +12,7 @@ import { unitLessons } from '../../assets/learning-pages.js';
 const bank = JSON.parse(readFileSync(new URL('../../assets/drill-bank.json', import.meta.url), 'utf8'));
 const courses = unitLessons(historicalLessons, 'uc3');
 const historicalCourses = courses.filter(lesson => lesson.quiz);
-const originalBank = bank.questions.filter(question => question.unit === 'uc3' && !question.id.startsWith('uc3a-drill-'));
+const originalBank = bank.questions.filter(question => question.unit === 'uc3' && !/^uc3[ab]-drill-/.test(question.id));
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 
 it('conserve les identifiants, indices et réponses historiques de l’UC3', () => {
@@ -50,22 +50,30 @@ it('relie les 19 leçons, 57 QCM et 20 activités aux trois chapitres', () => {
     }
   }
   expect(prompts.size).toBe(57);
-  expect([...exerciseIds].sort()).toEqual(AGRONOMY_FAMILIES.map(family => family.id).sort());
+  expect([...exerciseIds].sort()).toEqual(AGRONOMY_FAMILIES.filter(family => /^(PHY|BIO|CHI|DIA)/.test(family.id)).map(family => family.id).sort());
 });
 
-it('sélectionne des séries de dix questions distinctes et couvre les 72 Drill UC3', () => {
+it('sélectionne dix questions distinctes par semaine et dessert les cours UC3', async () => {
   const questions = bank.questions.filter(question => question.unit === 'uc3');
-  expect(questions).toHaveLength(72);
-  expect(new Set(questions.map(question => question.id)).size).toBe(72);
-  expect(new Set(questions.map(question => question.prompt)).size).toBe(72);
+  expect(questions).toHaveLength(132);
+  expect(new Set(questions.map(question => question.id)).size).toBe(132);
+  expect(new Set(questions.map(question => question.prompt)).size).toBe(132);
   for (const question of questions) {
     expect(validateDrillQuestion(question)).toBeTruthy();
+    if (question.id.startsWith('uc3b-drill-')) {
+      const match = /^cours\.html\?id=(uc3-cours-[a-z-]+)#([a-z-]+)$/.exec(question.reference.url);
+      expect(match).toBeTruthy();
+      const course = findCourse(match[1]);
+      const { body } = await course.reading();
+      expect(body).toContain('id="' + match[2] + '"');
+      continue;
+    }
     const course = courses.find(lesson => lesson.id === question.sourceLesson);
     expect(question.reference).toEqual({ title: course.title, url: `cours.html?id=${course.id}` });
     expect(question.chapter).toBe(course.chapter);
   }
-  const weeks = Array.from({ length: 8 }, (_, index) => selectWeeklyQuestions(questions, 'uc3', `2026-W${40 + index}`));
-  expect(weeks.map(week => new Set(week.map(question => question.id)).size)).toEqual(Array(8).fill(10));
-  expect(new Set(weeks.slice(0, 7).flat().map(question => question.id)).size).toBe(70);
-  expect(new Set(weeks.flat().map(question => question.id)).size).toBe(72);
+  const weeks = Array.from({ length: 16 }, (_, index) => selectWeeklyQuestions(questions, 'uc3', `2026-W${String(1 + index).padStart(2, '0')}`));
+  expect(weeks.map(week => new Set(week.map(question => question.id)).size)).toEqual(Array(16).fill(10));
+  expect(new Set(weeks.slice(0, 13).flat().map(question => question.id)).size).toBe(130);
+  expect(new Set(weeks.flat().map(question => question.id)).size).toBe(132);
 });

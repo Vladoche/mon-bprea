@@ -1,0 +1,75 @@
+export const IRRIGATION_REFERENCE = 'ble-civam-2011-v1';
+export const irrigationSource = 'https://www.latelierpaysan.org/IMG/pdf/76819159.pdf';
+
+// P. 7. Identifier la case géométrique : deux cases « argilo-sableuses » ont des valeurs différentes.
+// La case des terres argileuses lourdes ne donne pas de valeur.
+export const reserveByTextureZone = Object.freeze({
+  'zone-1-1': 0.7, 'zone-1-2': 1, 'zone-1-3': 1.55, 'zone-1-4': 1.8,
+  'zone-2-1': 1.4, 'zone-2-2': 1.5, 'zone-2-3': 1.65, 'zone-2-4': 2,
+  'zone-3-1': 1.7, 'zone-3-2': 1.5, 'zone-3-3': 1.8, 'zone-3-4': 2,
+  'zone-4-1': 1.7, 'zone-4-2': 1.8, 'zone-4-3': 1.8, 'zone-4-4': 1.9,
+  'zone-5-1': 1.85,
+});
+
+// Repères historiques, liés au stade et au mode de calcul de l’ETP du support.
+// Un contexte non précisé dans le tableau n’est pas assimilé à un plein champ.
+const unspecified = 'Contexte non précisé dans le tableau';
+export const cropCoefficients = [
+  ['Chou-fleur et brocoli', 'Premier mois', unspecified, [0.3, 0.5], 14],
+  ['Chou-fleur et brocoli', 'Après le premier mois', unspecified, [1, 1], 14],
+  ['Carotte', 'Six premières semaines', 'Plein champ dans les exercices', [0.3, 0.4], 10],
+  ['Carotte', 'Après six semaines jusqu’au repère crayon inclus', 'Plein champ dans les exercices', [0.7, 0.7], 10],
+  ['Carotte', 'Après le stade crayon, jusqu’à récolte', 'Plein champ dans les exercices', [1, 1], 10],
+  ['Laitue', 'Jusqu’au stade 18 feuilles', 'Sous serre', [0.5, 0.6], 11],
+  ['Laitue', 'Au-delà de 18 feuilles', 'Sous serre', [1, 1], 11],
+  ['Poireau', 'Reprise à quatre feuilles', unspecified, [0.4, 0.7], 14],
+  ['Poireau', 'Croissance', unspecified, [0.7, 1], 14],
+  ['Poireau', 'Les dernières semaines avant récolte, à ajuster', unspecified, [0.2, 0.2], 14],
+  ['Petit pois', 'Début de développement', unspecified, [0.5, 0.5], 14],
+  ['Petit pois', 'Six feuilles jusqu’au grossissement du grain', unspecified, [1.2, 1.2], 14],
+  ['Haricot', 'Levée aux premières feuilles', unspecified, [0.3, 0.6], 14],
+  ['Haricot', 'Premières feuilles à début floraison', unspecified, [0.6, 0.7], 14],
+  ['Haricot', 'Floraison aux premières gousses', unspecified, [0.9, 1], 14],
+  ['Haricot', 'Jaunissement des gousses', unspecified, [0.8, 0.8], 14],
+  ['Tomate', 'Reprise', 'Plein champ', [0.5, 0.5], 14],
+  ['Tomate', 'Croissance végétative', 'Plein champ', [0.6, 0.6], 14],
+  ['Tomate', 'Grossissement des fruits', 'Plein champ', [1, 1.2], 14],
+  ['Tomate', 'Récolte', 'Plein champ', [0.9, 0.9], 14],
+  ['Tomate', 'Croissance avant la phase du quatrième bouquet', 'Sous serre', [0.5, 0.9], 12],
+  ['Tomate', 'Quatrième bouquet fleuri à trois quarts de récolte', 'Sous serre', [1, 1], 14],
+  ['Tomate', 'Récolte', 'Sous serre', [0.7, 0.8], 14],
+  ['Tomate', 'Récolte tardive', 'Sous serre', [0.5, 0.6], 14],
+  ['Aubergine', 'Six semaines après plantation', unspecified, [0.5, 0.5], 13],
+  ['Aubergine', 'Après six semaines jusqu’au début du grossissement', unspecified, [0.6, 0.6], 13],
+  ['Aubergine', 'Ensuite jusqu’en fin de culture', unspecified, [1, 1], 13],
+  ['Poivron et piment', 'Début de culture', unspecified, [0.3, 0.3], 14],
+  ['Poivron et piment', 'Formation des fruits', unspecified, [0.6, 0.6], 14],
+  ['Poivron et piment', 'Maturation', unspecified, [0.8, 1], 14],
+  ['Courge et courgette', 'Reprise à début floraison', unspecified, [0.4, 0.6], 14],
+  ['Courge et courgette', 'Floraison à début récolte', unspecified, [0.8, 0.8], 14],
+  ['Courge et courgette', 'Production', unspecified, [0.9, 1.2], 14],
+  ['Concombre', 'Reprise à début fructification', unspecified, [0.5, 1], 14],
+  ['Concombre', 'Production', unspecified, [1.2, 1.2], 14],
+  ["Radis","Cycle court (stade non précisé)","Contexte non précisé dans la fiche",[0.5,0.7],10],
+  ["Oignon","Phase végétative","Contexte non précisé dans la fiche",[0.8,0.8],12],
+  ["Oignon","Grossissement du bulbe","Contexte non précisé dans la fiche",[1,1],12],
+  ["Melon","Croissance à nouaison","Plein champ",[0.55,0.55],13],
+  ["Melon","Grossissement à début maturation","Plein champ",[0.7,0.85],13],
+  ["Melon","Fin de maturation","Plein champ",[0.5,0.55],13],
+  ["Melon","Croissance à nouaison","Chenille",[0.6,0.6],13],
+  ["Melon","Grossissement à début maturation","Chenille",[0.8,0.8],13],
+  ["Melon","Fin de maturation","Chenille",[0.5,0.55],13],
+  ["Melon","Croissance à nouaison","Sous serre",[0.4,0.9],13],
+  ["Melon","Grossissement à début maturation","Sous serre",[0.9,1],13],
+  ["Melon","Fin de maturation","Sous serre",[0.7,0.9],13],
+  ["Fraise","Croissance végétative","Contexte non précisé dans la fiche",[0.4,0.5],13],
+  ["Fraise","Initiation florale","Contexte non précisé dans la fiche",[0.5,0.5],13],
+  ["Fraise","Accumulation de réserves","Contexte non précisé dans la fiche",[0.5,0.5],13],
+  ["Fraise","Débourrement à floraison","Contexte non précisé dans la fiche",[0.4,0.5],13],
+  ["Fraise","Grossissement des fruits","Contexte non précisé dans la fiche",[0.6,0.7],13],
+  ["Fraise","Maturité et récolte","Contexte non précisé dans la fiche",[0.5,0.6],13],
+].map(([crop, stage, context, range, page]) => ({
+  crop, stage, context, range, page, reference: IRRIGATION_REFERENCE,
+  assumptions: 'Repère historique associé à l’ETP du support et au stade indiqué.',
+  limits: 'Vérifier le climat, le couvert et l’enracinement avant réutilisation.',
+}));

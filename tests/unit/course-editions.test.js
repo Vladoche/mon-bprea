@@ -18,7 +18,7 @@ describe('Éditions des cours et des QCM', () => {
     const ids = chapterPlan.flatMap(chapter => chapter.replaces);
     expect(ids).toHaveLength(78);
     expect(new Set(ids)).toEqual(new Set(historicalLessons.map(lesson => lesson.id)));
-    expect(chapterPlan.filter(chapter => chapter.unit === 'uc3')).toHaveLength(5);
+    expect(chapterPlan.filter(chapter => chapter.unit === 'uc3')).toHaveLength(11);
     expect(chapterPlan.filter(chapter => chapter.unit === 'uc4')).toHaveLength(9);
     for (const chapter of chapterPlan) {
       expect(ids).not.toContain(chapter.id);

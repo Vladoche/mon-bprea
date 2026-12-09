@@ -52,7 +52,7 @@ it('valide les 150 questions UC4, la banque historique et la rotation de séries
   expect(bank.questions.every(validateDrillQuestion)).toBe(true);
   expect(new Set(bank.questions.map(question => question.id)).size).toBe(bank.questions.length);
   const questions = bank.questions.filter(question => question.unit === 'uc4');
-  const historical = bank.questions.filter(question => !/^(?:uc3a|uc4c)-drill-/.test(question.id));
+  const historical = bank.questions.filter(question => !/^(?:uc3a|uc3b|uc4c)-drill-/.test(question.id));
   expect(createHash('sha256').update(JSON.stringify(historical)).digest('hex'))
     .toBe('2d1b3d3ad2e2ec38ccc709c508cc521798485b9d05821f8b90dfc89bd334fe72');
   expect(chapters.map(chapter => questions.filter(question => question.chapter === chapter).length)).toEqual([10, 10, 17, 10, 10, 12, 10, 11, 10, 10, 10, 10, 10, 10]);

@@ -105,3 +105,9 @@
 @media (max-width: 760px) {
   .ag-work, .ag-triangle-layout, .ag-setup-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+.ag-daily { margin-block: 1rem; overflow-x: auto; }
+.ag-daily table { width: 100%; border-collapse: collapse; }
+.ag-daily th, .ag-daily td { padding: .5rem; vertical-align: top; }
+.ag-daily caption { font-weight: 650; text-align: start; }
+.ag-daily .ag-field { min-width: 9rem; }

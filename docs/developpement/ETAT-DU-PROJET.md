@@ -14,12 +14,15 @@ PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/
 
 ## B — État du code
 
-La [refonte des cours UC3 et UC4](REFONTE-COURS-UC3-UC4.md) constitue une
-édition candidate distincte des publications Pages ci-dessous. Elle réunit
-cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
+La [refonte des cours UC3 et UC4](REFONTE-COURS-UC3-UC4.md) a été publiée avec
+[Pages #76](https://github.com/Vladoche/mon-bprea/actions/runs/48127120670).
+Elle réunit cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
+Le lot UC3-B prépare six cours supplémentaires et un diagnostic d’intervention
+en quatorze étapes. [Sources et couverture](SOURCES-AGRONOMIE-UC3.md#uc3-b--amendements-fertilisation-et-eau).
 
 | Repère | État vérifié |
 | --- | --- |
+| Référence de la publication Pages #76 | `010c85fe22e9f75eda568de335377471155dfd94`, fusion de la [PR #108](https://github.com/Vladoche/mon-bprea/pull/108), publication réussie le 8 décembre 2026. |
 | Référence de la publication Pages #74 | `a50e5f9a718bd5efdf9f2c1ffba05a16285061e1`, fusion de la [PR #106](https://github.com/Vladoche/mon-bprea/pull/106) sur main le 8 décembre 2026. |
 | Référence du déploiement UC3-A | `e55b44f327d8dfd1a5924818fe814ab5584b5138`, fusion de la [PR #104](https://github.com/Vladoche/mon-bprea/pull/104) sur main le 7 décembre à 06:59:29 UTC. |
 | Référence du déploiement UC4-C | `a52ecb729f78ea3bb19f180160efc2d3d3c19903`, fusion de la [PR #100](https://github.com/Vladoche/mon-bprea/pull/100) sur `main` le 3 décembre à 10:23:39 UTC. |
@@ -141,9 +144,10 @@ familles. Le cas annuel va jusqu’au diagnostic. Les conventions CFPPA de
 CAF/CREN, du ratio de solvabilité bancaire et du revenu disponible restent
 à confirmer. La notice V1.6 couvre les réponses et brouillons locaux. [Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
-La suite pédagogique prévoit UC3-B pour les amendements, la fertilisation et
-l’irrigation. UC3-C approfondira la fermoscopie, la durabilité, le carnet de
-bord et l’évaluation UC3.
+Le lot UC3-B développe les amendements, la fertilisation et l’irrigation.
+UC3-C approfondira la fermoscopie, la durabilité, le carnet de bord et
+l’évaluation UC3. Un chantier distinct est prévu pour les fiches de révision
+par UC.
 
 1. Compléter les référentiels UCARE et sessions dès disponibilité de
    sources confirmées.

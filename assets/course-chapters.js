@@ -1,3 +1,5 @@
+import { chapterLoaders } from './course-chapter-loaders.js';
+
 /** Stable course/QCM identities. Historical identities double as section anchors. */
 export const chapterPlan = [
   {
@@ -44,6 +46,42 @@ export const chapterPlan = [
     chapter: "Les propriétés chimiques du sol",
     minimumQuestions: 25,
     replaces: ['uc3-ph-acidite', 'uc3-cec', 'uc3-taux-saturation', 'uc3-fertilite-minerale', 'uc3-analyse-sol'],
+  },
+  {
+    id: "uc3-cours-chaulage", unit: "uc3", order: 6,
+    title: "Amendements basiques et stratégie de chaulage",
+    chapter: "Amendements du sol", minimumQuestions: 25,
+    replaces: [], indicativeWordMinimum: 4500,
+  },
+  {
+    id: "uc3-cours-apports-organiques", unit: "uc3", order: 7,
+    title: "Amendements organiques et stratégie humique",
+    chapter: "Amendements du sol", minimumQuestions: 25,
+    replaces: [], indicativeWordMinimum: 5000,
+  },
+  {
+    id: "uc3-cours-azote", unit: "uc3", order: 8,
+    title: "Nutrition azotée et bilan prévisionnel",
+    chapter: "Nutrition et fertilisation", minimumQuestions: 30,
+    replaces: [], indicativeWordMinimum: 6000,
+  },
+  {
+    id: "uc3-cours-phosphore-potassium", unit: "uc3", order: 9,
+    title: "Fertilisation phosphatée et potassique",
+    chapter: "Nutrition et fertilisation", minimumQuestions: 25,
+    replaces: [], indicativeWordMinimum: 5000,
+  },
+  {
+    id: "uc3-cours-bilan-hydrique", unit: "uc3", order: 10,
+    title: "Besoins en eau et bilan hydrique",
+    chapter: "Gestion de l’irrigation", minimumQuestions: 30,
+    replaces: [], indicativeWordMinimum: 6000,
+  },
+  {
+    id: "uc3-cours-irrigation", unit: "uc3", order: 11,
+    title: "Matériel, dimensionnement et pilotage de l’irrigation",
+    chapter: "Gestion de l’irrigation", minimumQuestions: 25,
+    replaces: [], indicativeWordMinimum: 5000,
   },
   {
     id: "uc4-cours-fondements",
@@ -130,6 +168,48 @@ export const chapterPlan = [
 
 /** Reading and question banks are fetched separately, on their respective pages. */
 const authored = {
+  'uc3-cours-chaulage': {
+    summary: "Comprendre l’acidification, convertir un besoin en bases et organiser un chantier de chaulage.",
+    minutes: 26,
+    applicationMinutes: 45,
+    quizSize: 25,
+    practice: ["BAS01","BAS02","BAS03"],
+  },
+  'uc3-cours-apports-organiques': {
+    summary: "Choisir un amendement, calculer une dose et reporter les éléments fertilisants apportés.",
+    minutes: 28,
+    applicationMinutes: 45,
+    quizSize: 25,
+    practice: ["HUM01","HUM02","HUM03"],
+  },
+  'uc3-cours-azote': {
+    summary: "Relier le cycle de l’azote aux fournitures, au besoin et au fractionnement des apports.",
+    minutes: 34,
+    applicationMinutes: 45,
+    quizSize: 30,
+    practice: ["N01","N02","N03","N04"],
+  },
+  'uc3-cours-phosphore-potassium': {
+    summary: "Lire un bulletin, établir les compléments phosphatés et potassiques et comparer les compositions.",
+    minutes: 28,
+    applicationMinutes: 45,
+    quizSize: 25,
+    practice: ["PK01","PK02","PK03","PK04"],
+  },
+  'uc3-cours-bilan-hydrique': {
+    summary: "Dimensionner la réserve explorée, estimer la demande et suivre le bilan journalier.",
+    minutes: 34,
+    applicationMinutes: 45,
+    quizSize: 30,
+    practice: ["HYD01","HYD02","HYD03","HYD04"],
+  },
+  'uc3-cours-irrigation': {
+    summary: "Comparer les matériels, calculer les durées et planifier les secteurs d’irrigation.",
+    minutes: 29,
+    applicationMinutes: 45,
+    quizSize: 25,
+    practice: ["IRR01","IRR02","IRR03","DIA02"],
+  },
   'uc4-cours-analytique-diagnostic': {
     summary: 'Comparer les ateliers, calculer un seuil, reclasser le bilan et justifier une décision de gestion chiffrée.',
     minutes: 47,
@@ -216,15 +296,17 @@ const authored = {
   },
 };
 
-export const authoredChapters = chapterPlan.filter(chapter => Object.hasOwn(authored, chapter.id))
+export const authoredChapters = chapterPlan.filter(chapter => Object.hasOwn(authored, chapter.id) &&
+  typeof chapterLoaders[chapter.id]?.reading === 'function' && typeof chapterLoaders[chapter.id]?.questions === 'function')
   .map(chapter => ({
     ...chapter, ...authored[chapter.id], level: 'Cours approfondi',
-    reading: () => import('./course-chapter-loaders.js').then(module => module.chapterLoaders[chapter.id].reading()),
-    questions: () => import('./course-chapter-loaders.js').then(module => module.chapterLoaders[chapter.id].questions()),
+    reading: chapterLoaders[chapter.id].reading,
+    questions: chapterLoaders[chapter.id].questions,
   }));
 
-// The new catalog replaces the historical one only when the entire edition is present.
-export const chapterEditionReady = chapterPlan.length === authoredChapters.length;
+// A new standalone course can be absent while the historical replacements remain active.
+export const chapterEditionReady = chapterPlan.filter(chapter => chapter.replaces.length)
+  .every(chapter => authoredChapters.some(authoredChapter => authoredChapter.id === chapter.id));
 
 export function replacementFor(lessonId) {
   return authoredChapters.find(chapter => chapter.replaces.includes(lessonId));

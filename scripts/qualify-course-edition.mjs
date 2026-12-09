@@ -30,7 +30,7 @@ const results = [];
 const missing = [];
 for (const planned of chapterPlan) {
   const before = planned.replaces.reduce((total, id) => total + wordsByLesson[id], 0);
-  const target = before * 4;
+  const target = before ? before * 4 : planned.indicativeWordMinimum;
   const chapter = authoredById.get(planned.id);
   if (!chapter) {
     missing.push(planned.id);
@@ -46,7 +46,7 @@ for (const planned of chapterPlan) {
   assert(anchors.every(Boolean), chapter.id + ' — chaque titre doit avoir une ancre explicite.');
   assert.equal(new Set(anchors).size, anchors.length, chapter.id + ' — ancre dupliquée.');
   assert(planned.replaces.every(id => anchors.includes(id)), chapter.id + ' — ancre historique manquante.');
-  assert(after >= target, chapter.id + ' — ' + after + ' mots mesurés pour un seuil de ' + target);
+  if (before) assert(after >= target, chapter.id + ' — ' + after + ' mots mesurés pour un seuil de ' + target);
   assert.equal(chapter.minutes, Math.ceil(after / 180), chapter.id + ' — durée de lecture à recalculer.');
   assert.equal(quiz.length, quizQuestionCount(chapter), chapter.id + ' — taille réelle du QCM.');
   assert(quiz.length >= planned.minimumQuestions, chapter.id + ' — couverture du QCM à compléter.');
@@ -61,9 +61,14 @@ for (const planned of chapterPlan) {
   assert(planned.replaces.every(id => quiz.some(question => question.section === id)),
     chapter.id + ' — une compétence historique est absente des liens de correction.');
   const examples = (html.match(/\bclass="course-example"/g) ?? []).length;
-  assert(examples >= 2, chapter.id + ' — exemples résolus insuffisants.');
+  assert(examples >= (before ? 2 : 4), chapter.id + ' — exemples résolus insuffisants.');
+  if (!before) {
+    const sections = anchors.filter(anchor => quiz.some(question => question.section === anchor));
+    assert(sections.length >= 5, chapter.id + ' — couverture du QCM à compléter.');
+    if (after < target && process.argv.includes('--editorial-targets')) process.exitCode = 1;
+  }
   results.push({ unit: planned.unit, course: chapter.id, lessons: planned.replaces.length, before, target,
-    after, ratio: Number((after / before).toFixed(2)), sections: headings.length, examples, questions: quiz.length });
+    after, ...(before ? { ratio: Number((after / before).toFixed(2)) } : { indicativeTargetReached: after >= target }), sections: headings.length, examples, questions: quiz.length });
 }
 
 for (const row of results) console.log(JSON.stringify(row));

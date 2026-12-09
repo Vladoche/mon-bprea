@@ -94,6 +94,7 @@ async function course() {
   const agronomyCatalog = l.unit === 'uc3' ? (await import('./agronomy/catalog.js')).AGRONOMY_FAMILIES : undefined;
   $('#app-main').innerHTML = renderCourse({ ...l, essentials: material.essentials }, u, lessons, icon, material.body, agronomyCatalog);
   initCourseReading($('#app-main'));
+  material.enhance?.($('#app-main'));
   const resources = $('#course-resources');
   import('./resource-library.js').then(({ initCourseResources }) => initCourseResources(resources, l))
     .catch(() => showAssociatedResourceError(resources));

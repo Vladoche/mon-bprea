@@ -1,5 +1,29 @@
 /** Static module paths allow versioning in the Pages build. */
 export const chapterLoaders = {
+  'uc3-cours-chaulage': {
+    reading: () => import('./chapitres/uc3-chaulage.js'),
+    questions: () => import('./chapitres/uc3-chaulage-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-apports-organiques': {
+    reading: () => import('./chapitres/uc3-apports-organiques.js'),
+    questions: () => import('./chapitres/uc3-apports-organiques-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-azote': {
+    reading: () => import('./chapitres/uc3-azote.js'),
+    questions: () => import('./chapitres/uc3-azote-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-phosphore-potassium': {
+    reading: () => import('./chapitres/uc3-phosphore-potassium.js'),
+    questions: () => import('./chapitres/uc3-phosphore-potassium-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-bilan-hydrique': {
+    reading: () => import('./chapitres/uc3-bilan-hydrique.js'),
+    questions: () => import('./chapitres/uc3-bilan-hydrique-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-irrigation': {
+    reading: () => import('./chapitres/uc3-irrigation.js'),
+    questions: () => import('./chapitres/uc3-irrigation-qcm.js').then(module => module.questions),
+  },
   'uc4-cours-analytique-diagnostic': {
     reading: () => import('./chapitres/uc4-analytique-diagnostic.js'),
     questions: () => import('./chapitres/uc4-analytique-diagnostic-qcm.js').then(module => module.questions),

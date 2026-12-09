@@ -278,7 +278,7 @@ const numericalChecks = {
 };
 
 describe.each(AGRONOMY_LEVELS)('$label', ({ id: level }) => {
-  const targets = AGRONOMY_FAMILIES.filter(item => item.type === 'numerical');
+  const targets = AGRONOMY_FAMILIES.filter(item => item.type === 'numerical' && /^(PHY|BIO|CHI)/.test(item.id));
   test.each(targets)('$id : 1 000 variantes, cohérence et résultats du bulletin', ({ id }) => {
     const uniqueInputs = new Set();
     const balances = new Set();
@@ -299,8 +299,8 @@ describe.each(AGRONOMY_LEVELS)('$label', ({ id: level }) => {
     const ids = ['lecture', 'texture', 'structure', 'biologie', 'humus', 'chimie', 'synthese'];
     const observed = new Set();
     for (let seed = 0; seed < 1000; seed++) {
-      const snapshot = generateAgronomy('DIA02', level, seed);
-      assert.deepEqual(generateAgronomy('DIA02', level, String(seed)), snapshot);
+      const snapshot = generateAgronomy('DIA02', level, seed, { historical: true });
+      assert.deepEqual(generateAgronomy('DIA02', level, String(seed), { historical: true }), snapshot);
       assert.deepEqual(JSON.parse(JSON.stringify(snapshot)), snapshot);
       assert.deepEqual(snapshot.steps.map(step => step.id), ids);
       const { scenario, bulletin } = snapshot;
@@ -381,7 +381,7 @@ describe.each(AGRONOMY_LEVELS)('$label', ({ id: level }) => {
 });
 
 test('la correction différencie méthode, unité, réponse reportée et autoévaluation après reprise', () => {
-  const snapshot = JSON.parse(JSON.stringify(generateAgronomy('DIA02', 'advanced', 42)));
+  const snapshot = JSON.parse(JSON.stringify(generateAgronomy('DIA02', 'advanced', 42, { historical: true })));
   const data = indexed(snapshot);
   const status = (step, id, replies) => evaluateAgronomyStep(snapshot, step, replies).find(item => item.id === id).status;
   const area = snapshot.scenario.soil.area;
@@ -407,11 +407,11 @@ test('la correction différencie méthode, unité, réponse reportée et autoév
 });
 
 test('une variante modifiée en mémoire ne modifie pas les futures variantes', () => {
-  const snapshot = generateAgronomy('DIA02', 'advanced', 12);
-  const reference = generateAgronomy('DIA02', 'advanced', 12);
+  const snapshot = generateAgronomy('DIA02', 'advanced', 12, { historical: true });
+  const reference = generateAgronomy('DIA02', 'advanced', 12, { historical: true });
   snapshot.scenario.observations[0] = 'Modifié';
   snapshot.steps[0].fields[0].choices[0].label = 'Modifié';
-  assert.deepEqual(generateAgronomy('DIA02', 'advanced', 12), reference);
+  assert.deepEqual(generateAgronomy('DIA02', 'advanced', 12, { historical: true }), reference);
 });
 
 test('la graine comptable existante est préservée par le module transversal', async () => {
