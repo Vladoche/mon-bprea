@@ -48,7 +48,7 @@ test('Drill 2027 : UC, banque honnête, semaines, liens directs et retour naviga
   await page.locator('.drill-unit-picker>summary').press('Enter');
   await expect(page.locator('.drill-unit-card')).toHaveCount(7);
   await expect(page.locator('.drill-unit-selected')).toContainText('UC 03');
-  await expect(page.locator('.drill-unit-selected')).toContainText('72 questions disponibles');
+  await expect(page.locator('.drill-unit-selected')).toContainText('132 questions disponibles');
   await capture(page.locator('.drill-overview'), 'drill-units-desktop.png', info);
   await page.locator('.drill-unit-card').first().click();
   await expect(page).toHaveURL(/unit=uc1&week=2026-W47/);

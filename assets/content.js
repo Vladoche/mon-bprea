@@ -124,7 +124,7 @@ export const historicalLessons = [
 
 const deepCourses = authoredChapters.map(chapter => ({
   ...chapter,
-  practice: [...new Set(historicalLessons.filter(lesson => chapter.replaces.includes(lesson.id)).flatMap(lesson => lesson.practice ?? []))],
+  practice: chapter.practice ?? [...new Set(historicalLessons.filter(lesson => chapter.replaces.includes(lesson.id)).flatMap(lesson => lesson.practice ?? []))],
 }));
 
 export const courseCatalogue = [...historicalLessons, ...deepCourses];

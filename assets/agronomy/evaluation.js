@@ -23,6 +23,13 @@ function followValue(follow, context) {
   switch (follow.operation) {
     case 'product': return args.reduce((product, value) => product * value, 1);
     case 'difference': return args.slice(1).reduce((total, value) => total - value, args[0]);
+    case 'sum': return args.reduce((total, value) => total + value, 0);
+    case 'positive-difference': return Math.max(0, args[0] - args[1]);
+    case 'organic-mass': return args[0] === 0 ? 0 : args[1] > 0 ? args[0] / args[1] : undefined;
+    case 'overflow': return Math.max(0, args[0] + args[1] - args[2]);
+    case 'water-stock': return Math.max(0, Math.min(args[0] + args[1], args[2]) - args[3]);
+    case 'ratio': return args[1] > 0 ? args[0] / args[1] * args[2] : undefined;
+    case 'ceil-ratio': return args[1] > 0 ? Math.ceil(args[0] / args[1]) : undefined;
     case 'ratio-percent': return args[1] > 0 ? args[0] / args[1] * 100 : undefined;
     case 'texture': return args[0] + args[1] <= 100 ? classifyTexture(args[0], args[1]).id : undefined;
     default: return undefined;

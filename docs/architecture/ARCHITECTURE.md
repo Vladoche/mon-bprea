@@ -182,16 +182,16 @@ moteur à la demande. Les cours et QCM restent dans le parcours pédagogique
 commun et le Drill initialise ses nouvelles séries à partir de la banque
 enrichie. Les identifiants historiques et les instantanés Drill restent
 utilisables. Le [registre des sources](../developpement/SOURCES-AGRONOMIE-UC3.md)
-relie les 19 leçons, les méthodes du CFPPA et les exercices.
+relie les cours approfondis, les méthodes qualifiées et les exercices.
 
-Le moteur propose 19 familles ciblées et le diagnostic complet DIA02. La
+Le moteur propose 40 familles ciblées et le diagnostic complet DIA02. La
 graine, le niveau, la famille et la version du générateur déterminent la
 variante. Son contrat agronomique expose un instantané JSON sérialisable
 avec des données sources, des groupes de bulletin et des étapes. Chaque
 étape décrit ses champs, les unités, les indices et le corrigé. Les valeurs
 déduites de la granulométrie, du bilan humique et du complexe d’échange
 proviennent de la même situation fictive. Les étapes du diagnostic vont de
-la lecture du bulletin à la synthèse. Le bulletin présente les entrées de
+la lecture du bulletin à la synthèse du plan d’intervention. Le bulletin présente les entrées de
 l’exercice. Les résultats à calculer apparaissent dans le retour après
 vérification. Une copie de réponse attendue ou la détection d’un report
 d’erreur ne modifie jamais la saisie.
@@ -209,7 +209,7 @@ Le document v1 contient une portée et huit brouillons au
 maximum. Chacun enregistre un UUID, une révision, une date de modification,
 un statut, l’étape active, les réponses, les retours obtenus et l’instantané
 du scénario avec son identifiant, sa graine et sa version de générateur
-`uc3a-1`. Reprendre un diagnostic utilise l’instantané enregistré. Un
+`uc3a-1` (sept étapes) ou `uc3b-1` (quatorze étapes). Reprendre un diagnostic utilise l’instantané enregistré. Un
 format inconnu laisse la copie existante intacte. Toute version ultérieure
 doit conserver le lecteur et le correcteur des instantanés encore repris.
 
@@ -223,10 +223,20 @@ suppression est confirmée par diagnostic, dans l’espace ouvert. Les
 brouillons et leurs corrections restent dans ce navigateur.
 
 Le contrat de scénario sépare données de terrain, paramètres du modèle et
-données analytiques. UC3-B pourra étendre ce contrat aux amendements, à la
-fertilisation et à l’irrigation avec sa propre version. UC3-C approfondira
-le diagnostic global, la durabilité, la fermoscopie et la préparation de
-l’évaluation UC3.
+données analytiques. Avec `uc3b-1`, DIA02 prolonge le diagnostic par le
+chaulage, les apports organiques, le bilan N, les compléments phosphatés et
+potassiques, le bilan hydrique, l’organisation de l’irrigation et le plan
+d’intervention. Les apports NPK dérivent de la même masse brute choisie. La
+texture et la profondeur explorée relient le bulletin au réservoir hydrique.
+Les entrées journalières excédant la RU sont drainées et la demande non
+satisfaite reste distincte du stock. Les contrôles de correction comparent
+la solution de référence et le calcul avec report. Le stagiaire peut aussi
+vérifier une étape à partir des valeurs de référence des étapes déjà corrigées
+sans écraser sa saisie. Les familles historiques et les instantanés `uc3a-1`
+gardent leurs identités et leur ordre d’étapes.
+
+UC3-C approfondira le diagnostic global, la durabilité, la fermoscopie et
+la préparation de l’évaluation UC3.
 
 ## Modifier les événements et les examens
 

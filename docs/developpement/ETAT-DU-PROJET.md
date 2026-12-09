@@ -18,6 +18,10 @@ La [refonte des cours UC3 et UC4](REFONTE-COURS-UC3-UC4.md) est publiée
 sur Pages depuis le 8 décembre 2026. Elle réunit
 cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
 
+Le [lot UC3-B, PR #110](https://github.com/Vladoche/mon-bprea/pull/110) prépare
+six cours supplémentaires et un diagnostic d’intervention en quatorze étapes.
+[Sources et couverture](SOURCES-AGRONOMIE-UC3.md#uc3-b--amendements-fertilisation-et-eau).
+
 | Repère | État vérifié |
 | --- | --- |
 | Référence de la publication Pages #76 | `010c85fe22e9f75eda568de335377471155dfd94`, fusion de la [PR #108](https://github.com/Vladoche/mon-bprea/pull/108) sur main le 8 décembre 2026. |
@@ -143,9 +147,10 @@ familles. Le cas annuel va jusqu’au diagnostic. Les conventions CFPPA de
 CAF/CREN, du ratio de solvabilité bancaire et du revenu disponible restent
 à confirmer. La notice V1.6 couvre les réponses et brouillons locaux. [Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
-La suite pédagogique prévoit UC3-B pour les amendements, la fertilisation et
-l’irrigation. UC3-C approfondira la fermoscopie, la durabilité, le carnet de
-bord et l’évaluation UC3.
+Le lot UC3-B développe les amendements, la fertilisation et l’irrigation.
+UC3-C approfondira la fermoscopie, la durabilité, le carnet de bord et
+l’évaluation UC3. Un chantier distinct est prévu pour les fiches de révision
+par UC.
 
 1. Compléter les référentiels UCARE et sessions dès disponibilité de
    sources confirmées.

@@ -6,7 +6,7 @@ import { generateAgronomy } from '../../assets/agronomy/engine.js';
 const host = { origin: 'https://test.invalid', path: '/mon-bprea/' };
 const configuration = { client: {}, environment: 'development', url: 'https://project.invalid' };
 const identity = (suffix, status = 'authenticated') => ({ status, user: { id: '00000000-0000-4000-8000-00000000000' + suffix } });
-const fresh = () => newAgronomyDraft(generateAgronomy('DIA02', 'fundamentals', 42));
+const fresh = () => newAgronomyDraft(generateAgronomy('DIA02', 'fundamentals', 42, { historical: true }));
 
 describe('stockage local du diagnostic agronomique', () => {
   it('ne crée pas de base à la simple lecture de la bibliothèque ni à sa fermeture', async () => {

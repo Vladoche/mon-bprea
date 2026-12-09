@@ -6744,6 +6744,1806 @@
         "url": "cours.html?id=uc3-analyse-sol"
       },
       "sourceLesson": "uc3-analyse-sol"
+    },
+    {
+      "id": "uc3b-drill-chaulage-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Que donne la fiche pour convertir le prix d’une tonne en prix par kg équivalent CaO ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La VN du produit"
+        },
+        {
+          "id": "b",
+          "text": "La profondeur de l’échantillon"
+        },
+        {
+          "id": "c",
+          "text": "La dose de K"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La VN exprime des unités de neutralisation par 100 kg de produit.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Avec 350 kg VN 60, quelle neutralisation théorique ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "350 kg équiv. CaO"
+        },
+        {
+          "id": "b",
+          "text": "210 kg équiv. CaO"
+        },
+        {
+          "id": "c",
+          "text": "583 kg équiv. CaO"
+        }
+      ],
+      "answer": "b",
+      "explanation": "350 × 0,60 = 210.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Que modifie principalement un broyage plus fin ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La surface géographique de la parcelle"
+        },
+        {
+          "id": "b",
+          "text": "Le coefficient de pluie efficace"
+        },
+        {
+          "id": "c",
+          "text": "La surface potentiellement en contact avec le sol"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La finesse affecte la surface réactive et la vitesse selon le produit.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Quelle donnée qualifie l’apport magnésien d’une dolomie ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La teneur et sa base d’expression en Mg ou MgO"
+        },
+        {
+          "id": "b",
+          "text": "La seule VN"
+        },
+        {
+          "id": "c",
+          "text": "La date de mesure du pH"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La VN renseigne le pouvoir neutralisant, la teneur magnésienne décrit un flux d’élément.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Que vérifier avant d’appliquer un produit très réactif ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le type d’engrais vert seul"
+        },
+        {
+          "id": "b",
+          "text": "La fiche de sécurité et les conditions du chantier"
+        },
+        {
+          "id": "c",
+          "text": "La teneur de N en profondeur uniquement"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le caractère caustique et les conditions de mise en œuvre diffèrent selon les produits.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Quel produit possède la meilleure capacité par tonne entre VN 52 et 64 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VN 52"
+        },
+        {
+          "id": "b",
+          "text": "Ils sont équivalents quel que soit le lot"
+        },
+        {
+          "id": "c",
+          "text": "VN 64"
+        }
+      ],
+      "answer": "c",
+      "explanation": "À masse égale, le nombre de kg équiv. CaO est supérieur pour VN 64.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Quel pouvoir neutralisant représente 1 t de produit VN 55 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "550 kg équivalent CaO"
+        },
+        {
+          "id": "b",
+          "text": "55 kg équivalent CaO"
+        },
+        {
+          "id": "c",
+          "text": "1 550 kg équivalent CaO"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une tonne de produit compte dix fois 100 kg, soit 10 × 55.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Sur quelle masse baser le calcul si la VN commerciale est annoncée sur brut ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La masse d’oxyde mesurée sur le sol"
+        },
+        {
+          "id": "b",
+          "text": "La masse du produit livré"
+        },
+        {
+          "id": "c",
+          "text": "La masse sèche totale du profil"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La VN et la masse commerciale doivent porter sur la même base.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Quel élément vérifier avant de transposer une VN indicative du cours ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La seule texture du voisin"
+        },
+        {
+          "id": "b",
+          "text": "Une moyenne des références de prix"
+        },
+        {
+          "id": "c",
+          "text": "La fiche du lot réel"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les repères d’école décrivent des produits particuliers.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-chaulage-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "vn produit",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "La VN est-elle suffisante pour prévoir quand le produit aura réagi ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il faut aussi la réactivité et les conditions de contact"
+        },
+        {
+          "id": "b",
+          "text": "Oui, elle fixe la durée en jours"
+        },
+        {
+          "id": "c",
+          "text": "Oui si le magnésium est nul"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La capacité totale de neutralisation ne mesure pas sa cinétique.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-chaulage#vn-produit"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Un compost à 45 % MS et 50 % MO sur sec fournit quelle fraction de MO sur brut ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "22,5 %"
+        },
+        {
+          "id": "b",
+          "text": "50 %"
+        },
+        {
+          "id": "c",
+          "text": "95 %"
+        }
+      ],
+      "answer": "a",
+      "explanation": "0,45 × 0,50 = 0,225.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Que mesure le taux de MS après retrait de l’eau ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La seule part du carbone"
+        },
+        {
+          "id": "b",
+          "text": "La part sèche totale, organique et minérale"
+        },
+        {
+          "id": "c",
+          "text": "L’humus déjà formé"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La matière sèche du produit comporte des fractions organiques et minérales.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Que faire d’un K1 fourni à 32 % dans une multiplication ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Appliquer 32 à la masse brute"
+        },
+        {
+          "id": "b",
+          "text": "Appliquer 0,032 au stock"
+        },
+        {
+          "id": "c",
+          "text": "Appliquer 0,32 à la MO sèche"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le coefficient 32 % se convertit par division par 100.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Un lot titre 45 % MS. Combien d’eau contient une tonne brute ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "550 kg"
+        },
+        {
+          "id": "b",
+          "text": "450 kg"
+        },
+        {
+          "id": "c",
+          "text": "45 kg"
+        }
+      ],
+      "answer": "a",
+      "explanation": "1 000 − 450 = 550 kg.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Quelle base de masse utiliser pour la MO annoncée en % sur brut ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La masse de terre examinée"
+        },
+        {
+          "id": "b",
+          "text": "La masse du lot avec son eau"
+        },
+        {
+          "id": "c",
+          "text": "La masse minérale du lot"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La concentration est déjà rapportée au produit livré.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Quelle variation peut expliquer une teneur en K plus haute après stockage ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une création de K par les microbes"
+        },
+        {
+          "id": "b",
+          "text": "Le calcul de la VN"
+        },
+        {
+          "id": "c",
+          "text": "La déshydratation du produit"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La teneur par tonne brute peut augmenter si la masse d’eau diminue.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Quel calcul faire avec 5 kg N/t brute et 1,8 t ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9 kg N total"
+        },
+        {
+          "id": "b",
+          "text": "2,78 kg N disponible"
+        },
+        {
+          "id": "c",
+          "text": "9 kg P₂O₅"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La masse totale se calcule en multipliant masse du produit par teneur.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Peut-on comparer directement deux pourcentages MO, l’un sur sec, l’autre sur brut ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le plus élevé donne toujours plus d’humus"
+        },
+        {
+          "id": "b",
+          "text": "Il faut les ramener à la même base"
+        },
+        {
+          "id": "c",
+          "text": "Il faut moyenner les deux valeurs"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La quantité de matière organique par kg livré dépend aussi de l’humidité.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Un produit indique 0,8 % K₂O sur masse brute. Quelle teneur par tonne ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,8 kg K₂O/t"
+        },
+        {
+          "id": "b",
+          "text": "80 kg K₂O/t"
+        },
+        {
+          "id": "c",
+          "text": "8 kg K₂O/t"
+        }
+      ],
+      "answer": "c",
+      "explanation": "0,008 × 1 000 = 8 kg K₂O.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-apports-organiques-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "fiche organique",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Quel contrôle empêche de confondre carbone organique et MO ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Identifier la méthode et la convention de conversion"
+        },
+        {
+          "id": "b",
+          "text": "Ajouter le taux de MS aux deux nombres"
+        },
+        {
+          "id": "c",
+          "text": "Appliquer la VN au carbone"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le carbone est une part de la matière organique dont la proportion peut varier.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-apports-organiques#fiche-organique"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Le bilan s’ouvre au semis et le reliquat est mesuré auparavant. Que faut-il qualifier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’évolution entre prélèvement et ouverture"
+        },
+        {
+          "id": "b",
+          "text": "L’humidité de tout le cycle à partir du pH"
+        },
+        {
+          "id": "c",
+          "text": "La seule date de dernière récolte"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Seul le stock d’ouverture entre directement comme stock initial.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Sol 43, reliquat 34, précédent 8 et aucun autre poste. Quelle fourniture ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "77 kg N/ha"
+        },
+        {
+          "id": "b",
+          "text": "85 kg N/ha"
+        },
+        {
+          "id": "c",
+          "text": "69 kg N/ha"
+        }
+      ],
+      "answer": "b",
+      "explanation": "43 + 34 + 8 = 85.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Le précédent immobilise 6 kg N/ha et les autres postes totalisent 74. Quel sous-total ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "80 kg N/ha"
+        },
+        {
+          "id": "b",
+          "text": "6 kg N/ha"
+        },
+        {
+          "id": "c",
+          "text": "68 kg N/ha"
+        }
+      ],
+      "answer": "c",
+      "explanation": "L’immobilisation est un terme négatif de fourniture.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Pourquoi les résidus de la culture en cours ne figurent-ils pas déjà au crédit de son implantation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leur retour et leur décomposition concerneront un bilan ultérieur"
+        },
+        {
+          "id": "b",
+          "text": "La récolte élimine toutes les racines"
+        },
+        {
+          "id": "c",
+          "text": "Les résidus contiennent seulement du P"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les flux du bilan sont attachés à la fenêtre et à la culture.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Besoins 118 et fournitures 125. Quel excédent chiffrer ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "243 kg N/ha"
+        },
+        {
+          "id": "b",
+          "text": "7 kg N/ha"
+        },
+        {
+          "id": "c",
+          "text": "0 kg N/ha"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le complément est nul et la fourniture dépasse le besoin de 7.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Un couvert non analysé précède la culture. Quelle présentation est la plus solide ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un forfait caché de 12 unités"
+        },
+        {
+          "id": "b",
+          "text": "Un facteur universel fondé sur la couleur"
+        },
+        {
+          "id": "c",
+          "text": "Un sous-total et une mention du crédit restant à qualifier"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une valeur explicite est nécessaire pour compléter le bilan.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Qu’ajouter pour des résidus déjà intégrés dans la minéralisation du sol du référentiel ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aucun poste supplémentaire pour ces mêmes flux"
+        },
+        {
+          "id": "b",
+          "text": "Toute leur masse brute comme N"
+        },
+        {
+          "id": "c",
+          "text": "Un taux de 60 % pour tous résidus"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le périmètre des postes détermine comment éviter le double comptage.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Quel effet une ancienne prairie peut-elle encore avoir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un apport fixe de 100 kg N/ha par an"
+        },
+        {
+          "id": "b",
+          "text": "Une fourniture nette de N à qualifier selon l’historique"
+        },
+        {
+          "id": "c",
+          "text": "Une suppression certaine de toute minéralisation"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’effet dépend notamment du temps écoulé et du type de couvert.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Pour 2 kg disponibles sur 0,08 ha, quel crédit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,16 kg N/ha"
+        },
+        {
+          "id": "b",
+          "text": "2,5 kg N/ha"
+        },
+        {
+          "id": "c",
+          "text": "25 kg N/ha"
+        }
+      ],
+      "answer": "c",
+      "explanation": "2 / 0,08 = 25.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-azote-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan previsionnel n",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Pour intégrer un apport d’eau, quelles données sont nécessaires ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le volume réellement apporté et sa concentration en azote sur base N"
+        },
+        {
+          "id": "b",
+          "text": "La pression seule"
+        },
+        {
+          "id": "c",
+          "text": "Le nombre de cultures de la rotation"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le flux obtenu est un produit de volume par concentration.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-azote#bilan-previsionnel-n"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Quelle masse P₂O₅ donne 12 kg P, au facteur 2,29 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5,24 kg P₂O₅"
+        },
+        {
+          "id": "b",
+          "text": "27,48 kg P₂O₅"
+        },
+        {
+          "id": "c",
+          "text": "12 kg P₂O₅"
+        }
+      ],
+      "answer": "b",
+      "explanation": "12 × 2,29 = 27,48.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Quel équivalent K₂O correspond à 20 kg K avec un facteur 1,2 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16,67 kg K₂O"
+        },
+        {
+          "id": "b",
+          "text": "2,4 kg K₂O"
+        },
+        {
+          "id": "c",
+          "text": "24 kg K₂O"
+        }
+      ],
+      "answer": "c",
+      "explanation": "20 × 1,2 = 24.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "80 kg de 4-6-15 livrent combien de K₂O ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 kg"
+        },
+        {
+          "id": "b",
+          "text": "4,8 kg"
+        },
+        {
+          "id": "c",
+          "text": "3,2 kg"
+        }
+      ],
+      "answer": "a",
+      "explanation": "80 × 0,15 = 12.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Un résiduel K₂O de 15 kg demande combien de produit à 30 % K₂O ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4,5 kg"
+        },
+        {
+          "id": "b",
+          "text": "50 kg"
+        },
+        {
+          "id": "c",
+          "text": "45 kg"
+        }
+      ],
+      "answer": "b",
+      "explanation": "15 / 0,30 = 50.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Quelle limite pour couvrir au plus 4 kg P₂O₅ avec un produit à 8 % ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "32 kg"
+        },
+        {
+          "id": "b",
+          "text": "0,32 kg"
+        },
+        {
+          "id": "c",
+          "text": "50 kg"
+        }
+      ],
+      "answer": "c",
+      "explanation": "4 / 0,08 = 50.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Que faut-il pour comparer des kg de P et des kg de P₂O₅ ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Effectuer la conversion sur une même base d’élément"
+        },
+        {
+          "id": "b",
+          "text": "Faire la moyenne des deux"
+        },
+        {
+          "id": "c",
+          "text": "Les ajouter sans conversion si les surfaces coïncident"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les deux chiffres contiennent des proportions de P différentes.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "150 kg d’un composé à 10 % N sont prévus. Quel N déduire du solde si tout est disponible ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,5 kg N"
+        },
+        {
+          "id": "b",
+          "text": "15 kg N"
+        },
+        {
+          "id": "c",
+          "text": "150 kg N"
+        }
+      ],
+      "answer": "b",
+      "explanation": "150 × 0,10 = 15.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Pourquoi comparer le moment du besoin de N et de K avant d’acheter un composé ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le K₂O n’existe que pendant la pluie"
+        },
+        {
+          "id": "b",
+          "text": "Le calendrier est fixé par l’oxyde indiqué"
+        },
+        {
+          "id": "c",
+          "text": "Les éléments livrés ensemble peuvent être requis à des périodes différentes"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Plusieurs éléments entrent avec le même passage lorsque l’engrais est composé.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Quelle masse MgO correspond environ à 6 kg Mg au facteur 1,66 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9,96 kg MgO"
+        },
+        {
+          "id": "b",
+          "text": "3,61 kg MgO"
+        },
+        {
+          "id": "c",
+          "text": "6 kg MgO"
+        }
+      ],
+      "answer": "a",
+      "explanation": "6 × 1,66 = 9,96.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-phosphore-potassium-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "oxydes et engrais",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Un 5-10-25 couvre le K à 120 kg/ha. Quel P₂O₅ ajouter au bilan ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 kg/ha"
+        },
+        {
+          "id": "b",
+          "text": "12 kg/ha"
+        },
+        {
+          "id": "c",
+          "text": "6 kg/ha"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le deuxième titre donne 10 % de 120, soit 12 kg/ha.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-phosphore-potassium#oxydes-et-engrais"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Un stock de 19 mm dans une RU de 35 mm représente quel déficit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "19 mm"
+        },
+        {
+          "id": "b",
+          "text": "16 mm"
+        },
+        {
+          "id": "c",
+          "text": "54 mm"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La différence RU − stock donne le déficit.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "Entrée efficace 6 mm et stock 14 avec RU 17. Quel drainage avant consommation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 mm"
+        },
+        {
+          "id": "b",
+          "text": "0 mm"
+        },
+        {
+          "id": "c",
+          "text": "3 mm"
+        }
+      ],
+      "answer": "c",
+      "explanation": "20 − 17 = 3 mm d’excès.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Combien de m³ pour 7 mm sur 1 500 m² ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10,5 m³"
+        },
+        {
+          "id": "b",
+          "text": "105 m³"
+        },
+        {
+          "id": "c",
+          "text": "1,05 m³"
+        }
+      ],
+      "answer": "a",
+      "explanation": "7 × 1 500 / 1 000 = 10,5.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "À 80 % d’efficience, quelle dose brute pour 12 mm nets ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9,6 mm"
+        },
+        {
+          "id": "b",
+          "text": "15 mm"
+        },
+        {
+          "id": "c",
+          "text": "12,8 mm"
+        }
+      ],
+      "answer": "b",
+      "explanation": "12 / 0,80 = 15.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "RU 21, stock initial 18, entrée 2, demande 4. Quel stock final ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 mm"
+        },
+        {
+          "id": "b",
+          "text": "12 mm"
+        },
+        {
+          "id": "c",
+          "text": "16 mm"
+        }
+      ],
+      "answer": "c",
+      "explanation": "18 + 2 = 20 sans excès, puis 4 mm consommés.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Stock initial 2 mm, demande 5 et aucune entrée. Quel manque journalier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 mm"
+        },
+        {
+          "id": "b",
+          "text": "5 mm"
+        },
+        {
+          "id": "c",
+          "text": "0 mm"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La consommation est limitée à 2 mm, le reste vaut 3 mm.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "La somme des stocks quotidiens indique-t-elle une demande cumulée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oui, toute somme en mm représente l’ET"
+        },
+        {
+          "id": "b",
+          "text": "Non, les stocks se reportent ; les demandes journalières s’additionnent"
+        },
+        {
+          "id": "c",
+          "text": "Oui si la RFU vaut 60 %"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Un stock représente un état à une date et la demande un flux.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "De quoi partir pour calculer une recharge partielle jusqu’à un stock cible ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De la RU uniquement"
+        },
+        {
+          "id": "b",
+          "text": "Du total des pluies du mois"
+        },
+        {
+          "id": "c",
+          "text": "De la différence cible − stock actuel si elle est positive"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La quantité nette dépend de l’écart à l’objectif choisi.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Un orage est attendu, et le déficit est sous le seuil. Quel usage du bilan ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vérifier la marge et la pluie réellement observée avant d’arrêter le tour"
+        },
+        {
+          "id": "b",
+          "text": "Irriguer automatiquement toute la RU"
+        },
+        {
+          "id": "c",
+          "text": "Reporter la prévision comme une pluie reçue"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une prévision peut orienter la décision, mais l’entrée du bilan reste à vérifier.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-bilan-hydrique-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "bilan journalier",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Pourquoi une pluviométrie mesurée de 12 mm ne vaut-elle pas toujours 12 mm efficaces ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La hauteur brute est toujours en mètres"
+        },
+        {
+          "id": "b",
+          "text": "Une fraction peut être interceptée ou ruisseler avant d’entrer dans le réservoir"
+        },
+        {
+          "id": "c",
+          "text": "Le Kc multiplie obligatoirement la pluie par deux"
+        }
+      ],
+      "answer": "b",
+      "explanation": "L’entrée efficace distingue la hauteur reçue de celle entrée dans le volume suivi.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Six lignes portent 40 goutteurs chacune. Combien sont ouverts au total ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "46"
+        },
+        {
+          "id": "b",
+          "text": "240"
+        },
+        {
+          "id": "c",
+          "text": "4 060"
+        }
+      ],
+      "answer": "b",
+      "explanation": "6 × 40 = 240.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "300 émetteurs de 1,2 L/h donnent quel débit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "250 L/h"
+        },
+        {
+          "id": "b",
+          "text": "301,2 L/h"
+        },
+        {
+          "id": "c",
+          "text": "360 L/h"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le nombre actif multiplie le débit de chaque émetteur.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "600 L/h sur 300 m² représentent quelle intensité ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 mm/h"
+        },
+        {
+          "id": "b",
+          "text": "0,5 mm/h"
+        },
+        {
+          "id": "c",
+          "text": "20 mm/h"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Divise le débit par la surface de référence.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Pour une dose brute de 4,5 mm sur 160 m², quel volume en litres ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "72 L"
+        },
+        {
+          "id": "b",
+          "text": "720 L"
+        },
+        {
+          "id": "c",
+          "text": "35,56 L"
+        }
+      ],
+      "answer": "b",
+      "explanation": "4,5 × 160 = 720 L.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "À 480 L/h, combien de temps pour 1 200 L ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 h 48"
+        },
+        {
+          "id": "b",
+          "text": "4 h"
+        },
+        {
+          "id": "c",
+          "text": "2 h 30"
+        }
+      ],
+      "answer": "c",
+      "explanation": "1 200 / 480 = 2,5 h.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "Deux secteurs de 430 et 370 L/h, capacité 780 L/h. Que conclure ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ils dépassent la capacité ensemble"
+        },
+        {
+          "id": "b",
+          "text": "Ils fonctionnent ensemble car chacun est sous 780"
+        },
+        {
+          "id": "c",
+          "text": "Seul celui de 370 fonctionne seul"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le débit simultané de 800 L/h excède 780 L/h.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Une chute de pression apparaît en fin de ligne. Quelle information recueillir ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La seule couleur de la gaine"
+        },
+        {
+          "id": "b",
+          "text": "La pression dynamique et les débits aux différentes positions"
+        },
+        {
+          "id": "c",
+          "text": "Le Kc à la prochaine floraison"
+        }
+      ],
+      "answer": "b",
+      "explanation": "La perte de charge se constate en fonctionnement et peut réduire l’uniformité.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "intermediaire",
+      "prompt": "L’eau est concentrée sur 50 m² parmi 100 m² cultivés. Quel volume donne une dose moyenne de 8 mm sur les 100 m² ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "400 L"
+        },
+        {
+          "id": "b",
+          "text": "50 L"
+        },
+        {
+          "id": "c",
+          "text": "800 L"
+        }
+      ],
+      "answer": "c",
+      "explanation": "La dose moyenne s’applique à la surface cultivée totale.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "avance",
+      "prompt": "La fiche donne un espacement de 0,30 m. Pour compter les émetteurs d’une courte ligne, que vérifier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le premier et dernier emplacement sur la longueur utile"
+        },
+        {
+          "id": "b",
+          "text": "Le seul diamètre du bulbe"
+        },
+        {
+          "id": "c",
+          "text": "La valeur de la RU régionale"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les limites de la zone réellement équipée changent le nombre entier.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
+    },
+    {
+      "id": "uc3b-drill-irrigation-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Amendements, fertilisation et irrigation",
+      "concept": "debit duree",
+      "type": "single-choice",
+      "difficulty": "facile",
+      "prompt": "Trois secteurs successifs à densité égale demandent 45 min chacun. Quel temps total ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 h 35"
+        },
+        {
+          "id": "b",
+          "text": "2 h 15"
+        },
+        {
+          "id": "c",
+          "text": "45 min"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Trois fois 45 min donnent 135 min.",
+      "reference": {
+        "title": "Revoir la section du cours",
+        "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
+      }
     }
   ]
 }

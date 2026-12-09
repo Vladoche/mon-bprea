@@ -1,5 +1,5 @@
 import { renderBreadcrumbs } from '../breadcrumbs.js';
-import { historicalLessons, courseLink } from '../content.js';
+import { findCourse, courseLink } from '../content.js';
 import { getAuthService } from '../auth-service.js';
 import { getSupabaseClient } from '../supabase-client.js';
 import { subscribePrivacy } from '../privacy-events.js';
@@ -15,8 +15,11 @@ const labels = {
 const statusNames = { active: 'En cours', abandoned: 'Abandonné', finished: 'Terminé' };
 const groups = {
   PHY: 'Physique du sol', BIO: 'Biologie du sol', CHI: 'Chimie du sol', DIA: 'Diagnostic',
+  BAS: 'Chaulage', HUM: 'Amendements organiques', N: 'Azote', PK: 'Phosphore et potassium',
+  HYD: 'Bilan hydrique', IRR: 'Irrigation',
 };
-const bulletinByStep = { lecture: [0, 3], texture: [1], structure: [0, 1], biologie: [2], humus: [1, 2], chimie: [3, 4], synthese: [0] };
+const bulletinByStep = { lecture: [0, 3], texture: [1], structure: [0, 1], biologie: [2], humus: [1, 2], chimie: [3, 4], synthese: [0],
+  bases: [5], 'apport-organique': [6], azote: [6, 7], phosphopotasse: [4, 6, 8], eau: [9], irrigation: [10], plan: [0] };
 const clean = value => String(value ?? '').replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const number = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 4 });
@@ -35,7 +38,7 @@ function pageMarkup(selected, course) {
     ${renderBreadcrumbs('agronomy')}
     <div class="learning-cover"><div class="learning-cover-copy">
       <h1>Entraînement agronomique</h1>
-      <p>Observe un sol, interprète ses analyses et construis un diagnostic pour une parcelle maraîchère.</p>
+      <p>Interprète les analyses d’une parcelle maraîchère, puis construis son plan d’amendement, de fertilisation et d’irrigation.</p>
       ${course ? `<a class="text-link" href="${courseLink(course.id, { fromHistorical: true })}">Revenir au cours · ${clean(course.title)}</a>` :
         '<a class="text-link" href="uc.html?id=uc3">Retrouver les cours de l’UC3</a>'}
     </div></div>
@@ -105,7 +108,18 @@ function feedbackMarkup(results, step) {
       <p>${clean(result.message)}${result.expected !== undefined ? ` <span>Repère du corrigé : ${clean(display(result.expected))}.</span>` : ''}</p>
     </li>`).join('')}</ul>
     <h4>Corrigé argumenté</h4><p>${clean(step.correction)}</p>
+    ${step.summary ? `<table><caption>Plan d’intervention de référence</caption><thead><tr><th scope="col">Poste</th><th scope="col">Décision ou quantité</th></tr></thead><tbody>${step.summary.map(item => `<tr><th scope="row">${clean(item.label)}</th><td>${clean(display(item.value))}${item.unit ? ` ${clean(item.unit)}` : ''}</td></tr>`).join('')}</tbody></table>` : ''}
     ${step.rubric?.length ? `<h4>Grille d’autoévaluation</h4><ul>${step.rubric.map(item => `<li>${clean(item)}</li>`).join('')}</ul>` : ''}`;
+}
+
+function waterFields(fields, answers) {
+  const initial = fields.filter(field => !/-\d+$/.test(field.id));
+  const daily = fields.filter(field => /-\d+$/.test(field.id));
+  const rows = Array.from({ length: daily.length / 3 }, (_, index) => daily.slice(index * 3, index * 3 + 3));
+  return `<div class="ag-fields">${initial.slice(0, 3).map(field => fieldMarkup(field, answers[field.id])).join('')}</div>
+    <div class="ag-daily" tabindex="0" role="region" aria-label="Bilan journalier, défilement horizontal si nécessaire"><table><caption>Bilan journalier à compléter (mm)</caption><thead><tr><th scope="col">Jour</th><th scope="col">Demande</th><th scope="col">Drainage</th><th scope="col">Stock final</th></tr></thead><tbody>
+    ${rows.map((row, index) => `<tr><th scope="row">${index + 1}</th>${row.map(field => `<td>${fieldMarkup(field, answers[field.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="ag-fields">${initial.slice(3).map(field => fieldMarkup(field, answers[field.id])).join('')}</div>`;
 }
 
 function stageMarkup(draft, persistent, caseReady) {
@@ -122,9 +136,11 @@ function stageMarkup(draft, persistent, caseReady) {
     ${snapshot.bulletin.length ? '<a href="#ag-bulletin" class="text-link" data-bulletin-link>Consulter les données</a>' : ''}
     ${draft.step === 'texture' || snapshot.familyId === 'PHY03' ? '<a href="#triangle-textures" data-triangle-link class="text-link">Ouvrir le triangle des textures</a>' : ''}
     <form data-answers>
-      <div class="ag-fields">${step.fields.map(field => fieldMarkup(field, answers[field.id])).join('')}</div>
+      ${step.id === 'eau' && step.fields.some(field => field.id === 'water-drain-1') ? waterFields(step.fields, answers) : `<div class="ag-fields">${step.fields.map(field => fieldMarkup(field, answers[field.id])).join('')}</div>`}
       <div class="ag-actions">
         <button type="submit" class="btn btn-surface btn-surface--accent">Vérifier cette étape</button>
+        ${persistent && index >= 7 && snapshot.steps.slice(0, index).some(previous => corrections[previous.id]) ?
+          '<button type="submit" class="btn btn-surface" data-corrected-inputs>Vérifier avec les reports corrigés</button>' : ''}
         ${index > 0 ? `<button type="button" class="btn btn-surface" data-step="${snapshot.steps[index - 1].id}">Étape précédente</button>` : ''}
         ${index + 1 < snapshot.steps.length ? `<button type="button" class="btn btn-surface" data-step="${snapshot.steps[index + 1].id}">Étape suivante</button>` :
           persistent && caseReady && draft.status === 'active' ? '<button type="button" class="btn btn-surface" data-finish>Terminer le diagnostic</button>' : ''}
@@ -142,8 +158,10 @@ function stageMarkup(draft, persistent, caseReady) {
 
 export function initAgronomy(root) {
   const params = new URLSearchParams(location.search);
+  const historical = params.get('version') === 'uc3a-1';
   const initialFamily = AGRONOMY_FAMILIES.some(item => item.id === params.get('famille')) ? params.get('famille') : 'PHY01';
-  const course = historicalLessons.find(lesson => lesson.unit === 'uc3' && lesson.id === params.get('cours'));
+  const requestedCourse = findCourse(params.get('cours'));
+  const course = requestedCourse?.unit === 'uc3' ? requestedCourse : null;
   root.innerHTML = pageMarkup(initialFamily, course);
   bindTriangle(root);
 
@@ -296,7 +314,7 @@ export function initAgronomy(root) {
       setupStatus.textContent = '';
       if (family.value === diagnostic) {
         if (!space) { setupStatus.textContent = 'La source du brouillon doit être vérifiée pour ouvrir le diagnostic complet.'; return; }
-        const snapshot = generateAgronomy(family.value, level.value, value);
+        const snapshot = generateAgronomy(family.value, level.value, value, { historical });
         const previous = Object.values(space.drafts).find(draft =>
           draft.snapshot.id === snapshot.id && draft.snapshot.version === snapshot.version && draft.status !== 'abandoned');
         if (previous) { openEditor(previous, space, previous.revision); return; }
@@ -334,7 +352,18 @@ export function initAgronomy(root) {
     if (!editor || !event.target.matches('[data-answers]')) return;
     event.preventDefault();
     const draft = editor.draft;
-    draft.corrections[draft.step] = evaluateAgronomyStep(draft.snapshot, draft.step, draft.answers);
+    const usingReference = event.submitter?.hasAttribute('data-corrected-inputs');
+    const answers = { ...draft.answers };
+    if (usingReference) {
+      const current = draft.snapshot.steps.findIndex(step => step.id === draft.step);
+      for (const stage of draft.snapshot.steps.slice(0, current)) {
+        if (!draft.corrections[stage.id]) continue;
+        for (const field of stage.fields) {
+          if (field.type === 'number' && answers[field.id] !== undefined) answers[field.id] = String(field.expected);
+        }
+      }
+    }
+    draft.corrections[draft.step] = evaluateAgronomyStep(draft.snapshot, draft.step, answers);
     renderEditor('[data-feedback]');
     save();
   });

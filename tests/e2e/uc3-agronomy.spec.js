@@ -4,7 +4,7 @@ import { generateAgronomy } from '../../assets/agronomy/engine.js';
 import { accounts, createCourseQuizAPI } from './course-quiz-api.js';
 
 const prefix = '/mon-bprea/';
-const caseRoute = prefix + 'agronomie.html?famille=DIA02';
+const caseRoute = prefix + 'agronomie.html?famille=DIA02&version=uc3a-1';
 const saved = page => expect(page.locator('[data-save]')).toContainText('Brouillon enregistré sur cet appareil.');
 const stepHeading = page => page.locator('[data-step-heading]');
 const answers = page => page.locator('[data-answers]');
@@ -57,7 +57,7 @@ test('parcourt les sept étapes, reprend réponses et corrections, abandonne pui
   await expect(page.locator('#ag-bulletin')).not.toContainText(/Indice de battance|Taux de saturation|Stock de matière organique/i);
   const steps = page.getByRole('list', { name: 'Étapes du diagnostic' }).getByRole('button');
   await expect(steps).toHaveCount(7);
-  const fixture = generateAgronomy('DIA02', 'fundamentals', 42);
+  const fixture = generateAgronomy('DIA02', 'fundamentals', 42, { historical: true });
   for (const [index, stage] of fixture.steps.entries()) {
     await steps.nth(index).press('Enter');
     await expect(stepHeading(page)).toBeFocused();

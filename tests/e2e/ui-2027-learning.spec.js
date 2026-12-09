@@ -66,13 +66,13 @@ test('PR3 : sept UC/UCARE, vrais cours, chapitres, ressources et cinq états vid
 test('PR3 : progression locale fiable et ouverture seule sans complétion', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'uc3-cours-sol-bilan-humique': { done: true } })));
   await scene(page, `${prefix}uc.html?id=uc3`);
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 5 cours terminés · 20 %');
-  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 20);
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 11 cours terminés · 9 %');
+  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 9);
   await expect(page.locator('[data-course-card-state="uc3-cours-sol-bilan-humique"]')).toHaveText('Terminé');
   await page.getByRole('link', { name: lessons[0].title, exact: true }).click();
   await expect(page.locator('#mark-done')).not.toBeChecked();
   await page.goBack();
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 5 cours terminés · 20 %');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 11 cours terminés · 9 %');
 });
 
 test('PR3 : progression indisponible explicite et contrôle désactivé avec raison', async ({ page }) => {
@@ -223,7 +223,7 @@ test('PR3 : compte connecté, sauvegarde en erreur puis reprise sans succès fic
   await page.locator('#mark-done').check(); await synced(page);
   expect(api.courses.get(`${accounts.A.id}:matiere-organique`).done).toBe(true);
   await scene(page, `${prefix}uc.html?id=uc3`); await synced(page);
-  await expect(page.locator('[data-unit-progress-label]')).toHaveText('0 / 5 cours terminés · 0 %');
+  await expect(page.locator('[data-unit-progress-label]')).toHaveText('0 / 11 cours terminés · 0 %');
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
 });
 
@@ -286,7 +286,7 @@ test('PR3 : cinq largeurs, texte 200 %, tableaux isolés et ordre mobile', async
           if (width === 320) {
             for (const table of await tables.all()) {
               await expect(table).toHaveAttribute('tabindex', '0');
-              if (await table.evaluate(node => node.scrollWidth > node.clientWidth)) {
+              if (await table.isVisible() && await table.evaluate(node => node.scrollWidth > node.clientWidth)) {
                 await table.focus();
                 const before = await table.evaluate(node => node.scrollLeft);
                 await page.keyboard.press('ArrowRight');

@@ -1,9 +1,11 @@
+import { interventionStepIds } from './intervention-diagnostic.js';
 import { createScopedRepository, readScopedSnapshot } from '../personal-idb.js';
 import { personalScope, uuidPattern } from '../drill-personal-store.js';
 
 export const AGRONOMY_DRAFTS_DB = 'mon-bprea-agronomy-drafts-v1';
 export const draftLimit = 8;
 const stepIds = ['lecture', 'texture', 'structure', 'biologie', 'humus', 'chimie', 'synthese'];
+const stepIdsByVersion = { 'uc3a-1': stepIds, 'uc3b-1': [...stepIds, ...interventionStepIds] };
 const statuses = ['active', 'abandoned', 'finished'];
 const fieldTypes = ['number', 'choice', 'text'];
 const resultStatuses = ['correct', 'incorrect', 'conversion', 'propagated', 'self-assess', 'missing'];
@@ -55,18 +57,22 @@ export function agronomyScope(state, configuration, { origin, path }) {
 }
 
 function validSnapshot(snapshot) {
-  return object(snapshot) && plainText(snapshot.id, 180) && snapshot.familyId === 'DIA02' &&
+  const expectedSteps = stepIdsByVersion[snapshot?.version];
+  return Array.isArray(expectedSteps) && object(snapshot) && plainText(snapshot.id, 180) && snapshot.familyId === 'DIA02' &&
     ['fundamentals', 'application', 'advanced'].includes(snapshot.levelId) &&
-    snapshot.version === 'uc3a-1' && typeof snapshot.seed === 'string' && /^\d{1,10}$/.test(snapshot.seed) &&
+    typeof snapshot.seed === 'string' && /^\d{1,10}$/.test(snapshot.seed) &&
     Number(snapshot.seed) <= 0xffffffff && plainText(snapshot.title, 220) &&
     object(snapshot.scenario) && Array.isArray(snapshot.bulletin) && snapshot.bulletin.length <= 16 &&
     snapshot.bulletin.every(group => plainText(group?.title, 160) && Array.isArray(group.rows) && group.rows.length <= 60 &&
       group.rows.every(row => plainText(row?.label, 240) && (plainText(row.value) || Number.isFinite(row.value)) &&
         (row.unit === undefined || plainText(row.unit, 80)))) &&
-    Array.isArray(snapshot.steps) && snapshot.steps.length === stepIds.length &&
-    snapshot.steps.every((step, index) => step?.id === stepIds[index] && plainText(step.title, 160) &&
+    Array.isArray(snapshot.steps) && snapshot.steps.length === expectedSteps.length &&
+    snapshot.steps.every((step, index) => step?.id === expectedSteps[index] && plainText(step.title, 160) &&
       plainText(step.instructions) && plainText(step.correction) &&
       (step.rubric === undefined || Array.isArray(step.rubric) && step.rubric.length <= 20 && step.rubric.every(item => plainText(item))) &&
+      (step.summary === undefined || Array.isArray(step.summary) && step.summary.length <= 20 &&
+        step.summary.every(row => plainText(row?.label, 240) && (plainText(row.value) || Number.isFinite(row.value)) &&
+          (row.unit === undefined || plainText(row.unit, 80)))) &&
       Array.isArray(step.fields) && step.fields.length > 0 && step.fields.length <= 30 && step.fields.every(validField));
 }
 
@@ -74,7 +80,7 @@ function validateDraft(draft, key = draft?.id) {
   if (!object(draft) || draft.id !== key || !uuidPattern.test(key) ||
       !Number.isSafeInteger(draft.revision) || draft.revision < 1 ||
       !Number.isFinite(Date.parse(draft.modifiedAt)) || !validSnapshot(draft.snapshot) ||
-      !stepIds.includes(draft.step) || !statuses.includes(draft.status) ||
+      !draft.snapshot.steps.some(step => step.id === draft.step) || !statuses.includes(draft.status) ||
       !object(draft.answers) || !object(draft.corrections)) throw invalidDraft();
   const byStep = new Map(draft.snapshot.steps.map(step => [step.id, new Set(step.fields.map(field => field.id))]));
   const fields = new Set(draft.snapshot.steps.flatMap(step => step.fields.map(field => field.id)));

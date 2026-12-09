@@ -1,4 +1,4 @@
-# Sources agronomiques du lot UC3-A
+# Sources agronomiques des lots UC3-A et UC3-B
 
 Mon BPREA propose des exercices de révision indépendants. Les bulletins, parcelles, mesures et observations du module sont fictifs. Les sources sont identifiées par leur titre et leur pagination PDF. Les scans, liens privés, photographies et renseignements sur les exploitations des bulletins restent dans le corpus de travail.
 
@@ -82,7 +82,80 @@ La banque botanique intégrée `assets/botanical-bank.json` ne référence pas c
 - Le réservoir utile dépend notamment de la texture, des éléments grossiers, de l’épaisseur et de la capacité en eau de chaque horizon prospecté. Le chapitre introduit le rôle de la profondeur réellement explorée. [GIS Sol, *Réservoir utile des sols*](https://gissol.hub.inrae.fr/donnees-et-outils/donnees/reservoir-utile-des-sols).
 - La décomposition, la protection des matières organiques à l’intérieur des agrégats et leurs associations avec les surfaces minérales participent à des dynamiques de stockage différentes. Le rapport IndiquaSols présente le recours conjoint aux indicateurs biologiques, physiques et chimiques selon les fonctions du sol étudiées. [INRAE, *Stocker du carbone dans les sols français*, chap. 2](https://www.inrae.fr/sites/default/files/pdf/Rapport%20Etude%204p1000.pdf#page=56) · [INRAE, *Préserver la qualité des sols*, rapport IndiquaSols](https://depe.hub.inrae.fr/Media/a-etudes/rapport-indiquasols).
 
-## Lots suivants
+## UC3-B · Amendements, fertilisation et eau
 
-- **UC3-B.** Approfondir les étapes 7–8 de la Méthode. Traiter les choix et doses d’amendements humiques ou basiques, la fertilisation et l’irrigation à partir des sections correspondantes du Récapitulatif et des supports `UC3_ConduiteIrrigation.pdf` et `UC3_ExerciceIrrigation.pdf`.
+Le programme du CFPPA définit les thèmes. Les algorithmes et coefficients fictifs de Mon BPREA ont une unité, un périmètre et une fenêtre explicites. Le registre conserve les références textuelles et les numéros de page des originaux de travail.
+
+| Original | Repères et emploi |
+| --- | --- |
+| `Introduction à l’agronomie.odt` | Partie physique, rétention et eau accessible. Partie biologique, transformations du carbone, bilan et conditions de décomposition. |
+| `UC3_Menu.pdf` | P. 1, parties 4 à 6. P. 2, triangle de texture, comparé à la p. 7 du support d’irrigation. |
+| `UC3_ExerciceRecap.pdf` | P. 3, tableau BEB et VN, magnésium et ordre des opérations. P. 4, P–K, bilan azoté, culture, données d’irrigation. |
+| `UC3_MethodeAmendementsHumiques.pdf` | P. 2–4, étapes 1–6. P. 5, étape 7. P. 6–7, K1, ISMO, teneurs de MO sèche sur brut et étape 8. |
+| `UC3_ConduiteIrrigation.pdf` | BLE–CIVAM et Jean-François Bouchy, 2011. P. 4–7, définitions, triangle et réserve. P. 8–14, cultures, stades, ETP et coefficients. P. 15–18, matériel, mesures et organisation. [Édition publique](https://www.latelierpaysan.org/IMG/pdf/76819159.pdf). |
+| `UC3_ExerciceIrrigation.pdf` | P. 1, questions 1–10. P. 2, questions 11–24. La matrice en reprend les compétences avec des énoncés originaux. |
+| `UC3_AnalyseExemple1.pdf`, `UC3_AnalyseExemple2.pdf`, `UC3_AnalyseExemple3.pdf` | Conventions des bulletins déjà qualifiées en UC3-A : méthode d’extraction, teneurs, charges, réserves et niveaux souhaitables. Les bulletins UC3-B utilisent des données fictives. |
+| `UC3_Lexique.pdf` et `UC3_FicheEvaluation.pdf` | Repères de vocabulaire du sol. Les attendus C3.1 et C3.2 orientent vers une production argumentée, l’observation des écarts et l’adaptation des interventions. |
+
+### Méthodes, bases et divergences UC3-B
+
+| Sujet | Convention et statut |
+| --- | --- |
+| Besoin en bases | Le scan de la p. 3 imprime **BEB**, alors que le cahier des charges transcrivait « BHB ». La surface de 1 000 m² est celle de la question. La base surfacique du tableau, son horizon de calcul et sa masse de terre restent à confirmer. Les exercices fournissent le besoin en kg équivalent CaO/ha et les caractéristiques du lot. Les cases 10, 11, 16, 17 de CEC et +0,5 ou +1 de pH sont des repères de lecture sans interpolation. [COMIFER, *Le chaulage, des bases pour le raisonner*, version 2, p. 103](https://comifer.asso.fr/wp-content/uploads/2023/03/brochure_chaulage-maj-2012_chaulage-lt.pdf#page=103) · [COMIFER, définition de la VN](https://comifer.asso.fr/ressources-documentaires/glossaire/). |
+| Amendements humiques | La démarche en huit étapes revient au support. Le K1 multiplie la MO sèche sur brut dans le calcul pédagogique. Le récapitulatif p. 3 écrit « 20 % MS ». La Méthode p. 7 exprime sa propre table en MO sèche sur brut. La fixture retient explicitement 20 % de MO sèche sur brut. Elle ne sert pas de corrigé de la fiche du centre. Le K1 et l’ISMO ont des protocoles distincts. [INRAE QualiAgro, bilan humique des épandages](https://valor-pro.hub.inrae.fr/les-sites-experimentaux/qualiagro-isc/site-web-qualiagro/efficacite-agronomique/matieres-organiques-du-sol/approche-du-bilan-humique-des-epandages). |
+| Azote | Le récapitulatif p. 4 identifie reliquat, précédent salade, fumier ancien et récent, culture intermédiaire et ancienne prairie. Les tables et la base de certains nombres restent à confirmer. Écriture additive pédagogique inspirée de la conservation du N minéral, avec ouverture avant implantation et postes nets sur cette période. Les coefficients sont fournis, et les effets déjà inclus dans le reliquat ou un autre poste restent comptés une seule fois. [COMIFER 2013, équation générale, p. 21](https://comifer.asso.fr/wp-content/uploads/2015/03/BROCHURE_AZOTE_20130705web.pdf#page=21) · [COMIFER, postes du bilan](https://comifer.asso.fr/ressources-documentaires/bilan-azote-et-besoins-des-cultures/postes-du-bilan-previsionnel-d-azote/). |
+| Règles azote et AB | Le référentiel régional du 29 juillet 2025, applicable à compter du 8 août 2025 d’après la DREAL, prévoit une méthode du plafond pour les cultures maraîchères en zone vulnérable (annexe 4.1). Le bilan du module ne remplace pas ce référentiel. Règles d’emploi en AB à vérifier sur la catégorie, l’origine et les conditions du produit. Références consultées le 9 décembre 2026. [DREAL Nouvelle-Aquitaine](https://www.nouvelle-aquitaine.developpement-durable.gouv.fr/le-referentiel-regional-na-de-mise-en-oeuvre-de-l-a15285.html) · [Programme d’actions national, modification du 30 janvier 2023](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047106562) · [Règlement (UE) 2021/1165](https://eur-lex.europa.eu/legal-content/fr/ALL/?uri=CELEX%3A32021R1165) · [Modification (UE) 2025/973](https://eur-lex.europa.eu/legal-content/FR/ALL/?uri=CELEX%3A32025R0973). |
+| Phosphore et potassium | Récapitulatif p. 4 : plafond de 250 unités dans son cas, rétrogradation non fournie, lixiviation K donnée à 10 %, CAU de 1, et analyse plus apport du fumier. Les bases P/K ou oxydes et l’ordre de calcul du redressement restent à confirmer. La grille fictive prend en compte le niveau analytique et fournit un multiplicateur d’exportations pour comparer différentes stratégies. La dose de référence est sur la même base que les crédits organiques. La conversion d’une teneur en masse ne fournit pas directement une dose. [COMIFER, *La fertilisation phosphatée et potassique*, critères de teneur et d’exigence, p. 14](https://comifer.asso.fr/wp-content/uploads/2015/03/Fertilisation-phosphatee-et-potassique.pdf#page=14). |
+| RU et RFU | La p. 7 du support donne des mm/cm de terre fine. Les coefficients sont attachés aux identifiants géométriques du triangle. Les deux cases argilo-sableuses diffèrent (1,70 et 1,50). La case des terres argileuses lourdes reste vide. La fraction de terre fine dans le modèle est **volumique**, fournie par le cas. La RFU à 60 % est une approximation. Le module calcule 48,6 mm pour 1,62 × 30 et 29,16 mm de RFU sans arrondi intermédiaire à 60 %. |
+| ETP, ETPS, ETR, ETc | Le vocabulaire ETR = K × ETP décrit la demande dans le support. La FAO distingue ETc en conditions standard et consommation sous stress. ETPS désigne l’ETP sous serre ; 80 % de l’extérieur est un exemple de facteur d’abri appliqué une seule fois lorsque spécifié. La ligne p. 7 faisant passer 4,75 à 5,94 par multiplication par 0,80 ne correspond pas au calcul indiqué. Diviser par 0,80 donne cet ordre de grandeur si le facteur s’applique à la demande ; la convention exacte reste ambiguë. [FAO 56, introduction](https://www.fao.org/4/x0490e/x0490e04.htm) · [FAO 56, chapitre 8, bilan et stress](https://www.fao.org/4/x0490e/x0490e0e.htm). |
+| Stades et références | Le [référentiel versionné](../../assets/agronomy/irrigation-reference.js) garde le contexte et la page. Pour la carotte, l’exercice inclut la frontière du stade crayon dans le repère à 0,7. Le tableau p. 14 imprime pour tomate sous serre en croissance une plage incohérente se terminant par 9. La fiche p. 12 permet de retenir la plage 0,5–0,9 à ce stade. Pour l’aubergine, la fiche p. 13 explicite la frontière de stade que le tableau p. 14 résume. La fiche épinard guide l’observation sans valeur numérique. |
+| Bilan hydrique | Stock d’eau disponible borné par la RU, pluie efficace avant drainage, entrées avant consommation du jour. Tout excès au-dessus de la RU draine et toute demande dépassant le stock est comptée comme non satisfaite. Une évolution de l’enracinement se traite par bilan successif avec stock qualifié dans le nouvel horizon. Le modèle d’exercice ne prescrit pas de retour systématique à la capacité au champ. |
+| Irrigation | Le tensiomètre renseigne sur la tension matricielle ; une relation de rétention est nécessaire pour estimer la teneur volumique. Les pressions, débits et espacements historiques décrivent des montages donnés. Le diagnostic utilise des caractéristiques fictives et vérifie débit, secteurs et fenêtre. Il ne modélise pas les pertes de charge. |
+
+### Couverture pédagogique UC3-B
+
+| Compétence | Cours et sections | Exemple ou question | Familles et diagnostic | Vérification |
+| --- | --- | --- | --- | --- |
+| Évaluer l’acidité, choisir le produit, convertir le BEB | [Chaulage](../../cours.html?id=uc3-cours-chaulage#besoin-en-bases), sections `acidification-tampon`, `besoin-en-bases`, `vn-produit`, `calendrier-chaulage` | Cas de chantier fractionné et QCM 8–25 | BAS01–03 et DIA02 étape 8 | Fixture 300 kg équiv. CaO, 500 kg produit. |
+| Sélectionner une MO, chiffrer la dose et reporter NPK | [Apports organiques](../../cours.html?id=uc3-cours-apports-organiques#calcul-dose-organique), étapes 7–8, sections `fiche-organique`, `calcul-dose-organique` | Comparaison de deux fiches, quatre cas dont limitation P, QCM 9–20 | HUM01–03 et DIA02 étape 9 | Fixture 115 kg de déficit, 2 300 kg bruts, conversions, charges et crédit. |
+| Expliquer les flux N et organiser la fertilisation | [Azote](../../cours.html?id=uc3-cours-azote#bilan-previsionnel-n), sections `azote-plante-cycle`, `besoins-exportations`, `engrais-azotes` | Bilan avec N récent, ancien, couvert et prairie, QCM 8–30 | N01–04 et DIA02 étape 10 | Fixtures de bilan, immobilisation, manque, excédent, conversion. |
+| Lire P et K, aller du bulletin au complément | [P et K](../../cours.html?id=uc3-cours-phosphore-potassium#bulletin-et-grille-pk), sections `oxydes-et-engrais`, `exemples-pk` | Méthodes d’analyse incompatibles, impasse, excédent de composé, QCM 11–25 | PK01–04 et DIA02 étape 11 | Crédit organique conservé, calcul sur bases d’oxydes et masses commerciales. |
+| Gérer le réservoir et la demande | [Bilan hydrique](../../cours.html?id=uc3-cours-bilan-hydrique#bilan-journalier) | Calcul de réserve à deux horizons, cinq jours sans stress, cas de drainage, QCM 1–30 | HYD01–04 et DIA02 étape 12 | Fixtures RU/RFU, demandes, drainage, manque, nette et brute. |
+| Dimensionner et piloter le matériel | [Irrigation](../../cours.html?id=uc3-cours-irrigation#debit-duree) | Tours par secteurs, contraintes de fenêtre et répartition, QCM 1–25 | IRR01–03 et DIA02 étapes 13–14 | Fixture 384 L/h, 3,2 mm/h, 960 L et 2 h 30. |
+
+Les fixtures et contrôles déterministes se trouvent dans [uc3b-interventions.test.js](../../tests/unit/uc3b-interventions.test.js). Le navigateur couvre les parcours dans [uc3b-interventions.spec.js](../../tests/e2e/uc3b-interventions.spec.js).
+
+### Matrice des 24 points du support d’exercice d’irrigation
+
+Les numéros du QCM correspondent au fichier du cours, dans l’ordre des questions. BH désigne « Besoins en eau et bilan hydrique », IR « Matériel, dimensionnement et pilotage de l’irrigation ».
+
+| Point du support | Compétence reformulée | Cours · ancre | QCM | Entraînement |
+| ---: | --- | --- | ---: | --- |
+| 1 | Décider à partir d’un réservoir suivi | BH · `decision-hydrique` | 29 | HYD03 |
+| 2 | Adapter l’apport au développement | BH · `evapotranspiration-et-stade` | 19 | HYD02, IRR01 |
+| 3 | Définir et limiter une stratégie de déficit | BH · `evapotranspiration-et-stade` | 20 | HYD04 |
+| 4 | Fractionner selon l’infiltration et le stade | BH · `decision-hydrique` | 30 | IRR03 |
+| 5 | Croiser bilan, profil et capteurs | IR · `mesures-terrain` | 14–15 | IRR03 |
+| 6 | Déterminer les postes de la journée | BH · `bilan-journalier` | 21 | HYD03 |
+| 7 | Lire l’ETP et sa base journalière | BH · `evapotranspiration-et-stade` | 12 | HYD02 |
+| 8 | Lire la marge avant épuisement de la RFU | BH · `ru-rfu-profondeur` | 9 | HYD01 |
+| 9 | Relier la RU au profil et aux unités | BH · `ru-rfu-profondeur` | 5–8 | HYD01 |
+| 10 | Adapter la réserve à la profondeur en carotte | BH · `ru-rfu-profondeur` | 8–10 | HYD01, DIA02 |
+| 11 | Chercher une donnée d’ETP représentative | BH · `evapotranspiration-et-stade` | 13 | HYD02 |
+| 12 | Piloter la couche de semis avec faible stockage | BH · `evapotranspiration-et-stade` | 19 | IRR01 |
+| 13 | Lire la convention ETR du support | BH · `evapotranspiration-et-stade` | 14 | HYD02 |
+| 14 | Choisir le Kc du contexte et du stade | BH · `evapotranspiration-et-stade` | 14–16 | HYD02 |
+| 15 | Lire la frontière du stade crayon | BH · `evapotranspiration-et-stade` | 15 | HYD02, DIA02 |
+| 16 | Appliquer une fois l’hypothèse d’abri | BH · `evapotranspiration-et-stade` | 16 | HYD02 |
+| 17 | Décrire un sol ressuyé avant passage | BH · `eau-dans-le-sol` | 2 | HYD03 |
+| 18 | Identifier la nouaison | BH · `evapotranspiration-et-stade` | 17 | HYD02 |
+| 19 | Interpréter l’hygrométrie relative | BH · `evapotranspiration-et-stade` | 18 | IRR01 |
+| 20 | Organiser les cultures, secteurs et rotation | IR · `plan-et-rotation` | 19, 21 | IRR03 |
+| 21 | Comparer matériels et contraintes | IR · `systemes-irrigation` | 1–7 | IRR01 |
+| 22 | Examiner le débit et la filtration en localisé | IR · `systemes-irrigation` | 1, 3, 6 | IRR01, IRR02 |
+| 23 | Comparer Mankad et sprinkler sur fiche et terrain | IR · `systemes-irrigation` | 5 | IRR01 |
+| 24 | Combiner aspersion de levée et conduite localisée | IR · `plan-et-rotation` | 20 | IRR01, IRR03 |
+
+## Lot suivant
+
 - **UC3-C.** Reprendre `UC3_DiagnosticsMethodes.pdf`, les supports de durabilité et la fermoscopie. Préparer l’analyse globale, les documents de conduite et l’argumentation complète du carnet de bord et de l’évaluation UC3.
