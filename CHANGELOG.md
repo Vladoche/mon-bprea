@@ -9,12 +9,6 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
-- **Cours UC3 et UC4 approfondis**. Les 78 leçons donnent cinq cours
-  d’agronomie et neuf de comptabilité, avec sommaires, cas résolus et QCM
-  associés. Les archives conservent les URL, la progression et les QCM
-  d’origine. [PR #108](https://github.com/Vladoche/mon-bprea/pull/108) ·
-  [Relevé et qualification](docs/developpement/REFONTE-COURS-UC3-UC4.md).
-
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours
@@ -48,6 +42,16 @@ La version de l’application Windows reste propre à cet outil.
 - **Assainissement documentaire**. Guides d’exploitation et de cadrage renommés,
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
+
+## Publication Pages du 8 décembre 2026 — #76
+
+- **Cours UC3 et UC4 approfondis**. Les 78 leçons donnent cinq cours
+  d’agronomie et neuf de comptabilité, avec sommaires, cas résolus et QCM
+  associés. Les archives conservent les URL, la progression et les QCM
+  d’origine. [PR #108](https://github.com/Vladoche/mon-bprea/pull/108) ·
+  [Relevé et qualification](docs/developpement/REFONTE-COURS-UC3-UC4.md).
+
+[Publication Pages #76](https://github.com/Vladoche/mon-bprea/actions/runs/48127120670). Notice V1.7.
 
 ## Publication Pages du 8 décembre 2026 — #74
 
