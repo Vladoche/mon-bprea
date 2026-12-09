@@ -60,7 +60,7 @@ test('accès UC4, lecture différée, QCM et progression, entraînement ciblé e
   await page.getByRole('link', { name: 'Revenir au cours' }).click();
   await expect(page.locator('h1')).toHaveText('Inventaire, patrimoine et bilan d’ouverture');
   await page.goto(prefix + 'uc.html?id=uc3');
-  await expect(page.locator('.unit-syllabus .lesson-row')).toHaveCount(5);
+  await expect(page.locator('.unit-syllabus .lesson-row')).toHaveCount(11);
   await page.getByRole('link', { name: 'Matière organique, rapport C/N et bilan humique', exact: true }).click();
   await expect(page.locator('h1')).toHaveText('Matière organique, rapport C/N et bilan humique');
 });
