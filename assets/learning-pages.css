@@ -138,6 +138,6 @@
 
 .reading-body .course-example-lab{border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4)}
 .reading-body .course-example-lab form{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:end}
-.reading-body .course-example-lab input{display:block;max-width:100%;width:7rem;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line)}
+.reading-body .course-example-lab input{display:block;max-width:100%;width:7rem;font:inherit;color:var(--text);background:var(--color-surface);border:1px solid var(--line)}
 .reading-body .course-example-lab form p{flex-basis:100%;margin:0}
 .reading-body .course-lab-stocks meter{width:min(100%,12rem);vertical-align:middle}
