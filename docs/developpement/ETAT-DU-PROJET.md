@@ -18,12 +18,14 @@ La [refonte des cours UC3 et UC4](REFONTE-COURS-UC3-UC4.md) est publiée
 sur Pages depuis le 8 décembre 2026. Elle réunit
 cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
 
-Le [lot UC3-B, PR #110](https://github.com/Vladoche/mon-bprea/pull/110) prépare
-six cours supplémentaires et un diagnostic d’intervention en quatorze étapes.
+Le [lot UC3-B, PR #110](https://github.com/Vladoche/mon-bprea/pull/110) ajoute
+six cours et porte le diagnostic d’intervention à quatorze étapes. Il est servi
+par [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069).
 [Sources et couverture](SOURCES-AGRONOMIE-UC3.md#uc3-b--amendements-fertilisation-et-eau).
 
 | Repère | État vérifié |
 | --- | --- |
+| Référence de la publication Pages #77 | `f096381f31115696581c07f2d69ac53a98a8b720`, fusion de la [PR #110](https://github.com/Vladoche/mon-bprea/pull/110) sur `main` le 9 décembre 2026. |
 | Référence de la publication Pages #76 | `010c85fe22e9f75eda568de335377471155dfd94`, fusion de la [PR #108](https://github.com/Vladoche/mon-bprea/pull/108) sur main le 8 décembre 2026. |
 | Référence de la publication Pages #74 | `a50e5f9a718bd5efdf9f2c1ffba05a16285061e1`, fusion de la [PR #106](https://github.com/Vladoche/mon-bprea/pull/106) sur main le 8 décembre 2026. |
 | Référence du déploiement UC3-A | `e55b44f327d8dfd1a5924818fe814ab5584b5138`, fusion de la [PR #104](https://github.com/Vladoche/mon-bprea/pull/104) sur main le 7 décembre à 06:59:29 UTC. |
@@ -35,7 +37,8 @@ six cours supplémentaires et un diagnostic d’intervention en quatorze étapes
 
 | État | Périmètre vérifié au 9 décembre 2026 |
 | --- | --- |
-| **Déployé** | [Pages #76](https://github.com/Vladoche/mon-bprea/actions/runs/48127120670), le 8 décembre. Cinq cours UC3, neuf cours UC4, 313 questions corrigées et maintien des archives. Notice V1.7. Contrôles publics sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Déployé** | [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069), le 9 décembre. Onze cours UC3, 267 QCM actifs, 132 questions Drill UC3 et diagnostic en quatorze étapes. Notice V1.7. Recette publique Chromium sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Publication du 8 décembre** | [Pages #76](https://github.com/Vladoche/mon-bprea/actions/runs/48127120670), le 8 décembre. Cinq cours UC3, neuf cours UC4, 313 questions corrigées et maintien des archives. Notice V1.7. Contrôles publics sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
 | **Publication du 3 décembre** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
 | **Déployé** | [Pages #74](https://github.com/Vladoche/mon-bprea/actions/runs/48012254574), le 8 décembre. Examen UC4 les 28 et 29 janvier 2027 pour toute la promotion. Recette publique sur ordinateur et à 390 px. |
 | **Publication du 7 décembre** | [Pages #73](https://github.com/Vladoche/mon-bprea/actions/runs/47768900180), le 7 décembre. Agronomie et diagnostic de sol, [PR #104](https://github.com/Vladoche/mon-bprea/pull/104). 19 leçons, 57 questions de QCM, 72 questions Drill, 19 familles ciblées et un diagnostic en sept étapes. Notice V1.7. [Sources](SOURCES-AGRONOMIE-UC3.md) · [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3). |
@@ -93,11 +96,11 @@ Pages #74 sert les rubriques pédagogiques, le calendrier de formation et le Par
 | Module | État / dernier jalon majeur | Limites importantes | Référence |
 | --- | --- | --- | --- |
 | Navigation et accueil | Header/footer 2027, accueil panoramique ; #59–#61 | Reprise seulement depuis une activité datée fiable | [Navigation](../architecture/NAVIGATION.md) |
-| Mes cours | Sept UC/UCARE, progression réelle, anecdote après les UC ; #60 | 19 cours UC3 et 59 cours UC4 sur Pages | [Architecture](../architecture/ARCHITECTURE.md) |
+| Mes cours | Sept UC/UCARE, progression réelle, anecdote après les UC ; #60 | 11 cours approfondis UC3 et 9 cours approfondis UC4 sur Pages | [Architecture](../architecture/ARCHITECTURE.md) |
 | Pages UC | Quatorze chapitres de comptabilité UC4 sur Pages | Les 59 leçons sont accessibles sans compte | [Sources et conventions](SOURCES-COMPTABILITE-UC4.md) |
 | Lecture des cours | Sommaire interne et mise en page de lecture ; #63 | Textes et QCM UC4 chargés à la demande, complétion et persistance existantes | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | QCM | Présentation 2027 PR3 lot 2 fusionnée #65, contrats historiques conservés | La reprise datée repose sur les tentatives historisées | [Cours/QCM](../architecture/COURSE-QUIZ-SYNCHRONISATION-CLIENT.md) |
-| Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | 72 questions UC3 et 150 questions UC4 sur Pages | [Mode Drill](../architecture/MODE-DRILL.md) |
+| Drill | Dix exercices distincts par UC/semaine, brouillons et entraînements séparés | 132 questions UC3 et 150 questions UC4 sur Pages | [Mode Drill](../architecture/MODE-DRILL.md) |
 | Entraînement agronomique | 19 familles et diagnostic de sol complet | Huit brouillons locaux par espace, sur le navigateur utilisé | [Architecture](../architecture/ARCHITECTURE.md#entraînement-agronomique-uc3) |
 | Entraînement comptable | 53 familles ciblées et cas annuel v2 sur Pages | Brouillons dans le navigateur. Le cas v1 reste lisible et peut être prolongé sur une copie. | [Architecture](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4) |
 | Tableau de bord | Présentation 2027 fusionnée en PR3 lot 4 (#69), statistiques Drill et synthèse partagée | Les indicateurs portent sur les premières réponses validées. [Validation du lot 4](../validations/VALIDATION-UI-2027-PR3-LOT4.md) | [Dashboard](../architecture/DASHBOARD.md) |
