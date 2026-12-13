@@ -78,7 +78,7 @@ test('Mes cours : sept UC exactes, progression réelle, anecdote unique et sourc
       await expect(cards.nth(index).locator('progress')).toHaveCount(0);
     }
   }
-  await expect(unitProgress(page)).toHaveText('1 / 11 cours terminés · 9 %');
+  await expect(unitProgress(page)).toHaveText('1 / 17 cours terminés · 6 %');
   await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 9);
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression locale sur cet appareil');
   const fact = page.getByRole('region', { name: 'Tu savais que… ?' });
@@ -130,10 +130,10 @@ test('compte A/B : reprise datée, cache hors ligne et historique visiteur prés
   await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', 'cours.html?id=uc3-cours-sol-bilan-humique');
   await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('9 % des cours terminés');
   await page.goto(prefix + 'mes-cours.html'); await synced(page);
-  await expect(unitProgress(page)).toHaveText('1 / 11 cours terminés · 9 %');
+  await expect(unitProgress(page)).toHaveText('1 / 17 cours terminés · 6 %');
   api.authOffline = true; api.restOffline = true;
   await page.reload();
-  await expect(unitProgress(page)).toHaveText('1 / 11 cours terminés · 9 %');
+  await expect(unitProgress(page)).toHaveText('1 / 17 cours terminés · 6 %');
   await expect(page.locator('.course-quiz-notice')).toBeVisible();
   api.authOffline = false; api.restOffline = false;
   await page.evaluate(async email => { const app = new URL(document.querySelector('script[type="module"][src]').src); const url = new URL('./auth-service.js', app); url.search = app.search; const auth = await (await import(url.href)).getAuthService(); await auth.signOut(); await auth.signIn(email, 'synthetic-password'); }, accounts.B.email);
@@ -141,7 +141,7 @@ test('compte A/B : reprise datée, cache hors ligne et historique visiteur prés
   await expect(unitProgress(page)).toContainText('0 %');
   await expect(page.locator('[data-course-resume-label]')).toHaveText('Découvrir ce cours');
   await page.evaluate(async email => { const app = new URL(document.querySelector('script[type="module"][src]').src); const url = new URL('./auth-service.js', app); url.search = app.search; const auth = await (await import(url.href)).getAuthService(); await auth.signOut(); await auth.signIn(email, 'synthetic-password'); }, accounts.A.email);
-  await synced(page); await expect(unitProgress(page)).toHaveText('1 / 11 cours terminés · 9 %');
+  await synced(page); await expect(unitProgress(page)).toHaveText('1 / 17 cours terminés · 6 %');
   await expect(page.locator('[data-course-resume-label]')).toHaveText('Reprendre ce cours');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBe(raw);
 });

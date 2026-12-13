@@ -274,12 +274,12 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
     await expect(page.locator('.course-quiz-panel, .daily-fact, #exam-preparation')).toHaveCount(0);
     await page.goto(`${LOCAL_SITE}mes-cours.html`); await synced(page);
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 11 cours terminés · 9 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 17 cours terminés · 6 %');
     await expect(page.locator('main .daily-fact')).toBeVisible();
     stage = 'relecture personnelle pendant une panne API';
     const pattern = `${a.environment.url}/**`, outage = route => route.abort('failed');
     await page.route(pattern, outage); await page.reload();
-    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 11 cours terminés · 9 %');
+    await expect(page.locator('[data-unit-progress-label="uc3"]')).toHaveText('1 / 17 cours terminés · 6 %');
     await expect(page.locator('[data-learning-source]')).toHaveText('Progression de ton compte');
     await expect(page.locator('.course-quiz-notice')).toBeVisible();
     await page.unroute(pattern, outage); await authIdentity(page, { retry: true }); await refresh(page);

@@ -1,4 +1,4 @@
-# Sources agronomiques des lots UC3-A et UC3-B
+# Sources agronomiques de l’UC3
 
 Mon BPREA propose des exercices de révision indépendants. Les bulletins, parcelles, mesures et observations du module sont fictifs. Les sources sont identifiées par leur titre et leur pagination PDF. Les scans, liens privés, photographies et renseignements sur les exploitations des bulletins restent dans le corpus de travail.
 
@@ -159,3 +159,61 @@ Les numéros du QCM correspondent au fichier du cours, dans l’ordre des questi
 ## Lot suivant
 
 - **UC3-C.** Reprendre `UC3_DiagnosticsMethodes.pdf`, les supports de durabilité et la fermoscopie. Préparer l’analyse globale, les documents de conduite et l’argumentation complète du carnet de bord et de l’évaluation UC3.
+
+## UC3-C — Fermoscopie, durabilité et évaluation
+
+Les 21 pages des cinq supports prioritaires ont été consultées intégralement sur rendu local. Les grilles économiques, sociales, environnementales et la grille certificative ont été examinées visuellement, y compris les pages paysage. Les PDF du centre et les informations relatives à l’exploitation d’origine restent dans le corpus de formation. Les exercices utilisent quatre systèmes fictifs indépendants du cas de 2022.
+
+| Référence du corpus UC3 | Pages consultées | Passage retenu ou limite |
+| --- | --- | --- |
+| `UC3_DiagnosticsMethodes.pdf`, support du 24 septembre 2026 | 1–5 | Trois dimensions et neuf indicateurs. P. 1, rappel des SIG. P. 2–3, ratios, repères économiques et variante bancaire. P. 4, SAU/UMO, capital hors foncier et double volet de vivabilité. P. 5, axes environnementaux. Le tableau récapitulatif p. 3 a d’autres repères que les diapositives et que la grille de points. |
+| `UC3_AG_DurabiliteEconomiqueEtSociale.pdf` | 1–2 | P. 1, limites des trois barèmes et formulation du produit brut. P. 2, barèmes sociaux et grille oui/non, huit lignes sur la ferme et quatre autour. La grille est une convention de formation du centre. |
+| `UC3_AG_DurabiliteEnvironnementale.pdf` | 1–2 | P. 1, sous-indicateurs par pratique et seuil de surface. P. 2, synthèse et radar à neuf axes. La conversion du paysage et l’application de la limite de 5 % nécessitent une confirmation. |
+| `UC3_ExerciceAG_Fermoscopie.pdf`, Chambre d’agriculture de Gironde, avril 2022 | Trois pages du fichier, folios imprimés 2–4 | Les accès à l’eau et au matériel, les pratiques et le travail relient les ateliers. Folio 3, le tableau économique étiqueté maraîchage inclut les ventes de légumes et d’œufs, et les chiffres clés par UTH ne se réconcilient pas sans données et conventions complémentaires. Aucun ratio de l’exploitation réelle n’est reconstruit. Folio 4, perspectives et limites d’organisation. |
+| `UC3_FicheEvaluation.pdf`, CFPPA de Tulle-Naves et CDFAA de la Corrèze | 1–9 | P. 1, modalités et capacités. P. 2–3, sujet, trois avis remis avant l’entretien et carnet remis le jour de l’entretien, deux formateurs et 45 min maximum. P. 4, annexe et gras d’obligation. P. 5–7, avis et champs réservés au professionnel. P. 8–9, cadrage et quatre critères. Les en-têtes indiquent SPE1b et certains pieds de page SPE1a. Vérifier la version applicable au groupe. |
+| `fiche_maraichage_02_-_VF(1).pdf`, groupe DEPHY Maraîchage 19 et Chambre d’agriculture de Corrèze, avril 2020 | 1–2 | Accès, exposition, organisation des planches, lit de semences et écartements de jardin. Les repères ne sont pas repris en recommandations universelles pour des entreprises. |
+| `CONSEIL-VARIETAL-2026-en-courgette-en-AB-en-region-PACA-refbio-nov-dec-2025.pdf`, Refbio PACA et APREL | 1 | Créneaux sous abri et en plein champ, tolérances, choix variétal en contexte provençal et essais sur petite surface. Les variétés, dates et produits du support ne sont pas généralisés. |
+
+Les compléments utilisent les méthodes qualifiées d’UC3-A et UC3-B pour l’observation des sols et l’eau, et celles d’UC4 pour les SIG et la trésorerie. La ligne de la grille qui retranche amortissements et frais financiers au résultat pour reconstruire l’EBE n’a pas été automatisée. Le produit courant est défini dans le dossier, avec les postes retenus et les cessions d’immobilisations présentées à part. Les réserves UC4 sur CAF/CREN, revenu disponible et convention bancaire du centre demeurent. [Sources comptables](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c).
+
+Les compléments réglementaires sont datés du 13 décembre 2026. La gestion des déchets s’appuie sur la responsabilité du producteur ou détenteur et sur les filières applicables à chaque flux. Les usages phytopharmaceutiques se vérifient par culture, usage, produit et date. La grille pédagogique ne remplace ni ces règles ni une méthode institutionnelle complète comme IDEA4. [Code de l’environnement L. 541-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023268608/) · [Filière de l’agrofourniture](https://www.ecologie.gouv.fr/politiques-publiques/produits-lagrofourniture) · [Anses E-Phy](https://ephy.anses.fr/decouvrir-site-e-phy/les-usages) · [DRAAF, diagnostic agroécologique](https://draaf.auvergne-rhone-alpes.agriculture.gouv.fr/realiser-un-diagnostic-agro-ecologique-de-son-exploitation-a273.html).
+
+### Barèmes et décisions du module
+
+| Axe | Règle qualifiée ou limite |
+| --- | --- |
+| Efficacité économique | EBE/produit brut courant × 100. Bornes 20, 30, 40, 50, 60 %. Repère strict > 40 % dans la synthèse. EBE négatif calculable pour cet axe si le produit brut est positif. |
+| Autonomie financière | Annuités/EBE × 100. Bornes 20, 30, 40, 50, 60 %. Repère strict < 40 %. La variante (annuités + frais courts)/EBE est exposée sans lui appliquer cette grille. |
+| Sensibilité aux aides | Primes directes de production/EBE × 100. Bornes 5, 15, 25, 35, 45 %. Repère strict < 25 %. Aides ponctuelles identifiées séparément. |
+| Occupation du territoire | SAU/UMO ou actif équivalent. Bornes 1, 1,5, 2,5, 3,5, 4,5 ha. Exprimer l’équivalent de travail, la période et le périmètre. |
+| Transmissibilité | Capital hors foncier/actif équivalent. Bornes 70, 100, 130, 160, 190 k€. Le montant du capital ne fixe pas le prix de reprise. |
+| Vivabilité | Deux sous-totaux affichés. À données complètes, Mon BPREA normalise chacun des deux volets avant leur moyenne à poids égal. Le support demande une moyenne sans expliciter la séquence de normalisation. |
+| Gestion des cultures | 4 lignes sur les liquides et 5 sur les intrants ou supports. Chaque oui porte un point, chaque non zéro. Les résultats exposent le maximum applicable. |
+| Gestion du paysage | Quatre poids imprimés à un point. Ligne « création ou rénovation d’un milieu aquatique » non pondérée sur le scan. L’exemple de synthèse 4 → 80/100 ne suffit pas à définir le poids manquant. Afficher les quatre lignes et la cinquième observation. Score radar suspendu. |
+| Diversité culturale | Cinq lignes, dont utilisation d’auxiliaires et présence d’élevage. Le pied de grille définit la surface cultivée comme la SAU diminuée des prairies naturelles et mentionne 5 %. Périmètre des lignes concernées et dénominateur exact à confirmer. Pas d’application automatique ni de score radar. |
+
+Mon BPREA conserve les inégalités strictes aux extrémités et retient le palier le moins favorable à une frontière commune. Le ratio brut sert au classement avant l’arrondi. La fixture de 30 % d’annuités reçoit 3 points et 1,5 ha/UMO reçoit 3 points. Les ratios avec un dénominateur nul, négatif, absent ou incompatible restent indisponibles. Une absence d’aide ou d’annuité confirmée vaut zéro au numérateur quand l’EBE est positif. Chaque axe dont le maximum est établi est ramené sur 100 par points ÷ maximum × 100. Le module affiche la réponse inconnue et la distingue du non et du non applicable. Exclure du maximum une réponse explicitement non applicable est une convention de formation du module. Un axe incomplet n’est pas noté. Le radar ne fait pas de moyenne générale.
+
+### Matrice pédagogique
+
+Les liens de correction des QCM et du Drill visent les sections stables. Les cas sous chaque rubrique sont fictifs. [Contrôle éditorial](../../scripts/qualify-course-edition.mjs) · [Fixtures et variantes](../../tests/unit/uc3c-fermoscopie.test.js) · [Parcours navigateur](../../tests/e2e/uc3c-fermoscopie.spec.js).
+
+| Cours et source | Sections et exemple de repère | QCM / Drill | Exercices, preuve et limite |
+| --- | --- | --- | --- |
+| [12 · Fermoscopie](../../cours.html?id=uc3-cours-fermoscopie), fermoscopie folios 2–4 | `systeme`, `collecte`, `perimetres`, `flux`, `priorites`. Les bois de Lentille et les Allées Basses. | 25 / 10 | FER01–04 et diagnostic complet. Énoncés couvrant quatre systèmes et des profils contrastés. Pas de reconstitution de l’exploitation support. |
+| [13 · Économie](../../cours.html?id=uc3-cours-durabilite-economique), méthodes p. 1–3 et grille p. 1 | `bases`, `ratios`, `baremes`, `situations-limites`, `stress-financier`. Exercice de référence et EBE négatif. | 25 / 10 | ECO01–04. Frontières, bases incompatibles, EBE nul ou négatif et variante bancaire. Conventions financières d’évaluation à confirmer si requises. |
+| [14 · Social](../../cours.html?id=uc3-cours-durabilite-sociale), méthodes p. 4 et grille p. 2 | `travail`, `territoire`, `transmission`, `vivabilite`, `preuve-transmission`. 1 820 h et deux UMO. | 20 / 10 | SOC01–04. Annualisation, capital et normalisation, avec grille à huit et quatre lignes. Poids égal des volets documenté comme convention locale. |
+| [15 · Environnement](../../cours.html?id=uc3-cours-durabilite-environnementale), grille p. 1–2 | `cultures`, `paysage`, `diversite`, `dechets`, `justification-environnement`. Suivi du débit et dépôts sur un coteau. | 30 / 10 | ENV01–04. Cas incomplets, tableau accessible et radar. Poids aquatique et seuil de diversité à confirmer. |
+| [16 · Productions](../../cours.html?id=uc3-cours-organisation-productions), évaluation p. 4 et deux fiches techniques | `planification`, `itineraire`, `densite`, `protection`, `outil-itk`. 480 plants, 456 repris, 1 140 kg bruts, 1 026 kg vendables. | 30 / 10 | ORG01–02. Cohérence blocs, dates, surfaces et unités. ITK existant et trames modifiables. Les références techniques sont situées. |
+| [17 · Évaluation](../../cours.html?id=uc3-cours-evaluation), sujet p. 1–9 | `modalites`, `mode-operatoire`, `avis-professionnel`, `carnet`, `criteres`, `oral`. Reprise d’un chantier après pluie. | 25 / 10 | CON01, EXA01 et espace de préparation. Avis, sigles et modalité à vérifier auprès du centre pour le groupe. Aucune notation certificative. |
+
+### Matrice C3.1 et C3.2
+
+| Critère, source p. 9 | Connaissances et raisonnements entraînés | Production possible avec le site | Preuve relevant de la situation réelle |
+| --- | --- | --- | --- |
+| C3.1 · Performances et gestion des déchets | Identifier interactions, fragilités, pratiques et justificatifs de destination. Cours 12 à 15, FER03–04, ENV01–04. | Diagnostic global argumenté, diagnostic de durabilité, tableau et synthèse des preuves. | Diagnostics d’entreprise, observation des flux et appréciation des performances par les évaluateurs. |
+| C3.1 · Élaboration d’itinéraires | Raisonner les blocs, séries, opérations, moyens et débouchés. Cours 16, ORG01–02. | Calendrier, assolement et ITK en trames CSV compatibles tableur, comparaison entre itinéraire et contexte. | Relevés réels, production choisie avec le formateur, cohérence des opérations dans l’entreprise. |
+| C3.2 · Adaptation de l’intervention | Lire le contexte, définir les moyens, conditions et mode opératoire. Cours 17, CON01. | Trame d’observation, correction argumentée, simulation orale et autoévaluation. | Réalisation encadrée, habilitations et autorisations le cas échéant, observations et avis du professionnel. |
+| C3.2 · Qualité des interventions | Définir les contrôles, repérer, signaler et expliquer les écarts. Cours 17, CON01 et EXA01. | Cas fictif et oral progressif. Checklist et index technique du carnet. | Conduite et contrôle effectifs, trois avis complétés par le professionnel, appréciation des formateurs et décision du jury. |
+
+Les trames et la checklist reprennent le distinguo entre premières parties obligatoires, éléments indiqués en gras dans les parties 2 et 3 et exemples complémentaires. Les dates, modalités de remise et documents autorisés dans le groupe se vérifient avec le formateur. Les essais logiciels reposent sur des données synthétiques, sans consultation de comptes d’élèves ni stockage de pièces de stage.

@@ -24,6 +24,30 @@ export const chapterLoaders = {
     reading: () => import('./chapitres/uc3-irrigation.js'),
     questions: () => import('./chapitres/uc3-irrigation-qcm.js').then(module => module.questions),
   },
+  'uc3-cours-fermoscopie': {
+    reading: () => import('./chapitres/uc3-fermoscopie.js'),
+    questions: () => import('./chapitres/uc3-fermoscopie-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-durabilite-economique': {
+    reading: () => import('./chapitres/uc3-durabilite-economique.js'),
+    questions: () => import('./chapitres/uc3-durabilite-economique-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-durabilite-sociale': {
+    reading: () => import('./chapitres/uc3-durabilite-sociale.js'),
+    questions: () => import('./chapitres/uc3-durabilite-sociale-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-durabilite-environnementale': {
+    reading: () => import('./chapitres/uc3-durabilite-environnementale.js'),
+    questions: () => import('./chapitres/uc3-durabilite-environnementale-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-organisation-productions': {
+    reading: () => import('./chapitres/uc3-organisation-productions.js'),
+    questions: () => import('./chapitres/uc3-organisation-productions-qcm.js').then(module => module.questions),
+  },
+  'uc3-cours-evaluation': {
+    reading: () => import('./chapitres/uc3-evaluation.js'),
+    questions: () => import('./chapitres/uc3-evaluation-qcm.js').then(module => module.questions),
+  },
   'uc4-cours-analytique-diagnostic': {
     reading: () => import('./chapitres/uc4-analytique-diagnostic.js'),
     questions: () => import('./chapitres/uc4-analytique-diagnostic-qcm.js').then(module => module.questions),

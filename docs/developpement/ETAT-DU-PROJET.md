@@ -35,6 +35,8 @@ par [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069).
 
 ## C — Fusion, validation et publication
 
+La couverture pédagogique et les conventions du lot fermoscopie UC3-C figurent dans les [sources de l’UC3](SOURCES-AGRONOMIE-UC3.md#uc3-c--fermoscopie-durabilité-et-évaluation). La référence de l’édition servie reste portée par le registre Pages.
+
 | État | Périmètre vérifié au 9 décembre 2026 |
 | --- | --- |
 | **Déployé** | [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069), le 9 décembre. Onze cours UC3, 267 QCM actifs, 132 questions Drill UC3 et diagnostic en quatorze étapes. Notice V1.7. Recette publique Chromium sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
