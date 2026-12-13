@@ -128,7 +128,7 @@ test('compte A/B : reprise datée, cache hors ligne et historique visiteur prés
   await page.locator('#check-quiz').click(); await synced(page);
   await page.goto(prefix); await synced(page);
   await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', 'cours.html?id=uc3-cours-sol-bilan-humique');
-  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('9 % des cours terminés');
+  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('6 % des cours terminés');
   await page.goto(prefix + 'mes-cours.html'); await synced(page);
   await expect(unitProgress(page)).toHaveText('1 / 17 cours terminés · 6 %');
   api.authOffline = true; api.restOffline = true;

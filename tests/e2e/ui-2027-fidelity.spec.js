@@ -36,7 +36,7 @@ test('PR2b : panorama, cours exacts et vraie progression agrégée', async ({ pa
   await expect(page.locator('.home-unit-progress')).toHaveJSProperty('value', 0);
   await page.evaluate(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'uc3-cours-sol-bilan-humique': { done: true } })));
   await page.reload();
-  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('9 % des cours terminés');
+  await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('6 % des cours terminés');
   await expect(page.locator('.home-unit-progress')).toHaveJSProperty('value', 6);
   await expect(page.locator('[data-revision-start]')).toHaveAttribute('href', 's-exercer.html');
   await expect(page.locator('.home-support li')).toHaveCount(4);

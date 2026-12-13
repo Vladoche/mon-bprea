@@ -270,7 +270,7 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await page.locator('#mark-done').check(); await synced(page);
     await page.goto(evaluation); await synced(page); await answerQuiz(page, 14, questions); await synced(page);
     await page.goto(LOCAL_SITE); await synced(page);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('9 % des cours terminés');
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('6 % des cours terminés');
     await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
     await expect(page.locator('.course-quiz-panel, .daily-fact, #exam-preparation')).toHaveCount(0);
     await page.goto(`${LOCAL_SITE}mes-cours.html`); await synced(page);
@@ -288,7 +288,7 @@ test('Hubs réels : progression, reprise, cache hors API et séparation des comp
     await expect(page.locator('[data-unit-progress-label="uc3"]')).toContainText('0 %');
     expect(await sqlRows(b, 'course_states')).toEqual([]);
     await signOut(page); await signIn(page, a, LOCAL_SITE);
-    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('9 % des cours terminés');
+    await expect(page.locator('[data-unit-percent="uc3"]')).toHaveText('6 % des cours terminés');
     await expect(page.getByRole('link', { name: 'Reprendre mes révisions' })).toHaveAttribute('href', `cours.html?id=${active.id}`);
     expect(await sqlRows(a, 'quiz_attempts')).toMatchObject([{ lesson_id: active.id, score: 14, total: 24 }]);
   } catch { failure = new Error(`Hubs Supabase locaux non validés : ${stage}. Aucune réponse Auth brute publiée.`); }
