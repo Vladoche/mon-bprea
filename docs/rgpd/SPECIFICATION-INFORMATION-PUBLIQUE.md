@@ -19,7 +19,7 @@ La **V1.6** documente les brouillons d’entraînement comptable, leur portée
 locale et les commandes de copie et d’effacement du lot UC4-B.
 La **V1.7** décrit la reprise et la suppression des brouillons de diagnostic
 agronomique du lot UC3-A.
-La **V1.8** décrit le stockage local volontaire des fermoscopies, diagnostics libres et checklists UC3.
+La **V1.8**, servie depuis [Pages #78](https://github.com/Vladoche/mon-bprea/actions/runs/49145298382), décrit le stockage local volontaire des fermoscopies, diagnostics libres et checklists UC3.
 
 Depuis la décision du 22 novembre 2026, [la règle permanente](../../AGENTS.md#sécurité-git-et-limites-dintervention) s’applique à toute mise à jour documentaire. Git conserve la source, le HTML et leurs versions antérieures. Pour mettre à jour la notice, éditer [la source Markdown](POLITIQUE-CONFIDENTIALITE-PROJET.md), puis exécuter `npm run build:privacy-notice` et versionner les deux fichiers.
 
