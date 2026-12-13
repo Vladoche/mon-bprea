@@ -9,8 +9,6 @@ La version de l’application Windows reste propre à cet outil.
 
 ## Non publié
 
-- **UC3-C, fermoscopie et préparation à l’évaluation**. Six cours approfondis, 155 QCM, 60 questions Drill, 20 familles ciblées et un diagnostic global d’exploitation distinct du diagnostic parcellaire. Ajout du radar de durabilité, de cas comparés, du carnet de préparation et de brouillons locaux volontaires. Notice V1.8. [Sources et couverture](docs/developpement/SOURCES-AGRONOMIE-UC3.md#uc3-c--fermoscopie-durabilité-et-évaluation).
-
 - **Requalification des sauvegardes Admin après migration**. L’outil contrôle le
   schéma à partir des migrations embarquées, conserve les générations précédentes
   et active la nouvelle preuve après restauration isolée. Le point avant Parcours
@@ -44,6 +42,12 @@ La version de l’application Windows reste propre à cet outil.
 - **Assainissement documentaire**. Guides d’exploitation et de cadrage renommés,
   état Git/Pages et procédures de publication actualisés, références historiques
   conservées. [PR #87](https://github.com/Vladoche/mon-bprea/pull/87).
+
+## Publication Pages du 13 décembre 2026 — #78
+
+- **UC3-C · Fermoscopie, durabilité et évaluation**. Six cours approfondis, 155 QCM, 60 questions Drill et 20 familles ciblées. Diagnostic global en onze étapes, radar, comparaison de scénarios, préparation au carnet de bord et à l’entretien. Brouillons locaux volontaires et notice V1.8. [PR #112](https://github.com/Vladoche/mon-bprea/pull/112) · [Sources](docs/developpement/SOURCES-AGRONOMIE-UC3.md#uc3-c--fermoscopie-durabilité-et-évaluation).
+
+[Publication Pages #78](https://github.com/Vladoche/mon-bprea/actions/runs/49145298382).
 
 ## Publication Pages du 9 décembre 2026 — #77
 

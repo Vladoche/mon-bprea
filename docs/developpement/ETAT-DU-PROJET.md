@@ -7,7 +7,7 @@ Il associe un frontend statique sans Node.js à l’exécution, Supabase Auth et
 PostgreSQL pour l’espace personnel et une application opérateur Windows .NET/WinForms.
 
 - [Dépôt GitHub](https://github.com/Vladoche/mon-bprea) et [site Pages](https://vladoche.github.io/mon-bprea/).
-- Git et recette publique Pages vérifiés le **9 décembre 2026**. Dernier relevé du schéma Supabase PROD en lecture seule le **7 décembre 2026**. Admin Windows requalifié le **30 novembre 2026**.
+- Git et recette publique Pages vérifiés le **13 décembre 2026**. Dernier relevé du schéma Supabase PROD en lecture seule le **7 décembre 2026**. Admin Windows requalifié le **30 novembre 2026**.
 - Le [changelog](../../CHANGELOG.md) conserve les changements et le
   [registre Pages](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages)
   les déploiements. Les validations conservent leurs dates, périmètres et limites.
@@ -19,12 +19,13 @@ sur Pages depuis le 8 décembre 2026. Elle réunit
 cinq cours d’agronomie, neuf cours de comptabilité et leurs archives.
 
 Le [lot UC3-B, PR #110](https://github.com/Vladoche/mon-bprea/pull/110) ajoute
-six cours et porte le diagnostic d’intervention à quatorze étapes. Il est servi
+six cours et porte le diagnostic d’intervention à quatorze étapes. Il a été publié
 par [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069).
 [Sources et couverture](SOURCES-AGRONOMIE-UC3.md#uc3-b--amendements-fertilisation-et-eau).
 
 | Repère | État vérifié |
 | --- | --- |
+| Publication Pages #78 | `970963da6d59f841c9a644812065e265bcabf6e7`, fusion de la [PR #112](https://github.com/Vladoche/mon-bprea/pull/112) le 13 décembre 2026. |
 | Référence de la publication Pages #77 | `f096381f31115696581c07f2d69ac53a98a8b720`, fusion de la [PR #110](https://github.com/Vladoche/mon-bprea/pull/110) sur `main` le 9 décembre 2026. |
 | Référence de la publication Pages #76 | `010c85fe22e9f75eda568de335377471155dfd94`, fusion de la [PR #108](https://github.com/Vladoche/mon-bprea/pull/108) sur main le 8 décembre 2026. |
 | Référence de la publication Pages #74 | `a50e5f9a718bd5efdf9f2c1ffba05a16285061e1`, fusion de la [PR #106](https://github.com/Vladoche/mon-bprea/pull/106) sur main le 8 décembre 2026. |
@@ -37,9 +38,10 @@ par [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069).
 
 La couverture pédagogique et les conventions du lot fermoscopie UC3-C figurent dans les [sources de l’UC3](SOURCES-AGRONOMIE-UC3.md#uc3-c--fermoscopie-durabilité-et-évaluation). La référence de l’édition servie reste portée par le registre Pages.
 
-| État | Périmètre vérifié au 9 décembre 2026 |
+| État | Périmètre vérifié au 13 décembre 2026 |
 | --- | --- |
-| **Déployé** | [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069), le 9 décembre. Onze cours UC3, 267 QCM actifs, 132 questions Drill UC3 et diagnostic en quatorze étapes. Notice V1.7. Recette publique Chromium sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Déployé** | [Pages #78](https://github.com/Vladoche/mon-bprea/actions/runs/49145298382), le 13 décembre à 18:12:44 UTC. 17 cours UC3, 422 QCM actifs, 192 questions Drill UC3, 60 familles ciblées et diagnostic global en onze étapes. Notice V1.8 et Auth PROD. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
+| **Publication du 9 décembre** | [Pages #77](https://github.com/Vladoche/mon-bprea/actions/runs/48362307069), le 9 décembre. Onze cours UC3, 267 QCM actifs, 132 questions Drill UC3 et diagnostic en quatorze étapes. Notice V1.7. Recette publique Chromium sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
 | **Publication du 8 décembre** | [Pages #76](https://github.com/Vladoche/mon-bprea/actions/runs/48127120670), le 8 décembre. Cinq cours UC3, neuf cours UC4, 313 questions corrigées et maintien des archives. Notice V1.7. Contrôles publics sur ordinateur et à 390 px. [Registre](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages). |
 | **Publication du 3 décembre** | [Pages #72](https://github.com/Vladoche/mon-bprea/actions/runs/47088612642), le 3 décembre. Synthèse, SIG, analyse financière et diagnostic dans le cas annuel v2 à onze étapes. Notice V1.6. [Registre et portée de la recette](../deploiement/EXPLOITATION-PRIVEE.md#registre-de-publication-pages) · [Matrice de couverture](SOURCES-COMPTABILITE-UC4.md#qualification-du-lot-uc4-c). |
 | **Déployé** | [Pages #74](https://github.com/Vladoche/mon-bprea/actions/runs/48012254574), le 8 décembre. Examen UC4 les 28 et 29 janvier 2027 pour toute la promotion. Recette publique sur ordinateur et à 390 px. |
@@ -153,9 +155,7 @@ CAF/CREN, du ratio de solvabilité bancaire et du revenu disponible restent
 à confirmer. La notice V1.6 couvre les réponses et brouillons locaux. [Contrat UC4](../architecture/ARCHITECTURE.md#entraînement-comptable-uc4).
 
 Le lot UC3-B développe les amendements, la fertilisation et l’irrigation.
-UC3-C approfondira la fermoscopie, la durabilité, le carnet de bord et
-l’évaluation UC3. Un chantier distinct est prévu pour les fiches de révision
-par UC.
+UC3-C couvre la fermoscopie, la durabilité, le carnet de bord et l’évaluation UC3. Le poids de la ligne aquatique et le périmètre de la règle des 5 % pour la diversité restent à confirmer auprès du CFPPA. Un chantier distinct est prévu pour les fiches de révision par UC.
 
 1. Compléter les référentiels UCARE et sessions dès disponibilité de
    sources confirmées.
