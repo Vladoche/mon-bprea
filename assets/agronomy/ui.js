@@ -44,6 +44,11 @@ function pageMarkup(selected, course) {
     </div></div>
   </section>
   <div class="ag-layout wrap">
+    <section class="ag-panel" aria-labelledby="ag-farm-link">
+      <h2 id="ag-farm-link">À l’échelle de l’exploitation</h2>
+      <a class="text-link" href="fermoscopie.html">Ouvrir la fermoscopie et le diagnostic de durabilité</a>
+      · <a class="text-link" href="fermoscopie.html#preparation">Préparer l’évaluation UC3</a>
+    </section>
     <section class="ag-panel ag-setup" aria-labelledby="ag-setup-heading">
       <h2 id="ag-setup-heading">Choisir un exercice</h2>
       <form data-setup>

@@ -200,6 +200,16 @@ Les travaux qui mobilisent une rédaction libre proposent un corrigé
 argumenté et des critères d’autoévaluation. Les résultats de ce module
 n’entrent pas dans les scores de QCM et de Drill.
 
+### Fermoscopie et diagnostic global
+
+La [fermoscopie](../../fermoscopie.html) charge un générateur déterministe `uc3c-1` avec trois niveaux, vingt familles ciblées et un parcours transverse en onze étapes. Le dossier contient les surfaces sur une base commune, les blocs et dates, des résultats au périmètre annoncé, les observations et les hypothèses. Les calculs objectifs réutilisent l’évaluateur agronomique. La grille d’autoévaluation traite les conclusions rédigées. Les diagnostics parcellaires `uc3a-1` et `uc3b-1` restent dans leur contrat d’origine.
+
+Le module de durabilité rend neuf axes et leur tableau. Chaque ratio requiert des entrées compatibles et un dénominateur pertinent. Les calculs bancaires supplémentaires ont leur propre résultat. Chaque résultat normalisé indique l’état des données. Les scores du paysage et de la diversité attendent la clarification du support. Une comparaison modifie uniquement les hypothèses déclarées.
+
+La base `mon-bprea-farm-drafts-v1` utilise le dépôt transactionnel de portée existant. Dossiers synthétiques et saisies libres sont enregistrés volontairement, jusqu’à huit dossiers par portée. Une sauvegarde compare la révision dans la transaction. Un conflit permet de sauvegarder une copie explicite avec un nouvel UUID. La checklist suit sa propre révision. Lors d’un changement normal de compte, une sauvegarde déjà lancée conserve sa portée d’origine et les saisies non enregistrées restent en mémoire, accessibles uniquement si la portée revient dans le même onglet. Une commande d’effacement suspend les écritures et libère cette mémoire. Une portée indisponible ne peut ni découvrir ni recevoir de dossiers. Les versions et structures inconnues restent sur place et bloquent leur réécriture. La lecture sans contenu ne crée pas de base. Les jeux fictifs, les trames et les résultats peuvent être consultés sans connexion à un compte.
+
+La commande de suppression et l’effacement de la checklist agissent depuis cette rubrique. Les exports CSV neutralisent les chaînes interprétables comme des formules. Les documents réels et les avis professionnels circulent par les modalités de formation. [Sources et conventions](../developpement/SOURCES-AGRONOMIE-UC3.md#uc3-c--fermoscopie-durabilité-et-évaluation).
+
 ### Brouillons du diagnostic agronomique
 
 La base IndexedDB `mon-bprea-agronomy-drafts-v1` réutilise la transaction

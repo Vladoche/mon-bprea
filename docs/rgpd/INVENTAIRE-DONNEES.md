@@ -78,6 +78,7 @@ Les noms des tables internes Auth ne sont pas un contrat d'export applicatif. **
 
 | Repère | Stockage et données | Usage et contrôle |
 | --- | --- | --- |
+| Q08 — fermoscopie et préparation UC3 | IndexedDB `mon-bprea-farm-drafts-v1/accounts`. Version, portée, jusqu’à huit dossiers (instantané fictif, graine, réponses, corrections ou observations libres volontaires), révision, état, date, cases de checklist. | Enregistrement volontaire local. Révisions conditionnelles, reprise, copie et suppression individuelles, effacement de la checklist. Export CSV volontaire, trames vierges. |
 | Q07 — brouillons UC3 | IndexedDB `mon-bprea-agronomy-drafts-v1/accounts`. Instantané fictif, graine et version du générateur, étape, réponses, corrections, statut, date et révision. Portée par environnement/projet/UUID ou espace visiteur. | Reprise après fermeture et sauvegarde confirmée par transaction. Huit diagnostics par espace. Abandon et retrait individuels depuis l’entraînement. [Contrat](../architecture/ARCHITECTURE.md#brouillons-du-diagnostic-agronomique). |
 
 ## Reconnaissance botanique

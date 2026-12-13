@@ -19,3 +19,5 @@ La relecture vérifie la continuité des compétences, les raisonnements, la val
 ## Cours ajoutés après la refonte
 
 Une entrée autonome peut avoir une liste de remplacements vide. Le catalogue garde les remplacements historiques actifs lorsqu’un cours autonome manque. Pour UC3-B, le contrôle vérifie les ancres, la couverture du QCM, quatre exemples résolus au minimum et la durée calculée à partir du texte. Le rapport affiche le volume par cours et son objectif indicatif. La commande `node scripts/qualify-course-edition.mjs --complete --editorial-targets` vérifie également les objectifs de volume publiés pour le lot. La relecture scientifique reste nécessaire.
+
+UC3-C réutilise le même contrôle pour six cours, avec les minima éditoriaux de son lot. Le contrôle historique du quadruplement conserve les identifiants, les textes et la base de mesure de la refonte.

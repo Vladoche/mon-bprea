@@ -12,7 +12,7 @@ import { unitLessons } from '../../assets/learning-pages.js';
 const bank = JSON.parse(readFileSync(new URL('../../assets/drill-bank.json', import.meta.url), 'utf8'));
 const courses = unitLessons(historicalLessons, 'uc3');
 const historicalCourses = courses.filter(lesson => lesson.quiz);
-const originalBank = bank.questions.filter(question => question.unit === 'uc3' && !/^uc3[ab]-drill-/.test(question.id));
+const originalBank = bank.questions.filter(question => question.unit === 'uc3' && !/^uc3[abc]-drill-/.test(question.id));
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 
 it('conserve les identifiants, indices et réponses historiques de l’UC3', () => {
@@ -55,12 +55,12 @@ it('relie les 19 leçons, 57 QCM et 20 activités aux trois chapitres', () => {
 
 it('sélectionne dix questions distinctes par semaine et dessert les cours UC3', async () => {
   const questions = bank.questions.filter(question => question.unit === 'uc3');
-  expect(questions).toHaveLength(132);
-  expect(new Set(questions.map(question => question.id)).size).toBe(132);
-  expect(new Set(questions.map(question => question.prompt)).size).toBe(132);
+  expect(questions).toHaveLength(192);
+  expect(new Set(questions.map(question => question.id)).size).toBe(192);
+  expect(new Set(questions.map(question => question.prompt)).size).toBe(192);
   for (const question of questions) {
     expect(validateDrillQuestion(question)).toBeTruthy();
-    if (question.id.startsWith('uc3b-drill-')) {
+    if (/^uc3[bc]-drill-/.test(question.id)) {
       const match = /^cours\.html\?id=(uc3-cours-[a-z-]+)#([a-z-]+)$/.exec(question.reference.url);
       expect(match).toBeTruthy();
       const course = findCourse(match[1]);
@@ -72,8 +72,8 @@ it('sélectionne dix questions distinctes par semaine et dessert les cours UC3',
     expect(question.reference).toEqual({ title: course.title, url: `cours.html?id=${course.id}` });
     expect(question.chapter).toBe(course.chapter);
   }
-  const weeks = Array.from({ length: 16 }, (_, index) => selectWeeklyQuestions(questions, 'uc3', `2026-W${String(1 + index).padStart(2, '0')}`));
-  expect(weeks.map(week => new Set(week.map(question => question.id)).size)).toEqual(Array(16).fill(10));
-  expect(new Set(weeks.slice(0, 13).flat().map(question => question.id)).size).toBe(130);
-  expect(new Set(weeks.flat().map(question => question.id)).size).toBe(132);
+  const weeks = Array.from({ length: 20 }, (_, index) => selectWeeklyQuestions(questions, 'uc3', `2026-W${String(1 + index).padStart(2, '0')}`));
+  expect(weeks.map(week => new Set(week.map(question => question.id)).size)).toEqual(Array(20).fill(10));
+  expect(new Set(weeks.slice(0, 19).flat().map(question => question.id)).size).toBe(190);
+  expect(new Set(weeks.flat().map(question => question.id)).size).toBe(192);
 });

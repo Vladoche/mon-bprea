@@ -78,6 +78,7 @@ ses brouillons depuis l’entraînement. [Inventaire](INVENTAIRE-DONNEES.md#entr
 Le repère Q07 couvre la reprise locale des diagnostics agronomiques UC3.
 Le scénario fictif, les réponses et leurs corrections restent dans le navigateur
 du participant. Le retrait se fait depuis l’espace de brouillons ouvert.
+Le repère Q08 couvre les dossiers de fermoscopie et diagnostics libres enregistrés volontairement et la checklist de préparation UC3. Le contenu reste dans le navigateur, par compte reconnu ou espace visiteur, avec retrait individuel et effacement de la checklist depuis la page de fermoscopie. Aucun document de stage ni avis du professionnel n’est reçu.
 [Inventaire](INVENTAIRE-DONNEES.md#entraînement-agronomique).
 
 ## R04 — Retrouver ses paramètres d'utilisation

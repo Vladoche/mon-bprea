@@ -8544,6 +8544,1806 @@
         "title": "Revoir la section du cours",
         "url": "cours.html?id=uc3-cours-irrigation#debit-duree"
       }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "systeme",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel ensemble décrit le système de production ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La liste botanique des cultures."
+        },
+        {
+          "id": "b",
+          "text": "Ateliers, moyens, objectifs et relations entre activités."
+        },
+        {
+          "id": "c",
+          "text": "Le seul statut de l’entreprise."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le système décrit comment des moyens et activités sont combinés pour atteindre des objectifs.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#systeme"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "systeme",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel fait renseigne le mieux la résilience aux pannes de lavage ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un chiffre d’affaires annuel élevé."
+        },
+        {
+          "id": "b",
+          "text": "Un essai concluant avec une installation de secours proche."
+        },
+        {
+          "id": "c",
+          "text": "La présence de nombreuses variétés."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La résilience s’observe par la continuité d’une fonction et la capacité effective à se réorganiser.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#systeme"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "collecte",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Une ferme annonce 2 ha dont 0,15 ha sous abri. Quelle est la surface de plein champ ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,15 ha."
+        },
+        {
+          "id": "b",
+          "text": "1,85 ha."
+        },
+        {
+          "id": "c",
+          "text": "0,15 ha."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Lorsque les abris sont déjà inclus, le plein champ vaut 2 − 0,15 ha.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#collecte"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "collecte",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle donnée comparer pour un outil loué ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Année d’achat sans horaire."
+        },
+        {
+          "id": "b",
+          "text": "Nombre de machines d’apparence similaire."
+        },
+        {
+          "id": "c",
+          "text": "Capacité effective et créneau garanti à la date du chantier."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Un outil peut exister sans être disponible ou capable d’accomplir la tâche dans le temps de travail disponible.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#collecte"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-11",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "perimetres",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que représente « la pompe a fourni 2,8 m³/h, mesurés mardi au secteur A » ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une mesure datée et localisée."
+        },
+        {
+          "id": "b",
+          "text": "Un résultat comptable."
+        },
+        {
+          "id": "c",
+          "text": "Une hypothèse d’investissement."
+        }
+      ],
+      "answer": "a",
+      "explanation": "La grandeur, le point de mesure et la date rendent ce débit interprétable dans son contexte.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#perimetres"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-13",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "perimetres",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle paire de données est compatible pour des ventes de légumes par heure ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ventes de tous les ateliers et heures des seuls légumes."
+        },
+        {
+          "id": "b",
+          "text": "Ventes légumes et heures imputées au même atelier, sur le même exercice."
+        },
+        {
+          "id": "c",
+          "text": "Vente encaissée sur deux ans et heures d’un seul exercice."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Les deux valeurs doivent se rapporter au même périmètre et à des périodes cohérentes.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#perimetres"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-15",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "perimetres",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel traitement lorsque deux tableaux utilisent des périmètres non explicités ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Laisser la comparaison suspendue et demander une ventilation."
+        },
+        {
+          "id": "b",
+          "text": "Les additionner pour obtenir une moyenne."
+        },
+        {
+          "id": "c",
+          "text": "Choisir le tableau dont le résultat est le plus élevé."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Un calcul sur des bases incompatibles produit un nombre sans interprétation valide.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#perimetres"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-17",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "flux",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "La ferme a quatre heures à 2,8 m³/h. Quel volume est accessible à débit constant ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,7 m³."
+        },
+        {
+          "id": "b",
+          "text": "16,8 m³."
+        },
+        {
+          "id": "c",
+          "text": "11,2 m³."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Multiplier débit horaire et durée donne le volume total.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#flux"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-21",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "priorites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle formulation établit un lien causal à vérifier ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’exploitation est à la fois bonne et fragile."
+        },
+        {
+          "id": "b",
+          "text": "Le matériau du hangar explique tout le résultat de vente."
+        },
+        {
+          "id": "c",
+          "text": "L’absence de remplaçant bloque les livraisons à date fixe."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une chaîne précise permet de vérifier le lien entre le défaut et son effet.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#priorites"
+      }
+    },
+    {
+      "id": "uc3c-drill-fermoscopie-24",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "application",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle synthèse permet de reprendre le diagnostic dans trois mois ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quatre appréciations sans source."
+        },
+        {
+          "id": "b",
+          "text": "Un ensemble de ratios sans périmètre."
+        },
+        {
+          "id": "c",
+          "text": "Une décision datée, une preuve, un indicateur et un déclencheur de révision."
+        }
+      ],
+      "answer": "c",
+      "explanation": "La synthèse relie l’action à des faits et à la manière de la réexaminer.",
+      "reference": {
+        "title": "Fermoscopie et fonctionnement d’une exploitation maraîchère",
+        "url": "cours.html?id=uc3-cours-fermoscopie#application"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "bases",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel solde construit-on ici après la valeur ajoutée, les subventions d’exploitation et la déduction des impôts d’exploitation et charges de personnel ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’EBE."
+        },
+        {
+          "id": "b",
+          "text": "Le chiffre d’affaires."
+        },
+        {
+          "id": "c",
+          "text": "La trésorerie disponible."
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’EBE représente un solde d’exploitation avant dotations et intérêts.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#bases"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "bases",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Qu’est-ce qu’une marge brute d’atelier décrit ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le solde bancaire de la ferme."
+        },
+        {
+          "id": "b",
+          "text": "L’écart entre le produit et les charges opérationnelles définies pour cet atelier."
+        },
+        {
+          "id": "c",
+          "text": "Les ventes sans aucun retrait."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La marge brute suppose des charges rattachées à un périmètre défini.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#bases"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "ratios",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Avec un produit de 100 000 € et un EBE de 45 000 €, quelle est l’efficacité ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2,22 %."
+        },
+        {
+          "id": "b",
+          "text": "45 %."
+        },
+        {
+          "id": "c",
+          "text": "55 %."
+        }
+      ],
+      "answer": "b",
+      "explanation": "45 000 ÷ 100 000 × 100 = 45 %.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#ratios"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "ratios",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Des annuités de 13 500 € et 45 000 € d’EBE donnent quel ratio d’autonomie ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "70 %."
+        },
+        {
+          "id": "b",
+          "text": "13,5 %."
+        },
+        {
+          "id": "c",
+          "text": "30 %."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Divise les annuités par l’EBE, puis multiplie par 100.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#ratios"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-09",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "ratios",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "La même ferme a 1 800 € de frais financiers courts. Quelle est la variante bancaire ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "34 %."
+        },
+        {
+          "id": "b",
+          "text": "30 %."
+        },
+        {
+          "id": "c",
+          "text": "26 %."
+        }
+      ],
+      "answer": "a",
+      "explanation": "(13 500 + 1 800) ÷ 45 000 × 100 donne 34 %, dans un ratio distinct.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#ratios"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-11",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "ratios",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "9 000 € de primes et 45 000 € d’EBE donnent quel résultat ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 %."
+        },
+        {
+          "id": "b",
+          "text": "9 %."
+        },
+        {
+          "id": "c",
+          "text": "5 %."
+        }
+      ],
+      "answer": "a",
+      "explanation": "9 000 ÷ 45 000 × 100 = 20 %.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#ratios"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-14",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "baremes",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle note reçoit 30 % d’annuités sur EBE dans le module ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 points."
+        },
+        {
+          "id": "b",
+          "text": "3 points."
+        },
+        {
+          "id": "c",
+          "text": "2 points."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La frontière commune revient au palier le moins favorable selon la convention locale.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#baremes"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-18",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "situations limites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle note donner à l’autonomie si l’EBE est nul ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La note maximale si les annuités existent."
+        },
+        {
+          "id": "b",
+          "text": "Zéro point systématiquement."
+        },
+        {
+          "id": "c",
+          "text": "Aucune note, le dénominateur est nul."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Un dénominateur nul rend le ratio indisponible.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#situations-limites"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-19",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "situations limites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que faire d’un calcul arithmétique négatif des annuités sur EBE ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attribuer cinq points."
+        },
+        {
+          "id": "b",
+          "text": "Suspendre la notation et étudier les paiements."
+        },
+        {
+          "id": "c",
+          "text": "Changer le signe et scorer automatiquement."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Un EBE négatif ne représente pas une capacité positive disponible pour payer la dette.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#situations-limites"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-economique-24",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "entrainement economique",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Comment exprimer le passage d’une sensibilité de 25 % à 30 % ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "+5 points de pourcentage, soit +20 % en relatif."
+        },
+        {
+          "id": "b",
+          "text": "+5 % en relatif exactement."
+        },
+        {
+          "id": "c",
+          "text": "+20 points de pourcentage."
+        }
+      ],
+      "answer": "a",
+      "explanation": "On soustrait les ratios pour l’écart en points, puis on divise l’écart par 25 pour le relatif.",
+      "reference": {
+        "title": "Durabilité économique et autonomie financière",
+        "url": "cours.html?id=uc3-cours-durabilite-economique#entrainement-economique"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "travail",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Une personne à plein temps et une personne à mi-temps annuel représentent combien d’équivalents ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,5 UMO selon cette convention."
+        },
+        {
+          "id": "b",
+          "text": "2 UMO dans tous les cas."
+        },
+        {
+          "id": "c",
+          "text": "0,5 UMO."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il faut additionner les fractions annuelles de travail.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#travail"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "travail",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "26 semaines à 50 h et 26 à 20 h donnent combien d’heures annuelles ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 600 h."
+        },
+        {
+          "id": "b",
+          "text": "1 820 h."
+        },
+        {
+          "id": "c",
+          "text": "910 h."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le total est 26 × (50 + 20) = 1 820 heures.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#travail"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "travail",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle est la moyenne hebdomadaire de 1 820 h sur 52 semaines ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "70 h."
+        },
+        {
+          "id": "b",
+          "text": "35 h."
+        },
+        {
+          "id": "c",
+          "text": "50 h."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La moyenne est le total annuel divisé par 52.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#travail"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "territoire",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Comment calculer l’occupation du territoire dans le support ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "UMO divisées par surface immobilisée."
+        },
+        {
+          "id": "b",
+          "text": "SAU divisée par le montant du foncier."
+        },
+        {
+          "id": "c",
+          "text": "SAU divisée par UMO ou actif équivalent."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le calcul mesure des hectares par équivalent de travail.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#territoire"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "territoire",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel résultat donne le cas de 3 ha et 2 UMO ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,67 ha/UMO."
+        },
+        {
+          "id": "b",
+          "text": "1,5 ha/UMO."
+        },
+        {
+          "id": "c",
+          "text": "6 ha/UMO."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La surface est le numérateur et 3 ÷ 2 = 1,5.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#territoire"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "territoire",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle note reçoit exactement 1,5 ha/UMO dans l’outil ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 points."
+        },
+        {
+          "id": "b",
+          "text": "5 points."
+        },
+        {
+          "id": "c",
+          "text": "3 points."
+        }
+      ],
+      "answer": "c",
+      "explanation": "À la borne partagée, le palier moins favorable s’applique selon la convention du module.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#territoire"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-10",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "transmission",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel montant rapporte-t-on aux actifs équivalents ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le prix du foncier et la dette ajoutés."
+        },
+        {
+          "id": "b",
+          "text": "Le montant des annuités par hectare."
+        },
+        {
+          "id": "c",
+          "text": "Le capital d’exploitation hors foncier selon une base documentée."
+        }
+      ],
+      "answer": "c",
+      "explanation": "La fiche vise le capital productif sur un périmètre qui exclut le foncier.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#transmission"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-11",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "transmission",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que vaut le ratio pour 180 000 € de capital hors foncier et 2 actifs ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "90 000 €/actif."
+        },
+        {
+          "id": "b",
+          "text": "180 000 €/actif."
+        },
+        {
+          "id": "c",
+          "text": "360 000 €/actif."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le capital est divisé par le nombre d’actifs équivalents.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#transmission"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-15",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "vivabilite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel est le maximum imprimé des deux groupes complets ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cinq points sur la ferme et cinq autour."
+        },
+        {
+          "id": "b",
+          "text": "Huit points sur la ferme et quatre autour."
+        },
+        {
+          "id": "c",
+          "text": "Quatre sur la ferme et huit autour."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La synthèse sociale identifie deux groupes aux maxima de huit et quatre.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#vivabilite"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-sociale-16",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "vivabilite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel score local donne la moyenne de 6/8 et 1/4 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50/100 avec les groupes normalisés à poids égal."
+        },
+        {
+          "id": "b",
+          "text": "58,33/100 avec ce même calcul."
+        },
+        {
+          "id": "c",
+          "text": "7/100."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Les deux pourcentages sont 75 et 25, dont la moyenne est 50.",
+      "reference": {
+        "title": "Durabilité sociale, vivabilité et transmissibilité",
+        "url": "cours.html?id=uc3-cours-durabilite-sociale#vivabilite"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "systeme environnement",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle chaîne explique une partie du ruissellement après passage sur sol humide ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le tassement réduit certains pores et peut limiter l’infiltration."
+        },
+        {
+          "id": "b",
+          "text": "Le passage supprime toujours les précipitations à l’aval."
+        },
+        {
+          "id": "c",
+          "text": "L’humidité du sol garantit l’ouverture de tous les pores."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le tassement modifie la structure et peut favoriser le transfert superficiel.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#systeme-environnement"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "cultures",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Combien de lignes traitent des liquides dans la grille des cultures ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cinq."
+        },
+        {
+          "id": "b",
+          "text": "Neuf."
+        },
+        {
+          "id": "c",
+          "text": "Quatre."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Quatre lignes concernent l’eau, le rinçage et les eaux sales, cinq d’autres intrants et supports.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#cultures"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-06",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "cultures",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Combien de lignes compte la grille de gestion des cultures complète ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cinq."
+        },
+        {
+          "id": "b",
+          "text": "Douze."
+        },
+        {
+          "id": "c",
+          "text": "Neuf."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le maximum complet est déterminé par les quatre lignes liquides et cinq lignes intrants et supports.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#cultures"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "cultures",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle réponse renseigner si le dossier ne documente pas la récupération des films ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non automatiquement."
+        },
+        {
+          "id": "b",
+          "text": "Non renseigné."
+        },
+        {
+          "id": "c",
+          "text": "Oui parce que la ferme produit des légumes."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Une preuve absente suspend l’appréciation de la ligne.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#cultures"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "cultures",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Avec 5 oui, 3 non et 1 non applicable, quel score donne la convention locale ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "55,6/100."
+        },
+        {
+          "id": "b",
+          "text": "100/100."
+        },
+        {
+          "id": "c",
+          "text": "62,5/100."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le maximum applicable vaut huit et 5 ÷ 8 × 100 = 62,5.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#cultures"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-15",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "paysage",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Combien de lignes du paysage ont un point imprimé ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cinq, toutes explicitement."
+        },
+        {
+          "id": "b",
+          "text": "Quatre."
+        },
+        {
+          "id": "c",
+          "text": "Deux."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La ligne sur la création ou rénovation d’un milieu aquatique est laissée sans poids.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#paysage"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-16",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "paysage",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que faire de la cinquième ligne du paysage ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conserver l’observation et suspendre la normalisation de l’axe."
+        },
+        {
+          "id": "b",
+          "text": "Lui donner automatiquement 5 points."
+        },
+        {
+          "id": "c",
+          "text": "Déduire un point si le document ne précise pas le poids."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le barème global nécessite une clarification malgré l’exemple de synthèse.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#paysage"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-19",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "diversite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Qu’indique la règle de surface de la grille de diversité ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Toutes les observations sont calculées sur la surface totale du bâtiment."
+        },
+        {
+          "id": "b",
+          "text": "La surface cultivée retranche les prairies naturelles de la SAU et une limite de 5 % est mentionnée."
+        },
+        {
+          "id": "c",
+          "text": "N’importe quelle espèce compte pour 5 % par défaut."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le support formule la soustraction et le seuil, sans préciser son champ d’application.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#diversite"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-20",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "diversite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que faire du quotient de 340 m² sur 7 000 m² de surface cultivée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retirer un point à tous les axes."
+        },
+        {
+          "id": "b",
+          "text": "Le ramener à 34 % sans justification."
+        },
+        {
+          "id": "c",
+          "text": "L’indiquer à 4,86 % sous cette convention, puis confirmer l’application du seuil."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le quotient est calculable, mais la règle de notation n’est pas complètement explicitée.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#diversite"
+      }
+    },
+    {
+      "id": "uc3c-drill-durabilite-environnementale-24",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Diagnostic global d’exploitation",
+      "concept": "dechets",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Qui reste responsable de la gestion d’un déchet jusqu’à sa valorisation ou élimination finale ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le producteur ou détenteur dans le cadre prévu par le Code de l’environnement."
+        },
+        {
+          "id": "b",
+          "text": "Le vendeur de semences quel que soit le déchet."
+        },
+        {
+          "id": "c",
+          "text": "Le prochain acheteur de légumes."
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’article L. 541-2 définit cette responsabilité et l’obligation de vérifier la prise en charge.",
+      "reference": {
+        "title": "Durabilité environnementale et performance agroécologique",
+        "url": "cours.html?id=uc3-cours-durabilite-environnementale#dechets"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "planification",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle représentation décrit les surfaces occupées à une date donnée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L’assolement."
+        },
+        {
+          "id": "b",
+          "text": "La rotation seule."
+        },
+        {
+          "id": "c",
+          "text": "L’itinéraire d’un matériel."
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’assolement décrit l’organisation dans l’espace pour la période choisie.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#planification"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-02",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "planification",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle représentation suit les familles sur le même bloc au fil des campagnes ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le planning de livraison."
+        },
+        {
+          "id": "b",
+          "text": "La rotation."
+        },
+        {
+          "id": "c",
+          "text": "Le tableau des charges."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le suivi d’un bloc et de ses successions distingue la rotation d’une photographie spatiale.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#planification"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "planification",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel document situe les dates d’interventions ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le registre du patrimoine."
+        },
+        {
+          "id": "b",
+          "text": "Le calendrier de production."
+        },
+        {
+          "id": "c",
+          "text": "La seule photo du plan de masse."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Les dates structurent le calendrier, avec les tâches opérationnelles.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#planification"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-08",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "itineraire",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Comment adapter une référence variétale issue d’un climat plus chaud ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reprendre les dates telles quelles."
+        },
+        {
+          "id": "b",
+          "text": "Convertir automatiquement toutes les récoltes en semaines plus tôt."
+        },
+        {
+          "id": "c",
+          "text": "Tester un volume limité et relever conditions, stade et résultat."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Les données d’essai sont situées et doivent être confrontées au contexte local.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#itineraire"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-12",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "densite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "À 0,50 m sur le rang et 0,60 m entre rangs, quelle densité théorique ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Environ 3,33 plants/m²."
+        },
+        {
+          "id": "b",
+          "text": "0,30 plant/m²."
+        },
+        {
+          "id": "c",
+          "text": "30 plants/m²."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le produit des espacements vaut 0,30 m² par plant et son inverse vaut environ 3,33.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#densite"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-14",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "densite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "120 m² à 4 plants/m² donnent combien de plants ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 plants."
+        },
+        {
+          "id": "b",
+          "text": "480 plants."
+        },
+        {
+          "id": "c",
+          "text": "720 plants."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Multiplie les deux valeurs en respectant les unités.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#densite"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-16",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "densite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle production brute donnent 456 plants à 2,5 kg par plant repris ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 140 kg."
+        },
+        {
+          "id": "b",
+          "text": "1 200 kg."
+        },
+        {
+          "id": "c",
+          "text": "182,4 kg."
+        }
+      ],
+      "answer": "a",
+      "explanation": "La masse moyenne s’applique aux seuls plants ayant repris.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#densite"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-17",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "densite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Combien reste-t-il à commercialiser si le brut vaut 1 140 kg avec 90 % de part vendable ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "114 kg."
+        },
+        {
+          "id": "b",
+          "text": "1 266,7 kg."
+        },
+        {
+          "id": "c",
+          "text": "1 026 kg."
+        }
+      ],
+      "answer": "c",
+      "explanation": "On multiplie le brut par 0,90, l’écart de tri vaut 114 kg.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#densite"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-19",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "densite",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Combien de graines prévoir au minimum pour 600 plants valides avec 92 % de germination et 90 % de rendement après germination ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "652 graines."
+        },
+        {
+          "id": "b",
+          "text": "725 graines."
+        },
+        {
+          "id": "c",
+          "text": "600 graines."
+        }
+      ],
+      "answer": "b",
+      "explanation": "600 ÷ (0,92 × 0,90) ≈ 724,64, à arrondir à l’entier supérieur.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#densite"
+      }
+    },
+    {
+      "id": "uc3c-drill-organisation-productions-27",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Organisation des productions",
+      "concept": "outil itk",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que faut-il vérifier face à une date générée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Seulement si la date est en semaine paire."
+        },
+        {
+          "id": "b",
+          "text": "L’observation locale, le matériel, le contexte et les échéances."
+        },
+        {
+          "id": "c",
+          "text": "Si la date sort dans le même ordre que le nom de la variété."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le calendrier généré est indicatif, et la faisabilité dépend du contexte.",
+      "reference": {
+        "title": "Organisation des productions et itinéraires techniques",
+        "url": "cours.html?id=uc3-cours-organisation-productions#outil-itk"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-01",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "modalites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Dans quel contexte le sujet SPE1b prévoit-il la mise en situation ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un QCM en ligne uniquement."
+        },
+        {
+          "id": "b",
+          "text": "Une situation réelle en entreprise support."
+        },
+        {
+          "id": "c",
+          "text": "Une simulation comptable en salle."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le sujet relie l’évaluation à la conduite effective d’un atelier maraîcher.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#modalites"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-03",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "modalites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle durée maximale est indiquée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 minutes."
+        },
+        {
+          "id": "b",
+          "text": "45 minutes."
+        },
+        {
+          "id": "c",
+          "text": "60 minutes."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La fiche épreuve précise un maximum de 45 minutes.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#modalites"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-04",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "modalites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "À quoi correspond C3.1 dans ce sujet ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saisir exclusivement des comptes de trésorerie."
+        },
+        {
+          "id": "b",
+          "text": "Combiner les différentes activités liées aux productions."
+        },
+        {
+          "id": "c",
+          "text": "Vérifier seulement les gestes d’un chantier."
+        }
+      ],
+      "answer": "b",
+      "explanation": "C3.1 porte sur les performances du système et l’élaboration des itinéraires.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#modalites"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-05",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "modalites",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "À quoi correspond C3.2 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixer les prix d’une exploitation."
+        },
+        {
+          "id": "b",
+          "text": "Mettre en œuvre les opérations liées à la conduite des productions."
+        },
+        {
+          "id": "c",
+          "text": "Refaire uniquement un plan de masse."
+        }
+      ],
+      "answer": "b",
+      "explanation": "C3.2 examine l’adaptation et la qualité des interventions.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#modalites"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-07",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "mode operatoire",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Que faire devant une protection endommagée avant démarrage ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Réaliser le chantier avant de mentionner l’écart."
+        },
+        {
+          "id": "b",
+          "text": "Remplacer le contrôle par une photo de loin."
+        },
+        {
+          "id": "c",
+          "text": "Suspendre l’opération concernée, signaler et vérifier les conditions de reprise."
+        }
+      ],
+      "answer": "c",
+      "explanation": "L’anomalie se traite avant l’action et selon les conditions autorisées.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#mode-operatoire"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-11",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "avis professionnel",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Combien de fiches d’avis le sujet demande-t-il ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Six fiches obligatoires."
+        },
+        {
+          "id": "b",
+          "text": "Une seule fiche de synthèse."
+        },
+        {
+          "id": "c",
+          "text": "Trois fiches."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le maître de stage ou d’apprentissage choisit trois opérations parmi la liste.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#avis-professionnel"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-12",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "avis professionnel",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Qui complète les fiches professionnelles ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le maître de stage ou d’apprentissage qui encadre la situation."
+        },
+        {
+          "id": "b",
+          "text": "Le générateur du site."
+        },
+        {
+          "id": "c",
+          "text": "Un autre stagiaire par défaut."
+        }
+      ],
+      "answer": "a",
+      "explanation": "L’avis émane du professionnel et décrit la situation réellement observée.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#avis-professionnel"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-16",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "carnet",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle longueur maximale l’annexe prévoit-elle pour la présentation informatisée ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deux pages au format A4 obligatoirement."
+        },
+        {
+          "id": "b",
+          "text": "Deux pages au format A3."
+        },
+        {
+          "id": "c",
+          "text": "Cinq pages quel que soit le format."
+        }
+      ],
+      "answer": "b",
+      "explanation": "La limite porte sur la première partie et fixe le format A3.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#carnet"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-18",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "carnet",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quelle pièce est indiquée en gras dans les documents techniques ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Toute analyse de sol, sans exception."
+        },
+        {
+          "id": "b",
+          "text": "Toute étiquette de chaque semence achetée."
+        },
+        {
+          "id": "c",
+          "text": "Le diagnostic de terrain."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une analyse de sol ou une étiquette peut être complémentaire, le diagnostic de terrain est indiqué en gras.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#carnet"
+      }
+    },
+    {
+      "id": "uc3c-drill-evaluation-22",
+      "version": 1,
+      "unit": "uc3",
+      "chapter": "Préparation à l’évaluation",
+      "concept": "criteres",
+      "type": "single-choice",
+      "difficulty": "application",
+      "prompt": "Quel élément démontre l’adaptation C3.2 ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le mode opératoire expliqué selon les particularités du contexte."
+        },
+        {
+          "id": "b",
+          "text": "L’inventaire seul des ventes de l’année."
+        },
+        {
+          "id": "c",
+          "text": "La copie inchangée d’une consigne d’une autre parcelle."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le critère demande un mode opératoire relié à la situation observée.",
+      "reference": {
+        "title": "Conduite des interventions, carnet de bord et préparation à l’UC3",
+        "url": "cours.html?id=uc3-cours-evaluation#criteres"
+      }
     }
   ]
 }

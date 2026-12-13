@@ -84,6 +84,36 @@ export const chapterPlan = [
     replaces: [], indicativeWordMinimum: 5000,
   },
   {
+    id: 'uc3-cours-fermoscopie', unit: 'uc3', order: 12,
+    title: "Fermoscopie et fonctionnement d’une exploitation maraîchère", chapter: "Diagnostic global d’exploitation",
+    minimumQuestions: 25, replaces: [], indicativeWordMinimum: 4500,
+  },
+  {
+    id: 'uc3-cours-durabilite-economique', unit: 'uc3', order: 13,
+    title: "Durabilité économique et autonomie financière", chapter: "Diagnostic global d’exploitation",
+    minimumQuestions: 25, replaces: [], indicativeWordMinimum: 4500,
+  },
+  {
+    id: 'uc3-cours-durabilite-sociale', unit: 'uc3', order: 14,
+    title: "Durabilité sociale, vivabilité et transmissibilité", chapter: "Diagnostic global d’exploitation",
+    minimumQuestions: 20, replaces: [], indicativeWordMinimum: 4000,
+  },
+  {
+    id: 'uc3-cours-durabilite-environnementale', unit: 'uc3', order: 15,
+    title: "Durabilité environnementale et performance agroécologique", chapter: "Diagnostic global d’exploitation",
+    minimumQuestions: 30, replaces: [], indicativeWordMinimum: 5000,
+  },
+  {
+    id: 'uc3-cours-organisation-productions', unit: 'uc3', order: 16,
+    title: "Organisation des productions et itinéraires techniques", chapter: "Organisation des productions",
+    minimumQuestions: 30, replaces: [], indicativeWordMinimum: 6000,
+  },
+  {
+    id: 'uc3-cours-evaluation', unit: 'uc3', order: 17,
+    title: "Conduite des interventions, carnet de bord et préparation à l’UC3", chapter: "Préparation à l’évaluation",
+    minimumQuestions: 25, replaces: [], indicativeWordMinimum: 5000,
+  },
+  {
     id: "uc4-cours-fondements",
     unit: "uc4",
     order: 1,
@@ -209,6 +239,36 @@ const authored = {
     applicationMinutes: 45,
     quizSize: 25,
     practice: ["IRR01","IRR02","IRR03","DIA02"],
+  },
+  'uc3-cours-fermoscopie': {
+    summary: "Décrire le système de production, fiabiliser les données et défendre une priorité de diagnostic.",
+    minutes: 26, applicationMinutes: 55, quizSize: 25,
+    practice: ["FER01","FER02","FER03","FER04"], practicePage: 'fermoscopie.html',
+  },
+  'uc3-cours-durabilite-economique': {
+    summary: "Calculer et interpréter les trois indicateurs économiques à partir de comptes comparables.",
+    minutes: 26, applicationMinutes: 45, quizSize: 25,
+    practice: ["ECO01","ECO02","ECO03","ECO04"], practicePage: 'fermoscopie.html',
+  },
+  'uc3-cours-durabilite-sociale': {
+    summary: "Raisonner les équivalents de travail, la reprise et la qualité de vie sur et autour de la ferme.",
+    minutes: 23, applicationMinutes: 45, quizSize: 20,
+    practice: ["SOC01","SOC02","SOC03","SOC04"], practicePage: 'fermoscopie.html',
+  },
+  'uc3-cours-durabilite-environnementale': {
+    summary: "Documenter les pratiques, interpréter les grilles et relier le paysage et les déchets au fonctionnement agricole.",
+    minutes: 28, applicationMinutes: 50, quizSize: 30,
+    practice: ["ENV01","ENV02","ENV03","ENV04"], practicePage: 'fermoscopie.html',
+  },
+  'uc3-cours-organisation-productions': {
+    summary: "Construire un assolement, planifier les opérations et calculer les rendements de population à la vente.",
+    minutes: 34, applicationMinutes: 60, quizSize: 30,
+    practice: ["ORG01","ORG02"], practicePage: 'fermoscopie.html',
+  },
+  'uc3-cours-evaluation': {
+    summary: "Préparer un chantier, mettre en évidence les résultats et structurer le carnet de bord et l’entretien.",
+    minutes: 28, applicationMinutes: 55, quizSize: 25,
+    practice: ["CON01","EXA01"], practicePage: 'fermoscopie.html',
   },
   'uc4-cours-analytique-diagnostic': {
     summary: 'Comparer les ateliers, calculer un seuil, reclasser le bilan et justifier une décision de gestion chiffrée.',

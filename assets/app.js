@@ -16,6 +16,7 @@ const pageLoaders = {
   calendar: () => import('./calendar.js').then(module => module.initCalendar),
   accounting: () => import('./accounting-ui.js').then(module => module.initAccounting),
   agronomy: () => import('./agronomy/ui.js').then(module => module.initAgronomy),
+  farms: () => import('./agronomy/farm-ui.js').then(module => module.initFarms),
   drill: () => import('./drill.js').then(module => module.initDrill),
   dashboard: () => import('./dashboard.js').then(module => module.initDashboard),
   botanical: () => import('./botanical.js').then(module => module.initBotanical),
@@ -91,7 +92,11 @@ async function course() {
       : (await import('./content-uc3-reading.js')).agronomyReadings[l.id]),
   };
   if (!material.body) throw new Error('Leçon indisponible');
-  const agronomyCatalog = l.unit === 'uc3' ? (await import('./agronomy/catalog.js')).AGRONOMY_FAMILIES : undefined;
+  let agronomyCatalog = l.unit === 'uc3' ? (await import('./agronomy/catalog.js')).AGRONOMY_FAMILIES : undefined;
+  if (agronomyCatalog && l.practicePage === 'fermoscopie.html') {
+    const { FARM_FAMILIES } = await import('./agronomy/farm-families.js');
+    agronomyCatalog = [...agronomyCatalog, ...FARM_FAMILIES.map(family => ({ ...family, page: l.practicePage }))];
+  }
   $('#app-main').innerHTML = renderCourse({ ...l, essentials: material.essentials }, u, lessons, icon, material.body, agronomyCatalog);
   initCourseReading($('#app-main'));
   material.enhance?.($('#app-main'));

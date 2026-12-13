@@ -1,6 +1,6 @@
 import { classifyTexture } from './texture.js';
 
-function readNumber(value) {
+export function readNumber(value) {
   const raw = String(value ?? '').trim().replace('−', '-');
   const frenchNumber = /^[-+]?(?:(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[,.]\d+)?|[,.]\d+)$/;
   if (!frenchNumber.test(raw)) return NaN;
