@@ -67,7 +67,7 @@ test('PR3 : progression locale fiable et ouverture seule sans complétion', asyn
   await page.addInitScript(() => localStorage.setItem('bprea-demo-progress-v1', JSON.stringify({ 'uc3-cours-sol-bilan-humique': { done: true } })));
   await scene(page, `${prefix}uc.html?id=uc3`);
   await expect(page.locator('[data-unit-progress-label]')).toHaveText('1 / 17 cours terminés · 6 %');
-  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 9);
+  await expect(page.locator('[data-unit-progress]')).toHaveJSProperty('value', 6);
   await expect(page.locator('[data-course-card-state="uc3-cours-sol-bilan-humique"]')).toHaveText('Terminé');
   await page.getByRole('link', { name: lessons[0].title, exact: true }).click();
   await expect(page.locator('#mark-done')).not.toBeChecked();

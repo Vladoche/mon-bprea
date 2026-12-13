@@ -79,7 +79,7 @@ test('Mes cours : sept UC exactes, progression réelle, anecdote unique et sourc
     }
   }
   await expect(unitProgress(page)).toHaveText('1 / 17 cours terminés · 6 %');
-  await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 9);
+  await expect(page.locator('[data-unit-progress="uc3"]')).toHaveJSProperty('value', 6);
   await expect(page.locator('[data-learning-source]')).toHaveText('Progression locale sur cet appareil');
   const fact = page.getByRole('region', { name: 'Tu savais que… ?' });
   await expect(fact).toHaveCount(1);
