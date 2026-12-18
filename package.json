@@ -38,6 +38,7 @@
     "@supabase/supabase-js": "2.118.0",
     "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.6",
+    "vite": "8.3.7",
     "vitest": "5.0.5"
   }
 }
